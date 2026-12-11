@@ -28,11 +28,11 @@
     function init(ids) {
         if (Array.isArray(ids)) {
             initGlobalSiteTag(ids[0]);
-            ids.forEach(((id, index) => {
+            ids.forEach((id, index) => {
                 if (index > 0) {
                     initAdditionalTag(id);
                 }
-            }));
+            });
         } else {
             initGlobalSiteTag(ids);
         }

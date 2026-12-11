@@ -7,8 +7,8 @@
 (function() {
     "use strict";
     function _mergeNamespaces(n, m) {
-        m.forEach((function(e) {
-            e && typeof e !== "string" && !Array.isArray(e) && Object.keys(e).forEach((function(k) {
+        m.forEach(function(e) {
+            e && typeof e !== "string" && !Array.isArray(e) && Object.keys(e).forEach(function(k) {
                 if (k !== "default" && !(k in n)) {
                     var d = Object.getOwnPropertyDescriptor(e, k);
                     Object.defineProperty(n, k, d.get ? d : {
@@ -18,8 +18,8 @@
                         }
                     });
                 }
-            }));
-        }));
+            });
+        });
         return Object.freeze(n);
     }
     function cached$1(fn) {
@@ -32,7 +32,7 @@
             return cache[key] = fn(str);
         };
     }
-    const hyphenate = cached$1((str => str.replace(/([A-Z])/g, (m => "-" + m.toLowerCase()))));
+    const hyphenate = cached$1(str => str.replace(/([A-Z])/g, m => "-" + m.toLowerCase()));
     function isPrimitive(value) {
         return typeof value === "string" || typeof value === "number";
     }
@@ -194,9 +194,9 @@
                                 }
                                 clone = [];
                                 visited[id] = clone;
-                                o.forEach((function(v, i) {
+                                o.forEach(function(v, i) {
                                     clone[i] = deepClone(v, visited);
-                                }));
+                                });
                                 return clone;
 
                               default:
@@ -286,11 +286,11 @@
                             }
                             var old = root[inside];
                             root[inside] = ret;
-                            _.languages.DFS(_.languages, (function(key, value) {
+                            _.languages.DFS(_.languages, function(key, value) {
                                 if (value === old && key != inside) {
                                     this[key] = ret;
                                 }
-                            }));
+                            });
                             return ret;
                         },
                         DFS: function DFS(o, callback, type, visited) {
@@ -440,9 +440,9 @@
                     }
                     if (Array.isArray(o)) {
                         var s = "";
-                        o.forEach((function(e) {
+                        o.forEach(function(e) {
                             s += stringify(e, language);
-                        }));
+                        });
                         return s;
                     }
                     var env = {
@@ -628,7 +628,7 @@
                         return _;
                     }
                     if (!_.disableWorkerMessageHandler) {
-                        _self.addEventListener("message", (function(evt) {
+                        _self.addEventListener("message", function(evt) {
                             var message = JSON.parse(evt.data);
                             var lang = message.language;
                             var code = message.code;
@@ -637,7 +637,7 @@
                             if (immediateClose) {
                                 _self.close();
                             }
-                        }), false);
+                        }, false);
                     }
                     return _;
                 }
@@ -745,11 +745,11 @@
             };
             Prism.languages.markup["tag"].inside["attr-value"].inside["entity"] = Prism.languages.markup["entity"];
             Prism.languages.markup["doctype"].inside["internal-subset"].inside = Prism.languages.markup;
-            Prism.hooks.add("wrap", (function(env) {
+            Prism.hooks.add("wrap", function(env) {
                 if (env.type === "entity") {
                     env.attributes["title"] = env.content.replace(/&amp;/, "&");
                 }
-            }));
+            });
             Object.defineProperty(Prism.languages.markup.tag, "addInlined", {
                 value: function addInlined(tagName, lang) {
                     var includedCdataInside = {};
@@ -771,9 +771,9 @@
                     };
                     var def = {};
                     def[tagName] = {
-                        pattern: RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g, (function() {
+                        pattern: RegExp(/(<__[^>]*>)(?:<!\[CDATA\[(?:[^\]]|\](?!\]>))*\]\]>|(?!<!\[CDATA\[)[\s\S])*?(?=<\/__>)/.source.replace(/__/g, function() {
                             return tagName;
-                        })), "i"),
+                        }), "i"),
                         lookbehind: true,
                         greedy: true,
                         inside: inside
@@ -1067,10 +1067,10 @@
                     }
                     return undefined;
                 }
-                Prism.hooks.add("before-highlightall", (function(env) {
+                Prism.hooks.add("before-highlightall", function(env) {
                     env.selector += ", " + SELECTOR;
-                }));
-                Prism.hooks.add("before-sanity-check", (function(env) {
+                });
+                Prism.hooks.add("before-sanity-check", function(env) {
                     var pre = env.element;
                     if (pre.matches(SELECTOR)) {
                         env.code = "";
@@ -1089,7 +1089,7 @@
                         if (autoloader) {
                             autoloader.loadLanguages(language);
                         }
-                        loadFile(src, (function(text) {
+                        loadFile(src, function(text) {
                             pre.setAttribute(STATUS_ATTR, STATUS_LOADED);
                             var range = parseRange(pre.getAttribute("data-range"));
                             if (range) {
@@ -1111,12 +1111,12 @@
                             }
                             code.textContent = text;
                             Prism.highlightElement(code);
-                        }), (function(error) {
+                        }, function(error) {
                             pre.setAttribute(STATUS_ATTR, STATUS_FAILED);
                             code.textContent = error;
-                        }));
+                        });
                     }
-                }));
+                });
                 Prism.plugins.fileHighlight = {
                     highlight: function highlight(container) {
                         var elements = (container || document).querySelectorAll(SELECTOR);
@@ -1155,7 +1155,7 @@
     }
     function findLinkByHref(rootElm, href, selector = "a") {
         const resolvedHref = resolveHref(href);
-        return Array.from(rootElm.querySelectorAll(selector)).find((linkElm => linkElm.href === resolvedHref)) || null;
+        return Array.from(rootElm.querySelectorAll(selector)).find(linkElm => linkElm.href === resolvedHref) || null;
     }
     function getClickedLink(event) {
         const target = event.target;
@@ -1166,7 +1166,7 @@
     }
     function getSidebarNavigationTarget(linkElm) {
         const sidebarElm = linkElm.closest(".sidebar");
-        const className = sidebarNavigationClassNames.find((className => linkElm.classList.contains(className)));
+        const className = sidebarNavigationClassNames.find(className => linkElm.classList.contains(className));
         if (!sidebarElm || !className) {
             return;
         }
@@ -1181,10 +1181,10 @@
         if (!query) {
             return res;
         }
-        query.split("&").forEach((param => {
+        query.split("&").forEach(param => {
             const parts = param.replace(/\+/g, " ").split("=");
             res[parts[0]] = parts[1] && decode(parts[1]);
-        }));
+        });
         return res;
     }
     function stringifyQuery(obj, ignores = []) {
@@ -1209,17 +1209,17 @@
         }
         return path;
     }
-    const isAbsolutePath = cached$1((path => /(:|(\/{2}))/g.test(path)));
-    const removeParams = cached$1((path => path.split(/[?#]/)[0]));
-    const getParentPath = cached$1((path => {
+    const isAbsolutePath = cached$1(path => /(:|(\/{2}))/g.test(path));
+    const removeParams = cached$1(path => path.split(/[?#]/)[0]);
+    const getParentPath = cached$1(path => {
         if (/\/$/g.test(path)) {
             return path;
         }
         const matchingParts = path.match(/(\S*\/)[^/]+$/);
         return matchingParts ? matchingParts[1] : "";
-    }));
-    const cleanPath = cached$1((path => path.replace(/^\/+/, "/").replace(/([^:])\/{2,}/g, "$1/")));
-    const resolvePath = cached$1((path => {
+    });
+    const cleanPath = cached$1(path => path.replace(/^\/+/, "/").replace(/([^:])\/{2,}/g, "$1/"));
+    const resolvePath = cached$1(path => {
         const segments = path.replace(/^\//, "").split("/");
         const resolved = [];
         for (const segment of segments) {
@@ -1230,24 +1230,24 @@
             }
         }
         return "/" + resolved.join("/");
-    }));
+    });
     function normaliseFragment(path) {
-        return path.split("/").filter((p => p.indexOf("#") === -1)).join("/");
+        return path.split("/").filter(p => p.indexOf("#") === -1).join("/");
     }
     function getPath(...args) {
         return cleanPath(args.map(normaliseFragment).join("/"));
     }
-    const replaceSlug = cached$1((path => path.replace("#", "?id=")));
+    const replaceSlug = cached$1(path => path.replace("#", "?id="));
     class History {
         #cached={};
         constructor(config) {
             this.config = config;
         }
         #getAlias(path, alias, last) {
-            const match = Object.keys(alias).filter((key => {
+            const match = Object.keys(alias).filter(key => {
                 const re = this.#cached[key] || (this.#cached[key] = new RegExp(`^${key}$`));
                 return re.test(path) && path !== last;
-            }))[0];
+            })[0];
             return match ? this.#getAlias(path.replace(this.#cached[match], alias[match]), alias, path) : path;
         }
         #getFileName(path, ext) {
@@ -1324,7 +1324,7 @@
         onchange(cb = noop) {
             let navigating = false;
             let navigatingFocusTarget;
-            on("click", (e => {
+            on("click", e => {
                 const el = getClickedLink(e);
                 if (el && isCurrentContextNavigation(e, el) && !isExternal(el.href)) {
                     navigating = true;
@@ -1345,8 +1345,8 @@
                         navigatingFocusTarget = undefined;
                     }
                 }
-            }));
-            on("hashchange", (() => {
+            });
+            on("hashchange", () => {
                 const source = navigating ? "navigate" : "history";
                 const focusTarget = navigating ? navigatingFocusTarget : undefined;
                 navigating = false;
@@ -1355,7 +1355,7 @@
                     focusTarget: focusTarget,
                     source: source
                 });
-            }));
+            });
         }
         normalize() {
             let path = this.getCurrentPath();
@@ -1398,7 +1398,7 @@
             return (path || "/") + window.location.search + window.location.hash;
         }
         onchange(cb = noop) {
-            on("click", (e => {
+            on("click", e => {
                 const el = getClickedLink(e);
                 if (el && isCurrentContextNavigation(e, el) && !isExternal(el.href)) {
                     e.preventDefault();
@@ -1411,12 +1411,12 @@
                         source: "navigate"
                     });
                 }
-            }));
-            on("popstate", (() => {
+            });
+            on("popstate", () => {
                 cb({
                     source: "history"
                 });
-            }));
+            });
         }
         parse(path = location.href) {
             let query = "";
@@ -1460,7 +1460,7 @@
                 this.router = router;
                 this.updateRender();
                 lastRoute = this.route;
-                router.onchange((params => {
+                router.onchange(params => {
                     this.updateRender();
                     this._updateRender();
                     if (lastRoute.path === this.route.path) {
@@ -1469,7 +1469,7 @@
                     }
                     this.$fetch(noop, this.onNavigate.bind(this, params.source, params.focusTarget));
                     lastRoute = this.route;
-                }));
+                });
             }
         };
     }
@@ -1488,13 +1488,13 @@
     };
     function tinydate(str, custom) {
         var parts = [], offset = 0;
-        str.replace(RGX, (function(key, _, idx) {
+        str.replace(RGX, function(key, _, idx) {
             parts.push(str.substring(offset, idx - 1));
             offset = idx += key.length + 1;
-            parts.push((function(d) {
+            parts.push(function(d) {
                 return ("00" + (typeof MAP[key] === "string" ? d[MAP[key]]() : MAP[key](d))).slice(-key.length);
-            }));
-        }));
+            });
+        });
         if (offset !== str.length) {
             parts.push(str.substring(offset));
         }
@@ -1704,11 +1704,11 @@
         return l;
     }
     function V(l, e) {
-        let t = l.replace(m.findPipe, ((r, i, o) => {
+        let t = l.replace(m.findPipe, (r, i, o) => {
             let u = false, a = i;
             for (;--a >= 0 && o[a] === "\\"; ) u = !u;
             return u ? "|" : " |";
-        })), n = t.split(m.splitPipe), s = 0;
+        }), n = t.split(m.splitPipe), s = 0;
         if (n[0].trim() || n.shift(), n.length > 0 && !n.at(-1)?.trim() && n.pop(), e) if (n.length > e) n.splice(e); else for (;n.length < e; ) n.push("");
         for (;s < n.length; s++) n[s] = n[s].trim().replace(m.slashPipe, "|");
         return n;
@@ -1760,12 +1760,12 @@
         let n = l.match(t.other.indentCodeCompensation);
         if (n === null) return e;
         let s = n[1];
-        return e.split(`\n`).map((r => {
+        return e.split(`\n`).map(r => {
             let i = r.match(t.other.beginningSpace);
             if (i === null) return r;
             let [o] = i;
             return o.length >= s.length ? r.slice(s.length) : r;
-        })).join(`\n`);
+        }).join(`\n`);
     }
     var w = class {
         options;
@@ -1937,7 +1937,7 @@
                         }
                     } else a.task && (a.task = false);
                     if (!r.loose) {
-                        let p = a.tokens.filter((h => h.type === "space")), k = p.length > 0 && p.some((h => this.rules.other.anyLine.test(h.raw)));
+                        let p = a.tokens.filter(h => h.type === "space"), k = p.length > 0 && p.some(h => this.rules.other.anyLine.test(h.raw));
                         r.loose = k;
                     }
                 }
@@ -1992,12 +1992,12 @@
                     header: true,
                     align: i.align[o]
                 });
-                for (let o of r) i.rows.push(V(o, i.header.length).map(((u, a) => ({
+                for (let o of r) i.rows.push(V(o, i.header.length).map((u, a) => ({
                     text: u,
                     tokens: this.lexer.inline(u),
                     header: false,
                     align: i.align[a]
-                }))));
+                })));
                 return i;
             }
         }
@@ -2283,9 +2283,9 @@
                     break;
                 }
                 let r;
-                if (this.options.extensions?.block?.some((o => (r = o.call({
+                if (this.options.extensions?.block?.some(o => (r = o.call({
                     lexer: this
-                }, e, t)) ? (e = e.substring(r.raw.length), t.push(r), true) : false))) continue;
+                }, e, t)) ? (e = e.substring(r.raw.length), t.push(r), true) : false)) continue;
                 if (r = this.tokenizer.space(e)) {
                     e = e.substring(r.raw.length);
                     let o = t.at(-1);
@@ -2344,11 +2344,11 @@
                 let i = e;
                 if (this.options.extensions?.startBlock) {
                     let o = 1 / 0, u = e.slice(1), a;
-                    this.options.extensions.startBlock.forEach((c => {
+                    this.options.extensions.startBlock.forEach(c => {
                         a = c.call({
                             lexer: this
                         }, u), typeof a == "number" && a >= 0 && (o = Math.min(o, a));
-                    })), o < 1 / 0 && o >= 0 && (i = e.substring(0, o + 1));
+                    }), o < 1 / 0 && o >= 0 && (i = e.substring(0, o + 1));
                 }
                 if (this.state.top && (r = this.tokenizer.paragraph(i))) {
                     let o = t.at(-1);
@@ -2399,9 +2399,9 @@
                 }
                 i || (o = ""), i = false;
                 let a;
-                if (this.options.extensions?.inline?.some((p => (a = p.call({
+                if (this.options.extensions?.inline?.some(p => (a = p.call({
                     lexer: this
-                }, e, t)) ? (e = e.substring(a.raw.length), t.push(a), true) : false))) continue;
+                }, e, t)) ? (e = e.substring(a.raw.length), t.push(a), true) : false)) continue;
                 if (a = this.tokenizer.escape(e)) {
                     e = e.substring(a.raw.length), t.push(a);
                     continue;
@@ -2447,11 +2447,11 @@
                 let c = e;
                 if (this.options.extensions?.startInline) {
                     let p = 1 / 0, k = e.slice(1), h;
-                    this.options.extensions.startInline.forEach((R => {
+                    this.options.extensions.startInline.forEach(R => {
                         h = R.call({
                             lexer: this
                         }, k), typeof h == "number" && h >= 0 && (p = Math.min(p, h));
-                    })), p < 1 / 0 && p >= 0 && (c = e.substring(0, p + 1));
+                    }), p < 1 / 0 && p >= 0 && (c = e.substring(0, p + 1));
                 }
                 if (a = this.tokenizer.inlineText(c)) {
                     e = e.substring(a.raw.length), a.raw.slice(-1) !== "_" && (o = a.raw.slice(-1)), 
@@ -2875,10 +2875,10 @@
               default:
                 {
                     let r = s;
-                    this.defaults.extensions?.childTokens?.[r.type] ? this.defaults.extensions.childTokens[r.type].forEach((i => {
+                    this.defaults.extensions?.childTokens?.[r.type] ? this.defaults.extensions.childTokens[r.type].forEach(i => {
                         let o = r[i].flat(1 / 0);
                         n = n.concat(this.walkTokens(o, t));
-                    })) : r.tokens && (n = n.concat(this.walkTokens(r.tokens, t)));
+                    }) : r.tokens && (n = n.concat(this.walkTokens(r.tokens, t)));
                 }
             }
             return n;
@@ -2888,11 +2888,11 @@
                 renderers: {},
                 childTokens: {}
             };
-            return e.forEach((n => {
+            return e.forEach(n => {
                 let s = {
                     ...n
                 };
-                if (s.async = this.defaults.async || s.async || false, n.extensions && (n.extensions.forEach((r => {
+                if (s.async = this.defaults.async || s.async || false, n.extensions && (n.extensions.forEach(r => {
                     if (!r.name) throw new Error("extension name required");
                     if ("renderer" in r) {
                         let i = t.renderers[r.name];
@@ -2907,7 +2907,7 @@
                         i ? i.unshift(r.tokenizer) : t[r.level] = [ r.tokenizer ], r.start && (r.level === "block" ? t.startBlock ? t.startBlock.push(r.start) : t.startBlock = [ r.start ] : r.level === "inline" && (t.startInline ? t.startInline.push(r.start) : t.startInline = [ r.start ]));
                     }
                     "childTokens" in r && r.childTokens && (t.childTokens[r.name] = r.childTokens);
-                })), s.extensions = t), n.renderer) {
+                }), s.extensions = t), n.renderer) {
                     let r = this.defaults.renderer || new y(this.defaults);
                     for (let i in n.renderer) {
                         if (!(i in r)) throw new Error(`renderer '${i}' does not exist`);
@@ -2968,7 +2968,7 @@
                     ...this.defaults,
                     ...s
                 };
-            })), this;
+            }), this;
         }
         setOptions(e) {
             return this.defaults = {
@@ -3079,7 +3079,7 @@
             return "";
         }
         let innerHTML = "";
-        toc.forEach((node => {
+        toc.forEach(node => {
             const title = node.title.replace(/(<([^>]+)>)/g, "");
             let current = `<li><a class="section-link" href="${node.slug}" title="${title}">${node.title}</a></li>`;
             if (node.children) {
@@ -3087,7 +3087,7 @@
                 current = `<li><a class="section-link" href="${node.slug}" title="${title}">${node.title}</a>${children}</li>`;
             }
             innerHTML += current;
-        }));
+        });
         return tpl.replace("{inner}", innerHTML);
     }
     function helper(className, content) {
@@ -3099,7 +3099,7 @@
     function genTree(toc, maxLevel) {
         const headlines = [];
         const last = {};
-        toc.forEach((headline => {
+        toc.forEach(headline => {
             const level = headline.depth || 1;
             const len = level - 1;
             if (level > maxLevel) {
@@ -3111,10 +3111,10 @@
                 headlines.push(headline);
             }
             last[level] = headline;
-        }));
+        });
         return headlines;
     }
-    let cache$1 = {};
+    let cache$1 = Object.create(null);
     const re = /[\u2000-\u206F\u2E00-\u2E7F\\'!"#$%&()*+,./:;<=>?@[\]^`{|}~]/g;
     function lower(string) {
         return string.toLowerCase();
@@ -3124,16 +3124,16 @@
             return "";
         }
         let slug = str.trim().normalize("NFC").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\uFE0F/g, "").replace(/[\p{Emoji_Presentation}\p{Extended_Pictographic}]/gu, "").replace(/[A-Z]+/g, lower).replace(/<[^>]+>/g, "").replace(re, "").replace(/\s/g, "-").replace(/^(\d)/, "_$1");
-        let count = cache$1[slug];
-        count = Object.prototype.hasOwnProperty.call(cache$1, slug) ? count + 1 : 0;
-        cache$1[slug] = count;
-        if (count) {
-            slug = slug + "-" + count;
+        const originalSlug = slug;
+        while (Object.prototype.hasOwnProperty.call(cache$1, slug)) {
+            cache$1[originalSlug]++;
+            slug = originalSlug + "-" + cache$1[originalSlug];
         }
+        cache$1[slug] = 0;
         return slug;
     }
     slugify.clear = function() {
-        cache$1 = {};
+        cache$1 = Object.create(null);
     };
     var emojiData = {
         baseURL: "https://github.githubassets.com/images/icons/emoji/",
@@ -5081,7 +5081,7 @@
         let result = m;
         if (emojiMatch) {
             if (useNativeEmoji && /unicode/.test(emojiMatch)) {
-                const emojiUnicode = emojiMatch.replace("unicode/", "").replace(/\.png.*/, "").split("-").map((u => `&#x${u};`)).join("&zwj;").concat("&#xFE0E;");
+                const emojiUnicode = emojiMatch.replace("unicode/", "").replace(/\.png.*/, "").split("-").map(u => `&#x${u};`).join("&zwj;").concat("&#xFE0E;");
                 result = `<span class="emoji">${emojiUnicode}</span>`;
             } else {
                 result = `<img src="${emojiData.baseURL}${emojiMatch}.png" alt="${$1}" class="emoji" loading="lazy">`;
@@ -5090,12 +5090,12 @@
         return result;
     }
     function emojify(text, useNativeEmoji) {
-        return text.replace(/<(code|pre|script|template)[^>]*?>[\s\S]+?<\/(code|pre|script|template)>/g, (m => m.replace(/:/g, "__colon__"))).replace(/<!--[\s\S]+?-->/g, (m => m.replace(/:/g, "__colon__"))).replace(/([a-z]{2,}:)?\/\/[^\s'">)]+/gi, (m => m.replace(/:/g, "__colon__"))).replace(/:([a-z0-9_\-+]+?):/g, ((m, $1) => replaceEmojiShorthand(m, $1, useNativeEmoji))).replace(/__colon__/g, ":");
+        return text.replace(/<(code|pre|script|template)[^>]*?>[\s\S]+?<\/(code|pre|script|template)>/g, m => m.replace(/:/g, "__colon__")).replace(/<!--[\s\S]+?-->/g, m => m.replace(/:/g, "__colon__")).replace(/([a-z]{2,}:)?\/\/[^\s'">)]+/gi, m => m.replace(/:/g, "__colon__")).replace(/:([a-z0-9_\-+]+?):/g, (m, $1) => replaceEmojiShorthand(m, $1, useNativeEmoji)).replace(/__colon__/g, ":");
     }
     function getAndRemoveConfig(str = "") {
         const config = {};
         if (str) {
-            str = str.replace(/^('|")/, "").replace(/('|")$/, "").replace(/(?:^|\s):([\w-]+:?)=?([\w-%]+)?/g, ((m, key, value) => {
+            str = str.replace(/^('|")/, "").replace(/('|")$/, "").replace(/(?:^|\s):([\w-]+:?)=?([\w-%]+)?/g, (m, key, value) => {
                 if (key.indexOf(":") !== -1) {
                     return m;
                 }
@@ -5109,7 +5109,7 @@
                     config[key] = value;
                 }
                 return "";
-            })).trim();
+            }).trim();
         }
         return {
             str: str,
@@ -5151,7 +5151,7 @@
             '"': "&quot;",
             "'": "&#39;"
         };
-        return String(string).replace(/[&<>"']/g, (s => entityMap[s]));
+        return String(string).replace(/[&<>"']/g, s => entityMap[s]);
     }
     const imageCompiler = ({renderer: renderer, contentBase: contentBase, router: router}) => renderer.image = ({href: href, title: title, text: text}) => {
         let url = href;
@@ -5220,7 +5220,7 @@
                         return;
                     }
                     var tokenStack = env.tokenStack = [];
-                    env.code = env.code.replace(placeholderPattern, (function(match) {
+                    env.code = env.code.replace(placeholderPattern, function(match) {
                         if (typeof replaceFilter === "function" && !replaceFilter(match)) {
                             return match;
                         }
@@ -5231,7 +5231,7 @@
                         }
                         tokenStack[i] = match;
                         return placeholder;
-                    }));
+                    });
                     env.grammar = Prism.languages.markup;
                 }
             },
@@ -5544,17 +5544,17 @@
         if (typeof deps === "string") {
             deps = [ deps ];
         }
-        deps.forEach((dep => {
+        deps.forEach(dep => {
             buildAndCheckDepTree(dep, cur, dummy);
-        }));
+        });
         parent.dependencies.push(cur);
     };
     const prettyPrint = (depTree, level) => {
         let cur = `${"  ".repeat(level * 3)} ${depTree.cur} ${depTree.loaded ? "(+)" : "(-)"}`;
         if (depTree.dependencies.length) {
-            depTree.dependencies.forEach((dep => {
+            depTree.dependencies.forEach(dep => {
                 cur += prettyPrint(dep, level + 1);
-            }));
+            });
         }
         return "\n" + cur;
     };
@@ -5587,7 +5587,7 @@
                 parts.push(renderParagraphText(text));
                 inlineBuffer = [];
             };
-            tokens.forEach(((inlineToken, inlineIndex) => {
+            tokens.forEach((inlineToken, inlineIndex) => {
                 const embedToken = embedTokenMap[inlineIndex];
                 if (embedToken?.length) {
                     flushInlineBuffer();
@@ -5595,7 +5595,7 @@
                 } else {
                     inlineBuffer.push(inlineToken);
                 }
-            }));
+            });
             flushInlineBuffer();
             result = parts.join("");
         } else {
@@ -5607,7 +5607,7 @@
     const blockquoteCompiler = ({renderer: renderer, compiler: compiler}) => renderer.blockquote = function({tokens: tokens}) {
         let openTag = "<blockquote>";
         let closeTag = "</blockquote>";
-        const firstParagraphIndex = tokens.findIndex((t => t.type === "paragraph"));
+        const firstParagraphIndex = tokens.findIndex(t => t.type === "paragraph");
         const firstParagraph = tokens[firstParagraphIndex];
         if (firstParagraph) {
             const calloutData = firstParagraph.raw.match(/^(\[!(\w+)\])/);
@@ -5619,21 +5619,21 @@
                     ...firstParagraph
                 };
                 if (firstParagraph.tokens) {
-                    paragraph.tokens = firstParagraph.tokens.map((t => ({
+                    paragraph.tokens = firstParagraph.tokens.map(t => ({
                         ...t
-                    })));
+                    }));
                 }
                 tokens[firstParagraphIndex] = paragraph;
                 paragraph.raw = paragraph.raw.replace(calloutMark, "").trimStart();
                 if (paragraph.tokens && paragraph.tokens.length > 0) {
-                    paragraph.tokens.forEach((t => {
+                    paragraph.tokens.forEach(t => {
                         if (t.raw) {
                             t.raw = t.raw.replace(calloutMark, "");
                         }
                         if (t.text) {
                             t.text = t.text.replace(calloutMark, "");
                         }
-                    }));
+                    });
                 }
                 if (!paragraph.raw.trim()) {
                     tokens.splice(firstParagraphIndex, 1);
@@ -5781,14 +5781,14 @@
         let content;
         if (token.embedTokenMap && token.tokens?.length) {
             content = "";
-            token.tokens.forEach(((inlineToken, inlineIndex) => {
+            token.tokens.forEach((inlineToken, inlineIndex) => {
                 const embedToken = token.embedTokenMap[inlineIndex];
                 if (embedToken?.length) {
                     content += this.parser.parse(embedToken);
                 } else {
                     content += this.parser.parseInline([ inlineToken ]);
                 }
-            }));
+            });
         } else if (token.embedTokens && token.embedTokens.length > 0) {
             content = this.parser.parse(token.embedTokens);
         } else {
@@ -5824,7 +5824,7 @@
             this._marked = compile;
             this.compile = text => {
                 let isCached = true;
-                const result = cached$1((_ => {
+                const result = cached$1(_ => {
                     isCached = false;
                     let html = "";
                     if (!text) {
@@ -5838,7 +5838,7 @@
                     html = config.noEmoji ? html : emojify(html, config.nativeEmoji);
                     slugify.clear();
                     return html;
-                }))(text);
+                })(text);
                 const curFileName = this.router.parse().file;
                 if (isCached) {
                     this.toc = this.cacheTOC[curFileName];
@@ -6044,9 +6044,9 @@
             if (transformers.length > 0 && Array.isArray(transformers[0])) {
                 transformers = transformers[0];
             }
-            this.transformers = transformers.map((function(transformer) {
+            this.transformers = transformers.map(function(transformer) {
                 return typeof transformer === "function" ? transformer() : transformer;
-            }));
+            });
             return this.tag;
         }
         _createClass(TemplateTag, [ {
@@ -6124,9 +6124,9 @@
             onEndResult: function onEndResult(endResult) {
                 if (type === "initial") {
                     var match = endResult.match(/^[^\S\n]*(?=\S)/gm);
-                    var indent = match && Math.min.apply(Math, _toConsumableArray(match.map((function(el) {
+                    var indent = match && Math.min.apply(Math, _toConsumableArray(match.map(function(el) {
                         return el.length;
-                    }))));
+                    })));
                     if (indent) {
                         var regexp = new RegExp("^.{" + indent + "}", "gm");
                         return endResult.replace(regexp, "");
@@ -6278,11 +6278,11 @@
         barEl.setAttribute("aria-valuenow", num >= 95 ? 100 : num);
         if (num >= 95) {
             clearTimeout(timeId);
-            timeId = setTimeout((_ => {
+            timeId = setTimeout(_ => {
                 barEl.style.opacity = 0;
                 barEl.style.width = "0%";
                 barEl.removeAttribute("aria-valuenow");
-            }), 200);
+            }, 200);
         }
     }
     const cache = {};
@@ -6308,19 +6308,19 @@
                     statusText: event.target.statusText
                 });
                 if (hasBar) {
-                    const id = setInterval((_ => progressbar({
+                    const id = setInterval(_ => progressbar({
                         step: Math.floor(Math.random() * 5 + 1)
-                    })), 500);
+                    }), 500);
                     xhr.addEventListener("progress", progressbar);
-                    xhr.addEventListener("loadend", (evt => {
+                    xhr.addEventListener("loadend", evt => {
                         progressbar(evt);
                         clearInterval(id);
-                    }));
+                    });
                 }
-                xhr.addEventListener("error", (event => {
+                xhr.addEventListener("error", event => {
                     error(event, getResponseStatus(event));
-                }));
-                xhr.addEventListener("load", (event => {
+                });
+                xhr.addEventListener("load", event => {
                     const target = event.target;
                     if (target.status >= 400) {
                         error(event, getResponseStatus(event));
@@ -6337,7 +6337,7 @@
                         };
                         success(result.content, result.opt, result.response);
                     }
-                }));
+                });
             },
             abort: _ => xhr.readyState !== 4 && xhr.abort()
         };
@@ -6369,13 +6369,13 @@
                         let path = currentToken.embed.url.split("/");
                         path.pop();
                         path = path.join("/");
-                        text = text.replace(/\[([^[\]]+)\]\(([^)]+)\)/g, (x => {
+                        text = text.replace(/\[([^[\]]+)\]\(([^)]+)\)/g, x => {
                             const linkBeginIndex = x.indexOf("(");
                             if (x.slice(linkBeginIndex, linkBeginIndex + 2) === "(.") {
                                 return x.substring(0, linkBeginIndex) + `(${window.location.protocol}//${window.location.host}${path}/` + x.substring(linkBeginIndex + 1, x.length - 1) + ")";
                             }
                             return x;
-                        }));
+                        });
                         const frontMatterInstalled = frontMatter?.installed;
                         if (frontMatterInstalled) {
                             text = frontMatter?.parseMarkdown(text);
@@ -6417,7 +6417,7 @@
                 }
             };
             if (currentToken.embed.url) {
-                get(currentToken.embed.url).then(next, (() => next()));
+                get(currentToken.embed.url).then(next, () => next());
             } else {
                 next(currentToken.embed.html);
             }
@@ -6442,9 +6442,9 @@
         let tokens = compile.lexer(raw);
         const embedTokens = [];
         const links = tokens.links;
-        tokens.forEach(((token, index) => {
+        tokens.forEach((token, index) => {
             if (token.type === "paragraph") {
-                (token.tokens || []).forEach(((inlineToken, inlineIndex) => {
+                (token.tokens || []).forEach((inlineToken, inlineIndex) => {
                     if (inlineToken.type !== "link") {
                         return;
                     }
@@ -6457,11 +6457,11 @@
                             embed: embed
                         });
                     }
-                }));
+                });
             } else if (token.type === "table") {
-                token.rows.forEach(((row, rowIndex) => {
-                    row.forEach(((cell, cellIndex) => {
-                        (cell.tokens || []).forEach(((inlineToken, inlineIndex) => {
+                token.rows.forEach((row, rowIndex) => {
+                    row.forEach((cell, cellIndex) => {
+                        (cell.tokens || []).forEach((inlineToken, inlineIndex) => {
                             if (inlineToken.type !== "link") {
                                 return;
                             }
@@ -6476,11 +6476,11 @@
                                     embed: embed
                                 });
                             }
-                        }));
-                    }));
-                }));
+                        });
+                    });
+                });
             }
-        }));
+        });
         const moves = [];
         const tokenInsertState = new WeakMap;
         walkFetchEmbed({
@@ -6488,7 +6488,7 @@
             embedTokens: embedTokens,
             fetch: fetch,
             frontMatter: frontMatter
-        }, (({embedToken: embedToken, token: token, rowIndex: rowIndex, cellIndex: cellIndex, tokenRef: tokenRef}) => {
+        }, ({embedToken: embedToken, token: token, rowIndex: rowIndex, cellIndex: cellIndex, tokenRef: tokenRef}) => {
             if (token && embedToken) {
                 Object.assign(links, embedToken.links);
                 if (typeof rowIndex === "number" && typeof cellIndex === "number") {
@@ -6526,11 +6526,11 @@
                         state.nextIndex = insertAt + embedToken.length;
                     } else {
                         let index = token.index;
-                        moves.forEach((pos => {
+                        moves.forEach(pos => {
                             if (index > pos.start) {
                                 index += pos.delta;
                             }
-                        }));
+                        });
                         tokens = tokens.slice(0, index).concat(embedToken, tokens.slice(index + 1));
                         moves.push({
                             start: index,
@@ -6549,31 +6549,31 @@
                 tokens.links = links;
                 done(tokens);
             }
-        }));
+        });
     }
     function Render(Base) {
         return class Render extends Base {
             compiler;
             #vueGlobalData;
             #addTextAsTitleAttribute(cssSelector) {
-                findAll(cssSelector).forEach((elm => {
+                findAll(cssSelector).forEach(elm => {
                     const e = elm;
                     if (!e.title && e.innerText) {
                         e.title = e.innerText;
                     }
-                }));
+                });
             }
             #normalizeSidebarPageLinks(sidebarNavEl) {
-                findAll(sidebarNavEl, "li > p").forEach((paragraph => {
+                findAll(sidebarNavEl, "li > p").forEach(paragraph => {
                     const link = paragraph.firstElementChild;
-                    const onlyContainsLink = [ ...paragraph.childNodes ].every((node => node === link || node.nodeType === 3 && !node.textContent?.trim()));
+                    const onlyContainsLink = [ ...paragraph.childNodes ].every(node => node === link || node.nodeType === 3 && !node.textContent?.trim());
                     if (!paragraph.attributes.length && paragraph.children.length === 1 && link?.tagName === "A" && onlyContainsLink) {
                         paragraph.replaceWith(link);
                     }
-                }));
+                });
             }
             #executeScript() {
-                const script = findAll(".markdown-section>script").filter((s => !/template/.test(s.type)))[0];
+                const script = findAll(".markdown-section>script").filter(s => !/template/.test(s.type))[0];
                 if (!script) {
                     return false;
                 }
@@ -6597,7 +6597,7 @@
                     return isVue2 || isVue3;
                 };
                 if ("Vue" in window) {
-                    const mountedElms = findAll(".markdown-section > *").filter((elm => isMountedVue(elm)));
+                    const mountedElms = findAll(".markdown-section > *").filter(elm => isMountedVue(elm));
                     for (const mountedElm of mountedElms) {
                         if (vueVersion === 2) {
                             mountedElm.__vue__?.$destroy?.();
@@ -6615,25 +6615,25 @@
                     const vueMountData = [];
                     const vueComponentNames = Object.keys(docsifyConfig.vueComponents || {});
                     if (vueVersion === 2 && vueComponentNames.length) {
-                        vueComponentNames.forEach((name => {
+                        vueComponentNames.forEach(name => {
                             const isNotRegistered = !window.Vue.options.components[name];
                             if (isNotRegistered) {
                                 window.Vue.component(name, docsifyConfig.vueComponents[name]);
                             }
-                        }));
+                        });
                     }
                     if (!this.#vueGlobalData && vueGlobalOptions.data && typeof vueGlobalOptions.data === "function") {
                         this.#vueGlobalData = vueGlobalOptions.data();
                     }
-                    vueMountData.push(...Object.keys(docsifyConfig.vueMounts || {}).map((cssSelector => [ find(markdownElm, cssSelector), docsifyConfig.vueMounts[cssSelector] ])).filter((([elm, vueConfig]) => elm)));
+                    vueMountData.push(...Object.keys(docsifyConfig.vueMounts || {}).map(cssSelector => [ find(markdownElm, cssSelector), docsifyConfig.vueMounts[cssSelector] ]).filter(([elm, vueConfig]) => elm));
                     const reHasBraces = /{{2}[^{}]*}{2}/;
                     const reHasDirective = /<[^>/]+\s([@:]|v-)[\w-:.[\]]+[=>\s]/;
-                    vueMountData.push(...findAll(".markdown-section > *").filter((elm => !vueMountData.some((([e, c]) => e === elm)))).filter((elm => {
+                    vueMountData.push(...findAll(".markdown-section > *").filter(elm => !vueMountData.some(([e, c]) => e === elm)).filter(elm => {
                         const selector = vueComponentNames.join(",");
                         const hasComponents = selector ? Boolean(elm.querySelector(selector)) : false;
                         const isVueMount = elm.tagName.toLowerCase() in (docsifyConfig.vueComponents || {}) || hasComponents || reHasBraces.test(elm.outerHTML) || reHasDirective.test(elm.outerHTML);
                         return isVueMount;
-                    })).map((elm => {
+                    }).map(elm => {
                         const vueConfig = {
                             ...vueGlobalOptions
                         };
@@ -6641,7 +6641,7 @@
                             vueConfig.data = () => this.#vueGlobalData;
                         }
                         return [ elm, vueConfig ];
-                    })));
+                    }));
                     if (vueMountData.length === 0) {
                         return;
                     }
@@ -6655,10 +6655,10 @@
                                 new window.Vue(vueConfig).$mount(mountElm);
                             } else if (vueVersion === 3) {
                                 const app = window.Vue.createApp(vueConfig);
-                                vueComponentNames.forEach((name => {
+                                vueComponentNames.forEach(name => {
                                     const config = docsifyConfig.vueComponents[name];
                                     app.component(name, config);
-                                }));
+                                });
                                 app.mount(mountElm);
                             }
                         }
@@ -6675,7 +6675,7 @@
                 if (isPrimitive(vm.config.nameLink)) {
                     el.setAttribute("href", nameLink);
                 } else if (typeof nameLink === "object") {
-                    const match = Object.keys(nameLink).filter((key => path.indexOf(key) > -1))[0];
+                    const match = Object.keys(nameLink).filter(key => path.indexOf(key) > -1)[0];
                     el.setAttribute("href", nameLink[match]);
                 }
             }
@@ -6685,7 +6685,7 @@
                     const el = getNode("#skip-to-content");
                     let skipLinkText = typeof skipLink === "string" ? skipLink : "Skip to main content";
                     if (skipLink?.constructor === Object) {
-                        const matchingPath = Object.keys(skipLink).find((path => vm.route.path.startsWith(path.startsWith("/") ? path : `/${path}`)));
+                        const matchingPath = Object.keys(skipLink).find(path => vm.route.path.startsWith(path.startsWith("/") ? path : `/${path}`));
                         const matchingText = matchingPath && skipLink[matchingPath];
                         skipLinkText = matchingText || skipLinkText;
                     }
@@ -6710,7 +6710,7 @@
                 if (!this.compiler) {
                     throw new Error("Compiler is not initialized");
                 }
-                const sidebarGroupStates = new Map(findAll(sidebarNavEl, 'li.group > .group-toggle[role="button"][data-group-id]').map((elm => [ elm.getAttribute("data-group-id"), elm.closest("li")?.classList.contains("collapse") ])));
+                const sidebarGroupStates = new Map(findAll(sidebarNavEl, 'li.group > .group-toggle[role="button"][data-group-id]').map(elm => [ elm.getAttribute("data-group-id"), elm.closest("li")?.classList.contains("collapse") ]));
                 setHTML(".sidebar-nav", this.compiler.sidebar(text, maxLevel));
                 this.#normalizeSidebarPageLinks(sidebarNavEl);
                 sidebarToggleEl.setAttribute("aria-expanded", String(!isMobile()));
@@ -6727,16 +6727,16 @@
                 }
                 this._bindEventOnRendered(activeEl);
                 const pageLinks = findAll(sidebarNavEl, 'li > a:not(.section-link, [target="_blank"])');
-                const pageLinkGroups = findAll(sidebarEl, "li").filter((elm => elm.querySelector(":scope > ul") && !elm.querySelector(":scope > a")));
-                pageLinks.forEach((elm => {
+                const pageLinkGroups = findAll(sidebarEl, "li").filter(elm => elm.querySelector(":scope > ul") && !elm.querySelector(":scope > a"));
+                pageLinks.forEach(elm => {
                     elm.classList.add("page-link");
-                }));
-                pageLinkGroups.forEach((elm => {
+                });
+                pageLinkGroups.forEach(elm => {
                     elm.classList.add("group");
-                    let groupTitle = [ ...elm.children ].find((child => child.tagName === "P" && !child.querySelector("a")));
+                    let groupTitle = [ ...elm.children ].find(child => child.tagName === "P" && !child.querySelector("a"));
                     const styledGroupTitle = groupTitle && !groupTitle.children.length ? groupTitle : null;
                     if (!groupTitle) {
-                        const sublist = [ ...elm.children ].find((child => child.tagName === "UL"));
+                        const sublist = [ ...elm.children ].find(child => child.tagName === "UL");
                         const titleNodes = [];
                         for (const child of elm.childNodes) {
                             if (child === sublist) {
@@ -6744,9 +6744,9 @@
                             }
                             titleNodes.push(child);
                         }
-                        if (sublist && titleNodes.some((node => node.textContent?.trim()))) {
+                        if (sublist && titleNodes.some(node => node.textContent?.trim())) {
                             const newGroupTitle = document.createElement("p");
-                            titleNodes.forEach((node => newGroupTitle.append(node)));
+                            titleNodes.forEach(node => newGroupTitle.append(node));
                             groupTitle = newGroupTitle;
                             elm.insertBefore(newGroupTitle, sublist);
                         }
@@ -6763,7 +6763,7 @@
                         groupTitle.setAttribute("tabindex", "0");
                         groupTitle.setAttribute("aria-expanded", String(!isCollapsed));
                     }
-                }));
+                });
             }
             _bindEventOnRendered(activeEl) {
                 const {autoHeader: autoHeader} = this.config;
@@ -6785,20 +6785,20 @@
                     return;
                 }
                 const html = this.compiler.compile(text);
-                [ ".app-nav", ".app-nav-merged" ].forEach((selector => {
+                [ ".app-nav", ".app-nav-merged" ].forEach(selector => {
                     setHTML(selector, html);
                     if (this.config.navbarPreservePath) {
                         this.#appendNavbarPath(selector);
                     }
                     this.#addTextAsTitleAttribute(`${selector} a`);
-                }));
+                });
             }
             #appendNavbarPath(selector) {
                 const nav = find(selector);
                 if (!nav) {
                     return;
                 }
-                const links = findAll(nav, "a").reduce(((links, link) => {
+                const links = findAll(nav, "a").reduce((links, link) => {
                     const anchor = link;
                     const href = anchor.getAttribute("href");
                     if (!href || isExternal(anchor.href) || href.startsWith("#") && !href.startsWith("#/")) {
@@ -6815,32 +6815,32 @@
                         query: route.query
                     });
                     return links;
-                }), []);
+                }, []);
                 const currentPath = cleanPath(`/${this.route.path}`);
-                const currentRoot = links.filter((({path: path}) => currentPath.startsWith(path))).sort(((a, b) => b.path.length - a.path.length))[0];
+                const currentRoot = links.filter(({path: path}) => currentPath.startsWith(path)).sort((a, b) => b.path.length - a.path.length)[0];
                 if (!currentRoot) {
                     return;
                 }
                 const suffix = currentPath.slice(currentRoot.path.length);
-                links.forEach((({link: link, path: path, query: query}) => {
+                links.forEach(({link: link, path: path, query: query}) => {
                     link.setAttribute("href", this.router.toURL(`${path}${suffix}`, query));
-                }));
+                });
             }
             _renderMain(text, opt = {}, next) {
                 const {response: response} = this.route;
                 if (response && !response.ok && (!text || response.status !== 404)) {
                     text = `# ${response.status} - ${response.statusText}`;
                 }
-                this.callHook("beforeEach", text, (result => {
+                this.callHook("beforeEach", text, result => {
                     let html;
                     const callback = () => {
                         if (opt.updatedAt) {
                             html = this.#formatUpdated(html, opt.updatedAt, this.config.formatUpdated);
                         }
-                        this.callHook("afterEach", html, (hookData => {
+                        this.callHook("afterEach", html, hookData => {
                             this.#renderMain(hookData);
                             next();
-                        }));
+                        });
                     };
                     if (this.isHTML) {
                         html = this.result = text;
@@ -6850,12 +6850,12 @@
                             compiler: this.compiler,
                             raw: result,
                             fetch: undefined
-                        }, (tokens => {
+                        }, tokens => {
                             html = this.compiler.compile(tokens);
                             callback();
-                        }));
+                        });
                     }
-                }));
+                });
             }
             _renderCover(text, coverOnly) {
                 const el = getNode(".cover");
@@ -6903,10 +6903,10 @@
                     rootElm.style.setProperty("--cover-bg", mdCoverBg);
                 }
                 setHTML(".cover-main", html);
-                findAll(".cover-main > p:last-of-type > a:not([class])").forEach((elm => {
+                findAll(".cover-main > p:last-of-type > a:not([class])").forEach(elm => {
                     const buttonType = elm.matches(":first-child") ? "primary" : "secondary";
                     elm.classList.add("button", buttonType);
-                }));
+                });
             }
             _updateRender() {
                 this.#renderNameLink(this);
@@ -6973,7 +6973,7 @@
                     next("");
                     return;
                 }
-                get(vm.router.getFile(path + file) + qs, false, vm.config.requestHeaders).then(next, (_error => this.#loadNested(path, qs, file, next, vm)));
+                get(vm.router.getFile(path + file) + qs, false, vm.config.requestHeaders).then(next, _error => this.#loadNested(path, qs, file, next, vm));
             }
             #last;
             #abort=() => this.#last && this.#last.abort && this.#last.abort();
@@ -6997,7 +6997,7 @@
                     break;
 
                   case "object":
-                    key = Object.keys(notFoundPage).sort(((a, b) => b.length - a.length)).filter((k => path.match(new RegExp("^" + k))))[0];
+                    key = Object.keys(notFoundPage).sort((a, b) => b.length - a.length).filter(k => path.match(new RegExp("^" + k)))[0];
                     path404 = key && notFoundPage[key] || defaultPath;
                     break;
                 }
@@ -7037,17 +7037,17 @@
                         this._fetchFallbackPage(path, qs, cb) || this._fetch404(file, qs, cb);
                     };
                     if (!this.isRemoteUrl) {
-                        this.matchVirtualRoute(path).then((contents => {
+                        this.matchVirtualRoute(path).then(contents => {
                             if (typeof contents === "string") {
                                 contentFetched(contents);
                             } else {
                                 this.#request(file + qs, requestHeaders).then(contentFetched, contentFailedToFetch);
                             }
-                        }));
+                        });
                     } else {
                         this.#request(file + qs, requestHeaders).then(contentFetched, contentFailedToFetch);
                     }
-                    loadNavbar && this.#loadNested(path, qs, loadNavbar, (text => this._renderNav(text)), this, true);
+                    loadNavbar && this.#loadNested(path, qs, loadNavbar, text => this._renderNav(text), this, true);
                 }
             }
             _fetchCover() {
@@ -7071,7 +7071,7 @@
                     if (path) {
                         path = this.router.getFile(root + path);
                         this.coverIsHTML = /\.html$/g.test(path);
-                        get(path + stringifyQuery(query, [ "id" ]), false, requestHeaders).then((text => this._renderCover(text, coverOnly)));
+                        get(path + stringifyQuery(query, [ "id" ]), false, requestHeaders).then(text => this._renderCover(text, coverOnly));
                     } else {
                         this._renderCover(null, coverOnly);
                     }
@@ -7087,10 +7087,10 @@
                 if (onlyCover) {
                     done();
                 } else {
-                    this._fetch((() => {
+                    this._fetch(() => {
                         onNavigate();
                         done();
-                    }));
+                    });
                 }
             }
             _fetchFallbackPage(path, qs, cb = noop) {
@@ -7104,7 +7104,7 @@
                 }
                 const newPath = this.router.getFile(path.replace(new RegExp(`^/${local}`), fallbackDefaultLanguage));
                 const req = this.#request(newPath + qs, requestHeaders);
-                req.then(((text, opt) => this._renderMain(text, opt, this._loadSideAndNav(path, qs, loadSidebar, cb))), (_error => this._fetch404(path, qs, cb)));
+                req.then((text, opt) => this._renderMain(text, opt, this._loadSideAndNav(path, qs, loadSidebar, cb)), _error => this._fetch404(path, qs, cb));
                 return true;
             }
             _fetch404(path, qs, cb = noop) {
@@ -7112,20 +7112,20 @@
                 const fnLoadSideAndNav = this._loadSideAndNav(path, qs, loadSidebar, cb);
                 if (notFoundPage) {
                     const path404 = this.#get404Path(path, this.config);
-                    this.#request(this.router.getFile(path404), requestHeaders).then(((text, opt) => this._renderMain(text, opt, fnLoadSideAndNav)), (_error => this._renderMain(null, {}, fnLoadSideAndNav)));
+                    this.#request(this.router.getFile(path404), requestHeaders).then((text, opt) => this._renderMain(text, opt, fnLoadSideAndNav), _error => this._renderMain(null, {}, fnLoadSideAndNav));
                     return true;
                 }
                 this._renderMain(null, {}, fnLoadSideAndNav);
                 return false;
             }
             initFetch() {
-                this.$fetch((() => this.callHook("ready")));
+                this.$fetch(() => this.callHook("ready"));
             }
         };
     }
     function Events(Base) {
         return class Events extends Base {
-            #intersectionObserver=new IntersectionObserver((() => {}));
+            #intersectionObserver=new IntersectionObserver(() => {});
             #isScrolling=false;
             #cancelAnchorScroll=noop;
             #title=$$1.title;
@@ -7147,11 +7147,11 @@
                     body.classList.add("sticky");
                     return;
                 }
-                const observer = new IntersectionObserver((entries => {
+                const observer = new IntersectionObserver(entries => {
                     const isIntersecting = entries[0].isIntersecting;
                     const op = isIntersecting ? "remove" : "add";
                     body.classList[op]("sticky");
-                }), {
+                }, {
                     threshold: .01
                 });
                 observer.observe(coverElm);
@@ -7161,7 +7161,7 @@
                 const headingsInView = new Set;
                 let isInitialLoad = true;
                 this.#intersectionObserver?.disconnect();
-                this.#intersectionObserver = new IntersectionObserver((entries => {
+                this.#intersectionObserver = new IntersectionObserver(entries => {
                     if (isInitialLoad) {
                         isInitialLoad = false;
                         return;
@@ -7177,7 +7177,7 @@
                     if (headingsInView.size === 1) {
                         activeHeading = headingsInView.values().next().value;
                     } else if (headingsInView.size > 1) {
-                        activeHeading = Array.from(headingsInView).reduce(((closest, current) => !closest || closest.compareDocumentPosition(current) & Node.DOCUMENT_POSITION_FOLLOWING ? current : closest), null);
+                        activeHeading = Array.from(headingsInView).reduce((closest, current) => !closest || closest.compareDocumentPosition(current) & Node.DOCUMENT_POSITION_FOLLOWING ? current : closest, null);
                     }
                     if (activeHeading) {
                         const id = activeHeading.getAttribute("id");
@@ -7191,50 +7191,50 @@
                             inline: "nearest"
                         });
                     }
-                }), {
+                }, {
                     rootMargin: "0% 0% -50% 0%"
                 });
-                headingElms.forEach((elm => {
+                headingElms.forEach(elm => {
                     this.#intersectionObserver.observe(elm);
-                }));
+                });
             }
             #initKeyBindings() {
                 const {keyBindings: keyBindings} = this.config;
                 const modifierKeys = [ "alt", "ctrl", "meta", "shift" ];
                 if (keyBindings && keyBindings.constructor === Object) {
-                    Object.values(keyBindings || []).forEach((bindingConfig => {
+                    Object.values(keyBindings || []).forEach(bindingConfig => {
                         const {bindings: bindings} = bindingConfig;
                         if (!bindings) {
                             return;
                         }
                         bindingConfig.bindings = Array.isArray(bindings) ? bindings : [ bindings ];
-                        bindingConfig.bindings = bindingConfig.bindings.map((keys => {
+                        bindingConfig.bindings = bindingConfig.bindings.map(keys => {
                             const sortedKeys = [ [], [] ];
                             if (typeof keys === "string") {
                                 keys = keys.split("+");
                             }
-                            keys.forEach((key => {
+                            keys.forEach(key => {
                                 const isModifierKey = modifierKeys.includes(key);
                                 const targetArray = sortedKeys[isModifierKey ? 0 : 1];
                                 const newKeyValue = key.trim().toLowerCase();
                                 targetArray.push(newKeyValue);
-                            }));
-                            sortedKeys.forEach((arr => arr.sort()));
+                            });
+                            sortedKeys.forEach(arr => arr.sort());
                             return sortedKeys.flat();
-                        }));
-                    }));
-                    on("keydown", (e => {
+                        });
+                    });
+                    on("keydown", e => {
                         const isTextEntry = document.activeElement.matches("input, select, textarea");
                         if (isTextEntry) {
                             return;
                         }
                         const bindingConfigs = Object.values(keyBindings || []);
-                        const matchingConfigs = bindingConfigs.filter((({bindings: bindings}) => bindings && bindings.some((keys => keys.every((k => modifierKeys.includes(k) && e[k + "Key"] || e.key === k || e.code.toLowerCase() === k || e.code.toLowerCase() === `key${k}`))))));
-                        matchingConfigs.forEach((({callback: callback}) => {
+                        const matchingConfigs = bindingConfigs.filter(({bindings: bindings}) => bindings && bindings.some(keys => keys.every(k => modifierKeys.includes(k) && e[k + "Key"] || e.key === k || e.code.toLowerCase() === k || e.code.toLowerCase() === `key${k}`)));
+                        matchingConfigs.forEach(({callback: callback}) => {
                             e.preventDefault();
                             callback(e);
-                        }));
-                    }));
+                        });
+                    });
                 }
             }
             #initSidebar() {
@@ -7242,10 +7242,10 @@
                 if (!sidebarElm) {
                     return;
                 }
-                window?.matchMedia?.(`(max-width: ${mobileBreakpoint})`).addEventListener("change", (evt => {
+                window?.matchMedia?.(`(max-width: ${mobileBreakpoint})`).addEventListener("change", evt => {
                     this.#toggleSidebar(!evt.matches);
-                }));
-                on(sidebarElm, "click", (({target: target}) => {
+                });
+                on(sidebarElm, "click", ({target: target}) => {
                     const groupToggle = target.closest('.group-toggle[role="button"]');
                     if (groupToggle) {
                         this.#toggleSidebarGroup(groupToggle);
@@ -7258,14 +7258,14 @@
                         const isCollapsed = linkParent.classList.toggle("collapse");
                         linkElm?.setAttribute("aria-expanded", String(!isCollapsed));
                     }
-                }));
-                on(sidebarElm, "keydown", (event => {
+                });
+                on(sidebarElm, "keydown", event => {
                     const groupToggle = event.target.closest('.group-toggle[role="button"]');
                     if (groupToggle && (event.key === "Enter" || event.key === " ")) {
                         event.preventDefault();
                         this.#toggleSidebarGroup(groupToggle);
                     }
-                }));
+                });
             }
             #toggleSidebarGroup(groupToggle) {
                 const group = groupToggle.closest("li");
@@ -7282,29 +7282,29 @@
                     return;
                 }
                 let lastContentFocusElm;
-                on(contentElm, "focusin", (e => {
+                on(contentElm, "focusin", e => {
                     const focusAttr = "data-restore-focus";
                     lastContentFocusElm?.removeAttribute(focusAttr);
                     lastContentFocusElm = e.target;
                     lastContentFocusElm.setAttribute(focusAttr, "");
-                }));
-                on(toggleElm, "click", (e => {
+                });
+                on(toggleElm, "click", e => {
                     e.stopPropagation();
                     this.#toggleSidebar();
-                }));
+                });
             }
             #initSkipToContent() {
                 const skipElm = document.querySelector("#skip-to-content");
                 if (!skipElm) {
                     return;
                 }
-                skipElm.addEventListener("click", (evt => {
+                skipElm.addEventListener("click", evt => {
                     const focusElm = this.#focusContent();
                     evt.preventDefault();
                     focusElm?.scrollIntoView({
                         behavior: "smooth"
                     });
-                }));
+                });
             }
             onRender() {
                 const {name: name, pageTitleFormatter: pageTitleFormatter} = this.config;
@@ -7376,7 +7376,7 @@
                 if (!sidebarElm) {
                     return false;
                 }
-                const focusElm = findAll(sidebarElm, "a").find((linkElm => linkElm.classList.contains(target.className) && linkElm.href === target.href));
+                const focusElm = findAll(sidebarElm, "a").find(linkElm => linkElm.classList.contains(target.className) && linkElm.href === target.href);
                 if (!focusElm) {
                     return false;
                 }
@@ -7387,18 +7387,18 @@
             }
             #markAppNavActiveElm() {
                 const href = resolveHref(this.router.toURL(this.route.path));
-                [ ".app-nav", ".app-nav-merged" ].forEach((selector => {
+                [ ".app-nav", ".app-nav-merged" ].forEach(selector => {
                     const navElm = find(selector);
                     if (!navElm) {
                         return;
                     }
-                    const newActive = findAll(navElm, "a").sort(((a, b) => b.href.length - a.href.length)).find((a => href.includes(a.href)))?.closest("li");
+                    const newActive = findAll(navElm, "a").sort((a, b) => b.href.length - a.href.length).find(a => href.includes(a.href))?.closest("li");
                     const oldActive = find(navElm, "li.active");
                     if (newActive && newActive !== oldActive) {
                         oldActive?.classList.remove("active");
                         newActive.classList.add("active");
                     }
-                }));
+                });
             }
             #markSidebarActiveElm(href) {
                 href ??= this.router.toURL(this.router.getCurrentPath());
@@ -7438,15 +7438,15 @@
                 const ariaElms = findAll('[aria-controls="__sidebar"]');
                 const inertElms = findAll("body > *:not(main, script), main > .content");
                 const isShow = sidebarElm.classList.toggle("show", force);
-                ariaElms.forEach((toggleElm => {
+                ariaElms.forEach(toggleElm => {
                     const expanded = force ?? sidebarElm.classList.contains("show");
                     toggleElm.setAttribute("aria-expanded", String(expanded));
                     toggleElm.setAttribute("aria-label", expanded ? "Hide primary navigation" : "Show primary navigation");
-                }));
+                });
                 if (isShow && isMobile()) {
-                    inertElms.forEach((elm => elm.setAttribute("inert", "")));
+                    inertElms.forEach(elm => elm.setAttribute("inert", ""));
                 } else {
-                    inertElms.forEach((elm => elm.removeAttribute("inert")));
+                    inertElms.forEach(elm => elm.removeAttribute("inert"));
                 }
                 if (isShow) {
                     sidebarElm.focus();
@@ -7475,14 +7475,14 @@
                 const imageListeners = [];
                 const pendingImageCorrections = [];
                 const removeUserListeners = () => {
-                    userEvents.forEach((eventName => {
+                    userEvents.forEach(eventName => {
                         window.removeEventListener(eventName, cancel);
-                    }));
+                    });
                 };
                 const removeImageListeners = () => {
-                    imageListeners.forEach((({image: image, eventName: eventName, listener: listener}) => {
+                    imageListeners.forEach(({image: image, eventName: eventName, listener: listener}) => {
                         image.removeEventListener(eventName, listener);
-                    }));
+                    });
                     imageListeners.length = 0;
                 };
                 const scrollToHeading = () => {
@@ -7522,7 +7522,7 @@
                     if (correctionFrame) {
                         return;
                     }
-                    correctionFrame = requestAnimationFrame((() => {
+                    correctionFrame = requestAnimationFrame(() => {
                         correctionFrame = 0;
                         if (cancelled) {
                             return;
@@ -7565,7 +7565,7 @@
                         if (remainingImages === 0) {
                             cleanup();
                         }
-                    }));
+                    });
                 };
                 cleanup = () => {
                     if (cancelled) {
@@ -7581,7 +7581,7 @@
                 };
                 cancel = cleanup;
                 const waitForImages = () => {
-                    const images = (contentElm ? Array.from(contentElm.querySelectorAll("img")) : []).filter((image => !image.complete && image.compareDocumentPosition(headingElm) & Node.DOCUMENT_POSITION_FOLLOWING));
+                    const images = (contentElm ? Array.from(contentElm.querySelectorAll("img")) : []).filter(image => !image.complete && image.compareDocumentPosition(headingElm) & Node.DOCUMENT_POSITION_FOLLOWING);
                     if (!images.length) {
                         scheduleScroll();
                         return;
@@ -7598,7 +7598,7 @@
                             cleanup();
                         }
                     };
-                    images.forEach((image => {
+                    images.forEach(image => {
                         let settled = false;
                         const previousHeight = image.getBoundingClientRect().height;
                         const listener = () => {
@@ -7623,38 +7623,38 @@
                             eventName: "error",
                             listener: listener
                         });
-                    }));
+                    });
                     timers.wait = setTimeout(scheduleScroll, 300);
                 };
-                userEvents.forEach((eventName => {
+                userEvents.forEach(eventName => {
                     window.addEventListener(eventName, cancel, {
                         once: true,
                         passive: true
                     });
-                }));
+                });
                 waitForImages();
                 this.#cancelAnchorScroll = cancel;
             }
             #watchNextScroll() {
-                document.addEventListener("scroll", (() => {
+                document.addEventListener("scroll", () => {
                     this.#isScrolling = true;
                     if ("onscrollend" in window) {
-                        document.addEventListener("scrollend", (() => this.#isScrolling = false), {
+                        document.addEventListener("scrollend", () => this.#isScrolling = false, {
                             once: true
                         });
                     } else {
                         let scrollTimer;
                         const callback = () => {
                             clearTimeout(scrollTimer);
-                            scrollTimer = setTimeout((() => {
+                            scrollTimer = setTimeout(() => {
                                 document.removeEventListener("scroll", callback);
                                 this.#isScrolling = false;
-                            }), 100);
+                            }, 100);
                         };
                         document.addEventListener("scroll", callback, false);
                         callback();
                     }
-                }), {
+                }, {
                     once: true
                 });
             }
@@ -7702,7 +7702,7 @@
                     if (typeof virtualRouteContentOrFn === "function") {
                         const fn = virtualRouteContentOrFn;
                         const [next, onNext] = createNextFunction();
-                        onNext((contents => {
+                        onNext(contents => {
                             if (typeof contents === "string") {
                                 return done(contents);
                             } else if (contents === false) {
@@ -7710,7 +7710,7 @@
                             } else {
                                 return asyncMatchNextRoute();
                             }
-                        }));
+                        });
                         if (fn.length <= 2) {
                             const returnedValue = fn(path, matched);
                             return next(returnedValue);
@@ -7815,7 +7815,7 @@
                 }
             }, config.keyBindings);
         }
-        const script = currentScript || Array.from(document.getElementsByTagName("script")).filter((n => /docsify\./.test(n.src)))[0];
+        const script = currentScript || Array.from(document.getElementsByTagName("script")).filter(n => /docsify\./.test(n.src))[0];
         if (script) {
             for (const prop of Object.keys(config)) {
                 const val = script.getAttribute("data-" + hyphenate(prop));
@@ -7845,10 +7845,10 @@
             _lifecycle={};
             initLifecycle() {
                 const hooks = [ "init", "mounted", "beforeEach", "afterEach", "doneEach", "ready" ];
-                hooks.forEach((hook => {
+                hooks.forEach(hook => {
                     const arr = this._hooks[hook] = [];
                     this._lifecycle[hook] = fn => arr.push(fn);
-                }));
+                });
             }
             callHook(hookName, data, next = noop) {
                 const queue = this._hooks[hookName];
@@ -7861,10 +7861,10 @@
                         const errTitle = "Docsify plugin error";
                         if (hookFn.length === 2) {
                             try {
-                                hookFn(data, (result => {
+                                hookFn(data, result => {
                                     data = result === undefined ? data : result;
                                     step(index + 1);
-                                }));
+                                });
                             } catch (err) {
                                 if (catchPluginErrors) {
                                     console.error(errTitle, err);
@@ -7936,7 +7936,7 @@
             this.callHook("mounted");
         }
         initPlugin() {
-            this.config.plugins.forEach((fn => {
+            this.config.plugins.forEach(fn => {
                 try {
                     isFn(fn) && fn(this._lifecycle, this);
                 } catch (err) {
@@ -7947,7 +7947,7 @@
                         throw err;
                     }
                 }
-            }));
+            });
         }
     }
     function initGlobalAPI() {
@@ -7963,5 +7963,5 @@
         window.Prism = prism$1;
     }
     initGlobalAPI();
-    documentReady((() => new Docsify));
+    documentReady(() => new Docsify);
 })();

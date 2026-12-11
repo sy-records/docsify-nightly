@@ -13,9 +13,9 @@
         for (const script of scripts) {
             if (script.src) {
                 const newScript = document.createElement("script");
-                Array.from(script.attributes).forEach((attribute => {
+                Array.from(script.attributes).forEach(attribute => {
                     newScript.setAttribute(attribute.name, attribute.value);
-                }));
+                });
                 script.before(newScript);
                 script.remove();
             }

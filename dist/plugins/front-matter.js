@@ -367,11 +367,11 @@
             const {body: body} = extractor(content);
             return body;
         };
-        hook.beforeEach((content => {
+        hook.beforeEach(content => {
             const {attributes: attributes, body: body} = extractor(content);
             vm.frontmatter = attributes;
             return body;
-        }));
+        });
     };
     window.$docsify = window.$docsify || {};
     window.$docsify.plugins = [ install, ...window.$docsify?.plugins || [] ];

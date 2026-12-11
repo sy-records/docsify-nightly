@@ -9,7 +9,7 @@
     function getAndRemoveConfig(str = "") {
         const config = {};
         if (str) {
-            str = str.replace(/^('|")/, "").replace(/('|")$/, "").replace(/(?:^|\s):([\w-]+:?)=?([\w-%]+)?/g, ((m, key, value) => {
+            str = str.replace(/^('|")/, "").replace(/('|")$/, "").replace(/(?:^|\s):([\w-]+:?)=?([\w-%]+)?/g, (m, key, value) => {
                 if (key.indexOf(":") !== -1) {
                     return m;
                 }
@@ -23,7 +23,7 @@
                     config[key] = value;
                 }
                 return "";
-            })).trim();
+            }).trim();
         }
         return {
             str: str,
@@ -65,7 +65,7 @@
             '"': "&quot;",
             "'": "&#39;"
         };
-        return String(string).replace(/[&<>"']/g, (s => entityMap[s]));
+        return String(string).replace(/[&<>"']/g, s => entityMap[s]);
     }
     function cached(fn) {
         const cache = Object.create(null);
@@ -80,17 +80,17 @@
     function isPrimitive(value) {
         return typeof value === "string" || typeof value === "number";
     }
-    const isAbsolutePath = cached((path => /(:|(\/{2}))/g.test(path)));
-    const getParentPath = cached((path => {
+    const isAbsolutePath = cached(path => /(:|(\/{2}))/g.test(path));
+    const getParentPath = cached(path => {
         if (/\/$/g.test(path)) {
             return path;
         }
         const matchingParts = path.match(/(\S*\/)[^/]+$/);
         return matchingParts ? matchingParts[1] : "";
-    }));
-    const cleanPath = cached((path => path.replace(/^\/+/, "/").replace(/([^:])\/{2,}/g, "$1/")));
+    });
+    const cleanPath = cached(path => path.replace(/^\/+/, "/").replace(/([^:])\/{2,}/g, "$1/"));
     function normaliseFragment(path) {
-        return path.split("/").filter((p => p.indexOf("#") === -1)).join("/");
+        return path.split("/").filter(p => p.indexOf("#") === -1).join("/");
     }
     function getPath(...args) {
         return cleanPath(args.map(normaliseFragment).join("/"));
@@ -288,11 +288,11 @@
         return l;
     }
     function V(l, e) {
-        let t = l.replace(m.findPipe, ((r, i, o) => {
+        let t = l.replace(m.findPipe, (r, i, o) => {
             let u = false, a = i;
             for (;--a >= 0 && o[a] === "\\"; ) u = !u;
             return u ? "|" : " |";
-        })), n = t.split(m.splitPipe), s = 0;
+        }), n = t.split(m.splitPipe), s = 0;
         if (n[0].trim() || n.shift(), n.length > 0 && !n.at(-1)?.trim() && n.pop(), e) if (n.length > e) n.splice(e); else for (;n.length < e; ) n.push("");
         for (;s < n.length; s++) n[s] = n[s].trim().replace(m.slashPipe, "|");
         return n;
@@ -344,12 +344,12 @@
         let n = l.match(t.other.indentCodeCompensation);
         if (n === null) return e;
         let s = n[1];
-        return e.split(`\n`).map((r => {
+        return e.split(`\n`).map(r => {
             let i = r.match(t.other.beginningSpace);
             if (i === null) return r;
             let [o] = i;
             return o.length >= s.length ? r.slice(s.length) : r;
-        })).join(`\n`);
+        }).join(`\n`);
     }
     var w = class {
         options;
@@ -521,7 +521,7 @@
                         }
                     } else a.task && (a.task = false);
                     if (!r.loose) {
-                        let p = a.tokens.filter((h => h.type === "space")), k = p.length > 0 && p.some((h => this.rules.other.anyLine.test(h.raw)));
+                        let p = a.tokens.filter(h => h.type === "space"), k = p.length > 0 && p.some(h => this.rules.other.anyLine.test(h.raw));
                         r.loose = k;
                     }
                 }
@@ -576,12 +576,12 @@
                     header: true,
                     align: i.align[o]
                 });
-                for (let o of r) i.rows.push(V(o, i.header.length).map(((u, a) => ({
+                for (let o of r) i.rows.push(V(o, i.header.length).map((u, a) => ({
                     text: u,
                     tokens: this.lexer.inline(u),
                     header: false,
                     align: i.align[a]
-                }))));
+                })));
                 return i;
             }
         }
@@ -867,9 +867,9 @@
                     break;
                 }
                 let r;
-                if (this.options.extensions?.block?.some((o => (r = o.call({
+                if (this.options.extensions?.block?.some(o => (r = o.call({
                     lexer: this
-                }, e, t)) ? (e = e.substring(r.raw.length), t.push(r), true) : false))) continue;
+                }, e, t)) ? (e = e.substring(r.raw.length), t.push(r), true) : false)) continue;
                 if (r = this.tokenizer.space(e)) {
                     e = e.substring(r.raw.length);
                     let o = t.at(-1);
@@ -928,11 +928,11 @@
                 let i = e;
                 if (this.options.extensions?.startBlock) {
                     let o = 1 / 0, u = e.slice(1), a;
-                    this.options.extensions.startBlock.forEach((c => {
+                    this.options.extensions.startBlock.forEach(c => {
                         a = c.call({
                             lexer: this
                         }, u), typeof a == "number" && a >= 0 && (o = Math.min(o, a));
-                    })), o < 1 / 0 && o >= 0 && (i = e.substring(0, o + 1));
+                    }), o < 1 / 0 && o >= 0 && (i = e.substring(0, o + 1));
                 }
                 if (this.state.top && (r = this.tokenizer.paragraph(i))) {
                     let o = t.at(-1);
@@ -983,9 +983,9 @@
                 }
                 i || (o = ""), i = false;
                 let a;
-                if (this.options.extensions?.inline?.some((p => (a = p.call({
+                if (this.options.extensions?.inline?.some(p => (a = p.call({
                     lexer: this
-                }, e, t)) ? (e = e.substring(a.raw.length), t.push(a), true) : false))) continue;
+                }, e, t)) ? (e = e.substring(a.raw.length), t.push(a), true) : false)) continue;
                 if (a = this.tokenizer.escape(e)) {
                     e = e.substring(a.raw.length), t.push(a);
                     continue;
@@ -1031,11 +1031,11 @@
                 let c = e;
                 if (this.options.extensions?.startInline) {
                     let p = 1 / 0, k = e.slice(1), h;
-                    this.options.extensions.startInline.forEach((R => {
+                    this.options.extensions.startInline.forEach(R => {
                         h = R.call({
                             lexer: this
                         }, k), typeof h == "number" && h >= 0 && (p = Math.min(p, h));
-                    })), p < 1 / 0 && p >= 0 && (c = e.substring(0, p + 1));
+                    }), p < 1 / 0 && p >= 0 && (c = e.substring(0, p + 1));
                 }
                 if (a = this.tokenizer.inlineText(c)) {
                     e = e.substring(a.raw.length), a.raw.slice(-1) !== "_" && (o = a.raw.slice(-1)), 
@@ -1459,10 +1459,10 @@
               default:
                 {
                     let r = s;
-                    this.defaults.extensions?.childTokens?.[r.type] ? this.defaults.extensions.childTokens[r.type].forEach((i => {
+                    this.defaults.extensions?.childTokens?.[r.type] ? this.defaults.extensions.childTokens[r.type].forEach(i => {
                         let o = r[i].flat(1 / 0);
                         n = n.concat(this.walkTokens(o, t));
-                    })) : r.tokens && (n = n.concat(this.walkTokens(r.tokens, t)));
+                    }) : r.tokens && (n = n.concat(this.walkTokens(r.tokens, t)));
                 }
             }
             return n;
@@ -1472,11 +1472,11 @@
                 renderers: {},
                 childTokens: {}
             };
-            return e.forEach((n => {
+            return e.forEach(n => {
                 let s = {
                     ...n
                 };
-                if (s.async = this.defaults.async || s.async || false, n.extensions && (n.extensions.forEach((r => {
+                if (s.async = this.defaults.async || s.async || false, n.extensions && (n.extensions.forEach(r => {
                     if (!r.name) throw new Error("extension name required");
                     if ("renderer" in r) {
                         let i = t.renderers[r.name];
@@ -1491,7 +1491,7 @@
                         i ? i.unshift(r.tokenizer) : t[r.level] = [ r.tokenizer ], r.start && (r.level === "block" ? t.startBlock ? t.startBlock.push(r.start) : t.startBlock = [ r.start ] : r.level === "inline" && (t.startInline ? t.startInline.push(r.start) : t.startInline = [ r.start ]));
                     }
                     "childTokens" in r && r.childTokens && (t.childTokens[r.name] = r.childTokens);
-                })), s.extensions = t), n.renderer) {
+                }), s.extensions = t), n.renderer) {
                     let r = this.defaults.renderer || new y(this.defaults);
                     for (let i in n.renderer) {
                         if (!(i in r)) throw new Error(`renderer '${i}' does not exist`);
@@ -1552,7 +1552,7 @@
                     ...this.defaults,
                     ...s
                 };
-            })), this;
+            }), this;
         }
         setOptions(e) {
             return this.defaults = {
@@ -1648,7 +1648,7 @@
         "&#39;": "'"
     };
     function unescape(string) {
-        return string && reHasEscapedHtml.test(string) ? string.replace(reEscapedHtml, (entity => htmlUnescapes[entity] || "'")) : string || "";
+        return string && reHasEscapedHtml.test(string) ? string.replace(reEscapedHtml, entity => htmlUnescapes[entity] || "'") : string || "";
     }
     const reUnescapedHtml = /[&<>"']/g;
     const reHasUnescapedHtml = RegExp(reUnescapedHtml.source);
@@ -1660,7 +1660,7 @@
         "'": "&#39;"
     };
     function escape(string) {
-        return string && reHasUnescapedHtml.test(string) ? string.replace(reUnescapedHtml, (chr => htmlEscapes[chr])) : string || "";
+        return string && reHasUnescapedHtml.test(string) ? string.replace(reUnescapedHtml, chr => htmlEscapes[chr]) : string || "";
     }
     function helpersCleanup(string) {
         return string && string.replace("!>", "").replace("?>", "");
@@ -1802,7 +1802,7 @@
         (function(module, exports$1) {
             (function(e, t) {
                 module.exports = t();
-            })(dexie_min, (function() {
+            })(dexie_min, function() {
                 var s = function(e, t) {
                     return (s = Object.setPrototypeOf || {
                         __proto__: []
@@ -1824,9 +1824,9 @@
                 }
                 var f = "undefined" != typeof globalThis ? globalThis : "undefined" != typeof self ? self : "undefined" != typeof window ? window : commonjsGlobal, x = Object.keys, k = Array.isArray;
                 function a(t, n) {
-                    return "object" != typeof n || x(n).forEach((function(e) {
+                    return "object" != typeof n || x(n).forEach(function(e) {
                         t[e] = n[e];
-                    })), t;
+                    }), t;
                 }
                 "undefined" == typeof Promise || f.Promise || (f.Promise = Promise);
                 var c = Object.getPrototypeOf, n = {}.hasOwnProperty;
@@ -1834,9 +1834,9 @@
                     return n.call(e, t);
                 }
                 function r(t, n) {
-                    "function" == typeof n && (n = n(c(t))), ("undefined" == typeof Reflect ? x : Reflect.ownKeys)(n).forEach((function(e) {
+                    "function" == typeof n && (n = n(c(t))), ("undefined" == typeof Reflect ? x : Reflect.ownKeys)(n).forEach(function(e) {
                         l(t, e, n[e]);
-                    }));
+                    });
                 }
                 var u = Object.defineProperty;
                 function l(e, t, n, r) {
@@ -1908,15 +1908,15 @@
                 function w(e) {
                     return t.apply([], e);
                 }
-                var e = "BigUint64Array,BigInt64Array,Array,Boolean,String,Date,RegExp,Blob,File,FileList,FileSystemFileHandle,FileSystemDirectoryHandle,ArrayBuffer,DataView,Uint8ClampedArray,ImageBitmap,ImageData,Map,Set,CryptoKey".split(",").concat(w([ 8, 16, 32, 64 ].map((function(t) {
-                    return [ "Int", "Uint", "Float" ].map((function(e) {
+                var e = "BigUint64Array,BigInt64Array,Array,Boolean,String,Date,RegExp,Blob,File,FileList,FileSystemFileHandle,FileSystemDirectoryHandle,ArrayBuffer,DataView,Uint8ClampedArray,ImageBitmap,ImageData,Map,Set,CryptoKey".split(",").concat(w([ 8, 16, 32, 64 ].map(function(t) {
+                    return [ "Int", "Uint", "Float" ].map(function(e) {
                         return e + t + "Array";
-                    }));
-                })))).filter((function(e) {
+                    });
+                }))).filter(function(e) {
                     return f[e];
-                })), K = new Set(e.map((function(e) {
+                }), K = new Set(e.map(function(e) {
                     return f[e];
-                })));
+                }));
                 var E = null;
                 function S(e) {
                     E = new WeakMap;
@@ -1982,28 +1982,28 @@
                     this.name = e, this.message = t;
                 }
                 function L(e, t) {
-                    return e + ". Errors: " + Object.keys(t).map((function(e) {
+                    return e + ". Errors: " + Object.keys(t).map(function(e) {
                         return t[e].toString();
-                    })).filter((function(e, t, n) {
+                    }).filter(function(e, t, n) {
                         return n.indexOf(e) === t;
-                    })).join("\n");
+                    }).join("\n");
                 }
                 function U(e, t, n, r) {
                     this.failures = t, this.failedKeys = r, this.successCount = n, this.message = L(e, t);
                 }
                 function V(e, t) {
-                    this.name = "BulkError", this.failures = Object.keys(t).map((function(e) {
+                    this.name = "BulkError", this.failures = Object.keys(t).map(function(e) {
                         return t[e];
-                    })), this.failuresByPos = t, this.message = L(e, this.failures);
+                    }), this.failuresByPos = t, this.message = L(e, this.failures);
                 }
                 o(N).from(Error).extend({
                     toString: function() {
                         return this.name + ": " + this.message;
                     }
                 }), o(U).from(N), o(V).from(N);
-                var z = F.reduce((function(e, t) {
+                var z = F.reduce(function(e, t) {
                     return e[t] = t + "Error", e;
-                }), {}), W = N, Y = F.reduce((function(e, n) {
+                }, {}), W = N, Y = F.reduce(function(e, n) {
                     var r = n + "Error";
                     function t(e, t) {
                         this.name = r, e ? "string" == typeof e ? (this.message = "".concat(e).concat(t ? "\n " + t : ""), 
@@ -2011,15 +2011,15 @@
                         this.inner = e) : (this.message = M[n] || r, this.inner = null);
                     }
                     return o(t).from(W), e[n] = t, e;
-                }), {});
+                }, {});
                 Y.Syntax = SyntaxError, Y.Type = TypeError, Y.Range = RangeError;
-                var $ = R.reduce((function(e, t) {
+                var $ = R.reduce(function(e, t) {
                     return e[t + "Error"] = Y[t], e;
-                }), {});
-                var Q = F.reduce((function(e, t) {
+                }, {});
+                var Q = F.reduce(function(e, t) {
                     return -1 === [ "Syntax", "Type", "Range" ].indexOf(t) && (e[t + "Error"] = Y[t]), 
                     e;
-                }), {});
+                }, {});
                 function G() {}
                 function X(e) {
                     return e;
@@ -2074,9 +2074,9 @@
                         var e = i.apply(this, arguments);
                         if (e && "function" == typeof e.then) {
                             for (var t = this, n = arguments.length, r = new Array(n); n--; ) r[n] = arguments[n];
-                            return e.then((function() {
+                            return e.then(function() {
                                 return o.apply(t, r);
-                            }));
+                            });
                         }
                         return o.apply(this, arguments);
                     };
@@ -2114,15 +2114,15 @@
                     }
                     this._state = null, this._value = null, ++t.ref, function t(r, e) {
                         try {
-                            e((function(n) {
+                            e(function(n) {
                                 if (null === r._state) {
                                     if (n === r) throw new TypeError("A promise cannot be resolved with itself.");
                                     var e = r._lib && je();
-                                    n && "function" == typeof n.then ? t(r, (function(e, t) {
+                                    n && "function" == typeof n.then ? t(r, function(e, t) {
                                         n instanceof _e ? n._then(e, t) : n.then(e, t);
-                                    })) : (r._state = !0, r._value = n, Pe(r)), e && Ae();
+                                    }) : (r._state = !0, r._value = n, Pe(r)), e && Ae();
                                 }
-                            }), Oe.bind(null, r));
+                            }, Oe.bind(null, r));
                         } catch (e) {
                             Oe(r, e);
                         }
@@ -2132,9 +2132,9 @@
                     get: function() {
                         var u = me, t = Fe;
                         function e(n, r) {
-                            var i = this, o = !u.global && (u !== me || t !== Fe), a = o && !Ue(), e = new _e((function(e, t) {
+                            var i = this, o = !u.global && (u !== me || t !== Fe), a = o && !Ue(), e = new _e(function(e, t) {
                                 Ke(i, new ke(Qe(n, u, o, a), Qe(r, u, o, a), e, t, u));
-                            }));
+                            });
                             return this._consoleTask && (e._consoleTask = this._consoleTask), e;
                         }
                         return e.prototype = ae, e;
@@ -2155,18 +2155,18 @@
                 function Oe(e, t) {
                     var n, r;
                     pe.push(t), null === e._state && (n = e._lib && je(), t = ye(t), e._state = false, 
-                    e._value = t, r = e, de.some((function(e) {
+                    e._value = t, r = e, de.some(function(e) {
                         return e._value === r._value;
-                    })) || de.push(r), Pe(e), n && Ae());
+                    }) || de.push(r), Pe(e), n && Ae());
                 }
                 function Pe(e) {
                     var t = e._listeners;
                     e._listeners = [];
                     for (var n = 0, r = t.length; n < r; ++n) Ke(e, t[n]);
                     var i = e._PSD;
-                    --i.ref || i.finalize(), 0 === ge && (++ge, le((function() {
+                    --i.ref || i.finalize(), 0 === ge && (++ge, le(function() {
                         0 == --ge && Ce();
-                    }), []));
+                    }, []));
                 }
                 function Ke(e, t) {
                     if (null !== e._state) {
@@ -2178,9 +2178,9 @@
                 function Ee(e, t, n) {
                     try {
                         var r, i = t._value;
-                        !t._state && pe.length && (pe = []), r = ie && t._consoleTask ? t._consoleTask.run((function() {
+                        !t._state && pe.length && (pe = []), r = ie && t._consoleTask ? t._consoleTask.run(function() {
                             return e(i);
-                        })) : e(i), t._state || -1 !== pe.indexOf(i) || function(e) {
+                        }) : e(i), t._state || -1 !== pe.indexOf(i) || function(e) {
                             var t = de.length;
                             for (;t; ) if (de[--t]._value === e._value) return de.splice(t, 1);
                         }(t), n.resolve(r);
@@ -2191,9 +2191,9 @@
                     }
                 }
                 function Se() {
-                    $e(ve, (function() {
+                    $e(ve, function() {
                         je() && Ae();
-                    }));
+                    });
                 }
                 function je() {
                     var e = fe;
@@ -2211,9 +2211,9 @@
                 }
                 function Ce() {
                     var e = de;
-                    de = [], e.forEach((function(e) {
+                    de = [], e.forEach(function(e) {
                         e._PSD.onunhandled.call(null, e._value, e);
-                    }));
+                    });
                     for (var t = we.slice(0), n = t.length; n; ) t[--n]();
                 }
                 function Te(e) {
@@ -2240,59 +2240,59 @@
                     catch: function(e) {
                         if (1 === arguments.length) return this.then(null, e);
                         var t = e, n = arguments[1];
-                        return "function" == typeof t ? this.then(null, (function(e) {
+                        return "function" == typeof t ? this.then(null, function(e) {
                             return (e instanceof t ? n : Te)(e);
-                        })) : this.then(null, (function(e) {
+                        }) : this.then(null, function(e) {
                             return (e && e.name === t ? n : Te)(e);
-                        }));
+                        });
                     },
                     finally: function(t) {
-                        return this.then((function(e) {
-                            return _e.resolve(t()).then((function() {
+                        return this.then(function(e) {
+                            return _e.resolve(t()).then(function() {
                                 return e;
-                            }));
-                        }), (function(e) {
-                            return _e.resolve(t()).then((function() {
+                            });
+                        }, function(e) {
+                            return _e.resolve(t()).then(function() {
                                 return Te(e);
-                            }));
-                        }));
+                            });
+                        });
                     },
                     timeout: function(r, i) {
                         var o = this;
-                        return r < 1 / 0 ? new _e((function(e, t) {
-                            var n = setTimeout((function() {
+                        return r < 1 / 0 ? new _e(function(e, t) {
+                            var n = setTimeout(function() {
                                 return t(new Y.Timeout(i));
-                            }), r);
+                            }, r);
                             o.then(e, t).finally(clearTimeout.bind(null, n));
-                        })) : this;
+                        }) : this;
                     }
                 }), "undefined" != typeof Symbol && Symbol.toStringTag && l(_e.prototype, Symbol.toStringTag, "Dexie.Promise"), 
                 ve.env = Ye(), r(_e, {
                     all: function() {
                         var o = I.apply(null, arguments).map(Ve);
-                        return new _e((function(n, r) {
+                        return new _e(function(n, r) {
                             0 === o.length && n([]);
                             var i = o.length;
-                            o.forEach((function(e, t) {
-                                return _e.resolve(e).then((function(e) {
+                            o.forEach(function(e, t) {
+                                return _e.resolve(e).then(function(e) {
                                     o[t] = e, --i || n(o);
-                                }), r);
-                            }));
-                        }));
+                                }, r);
+                            });
+                        });
                     },
                     resolve: function(n) {
-                        return n instanceof _e ? n : n && "function" == typeof n.then ? new _e((function(e, t) {
+                        return n instanceof _e ? n : n && "function" == typeof n.then ? new _e(function(e, t) {
                             n.then(e, t);
-                        })) : new _e(ae, true, n);
+                        }) : new _e(ae, true, n);
                     },
                     reject: Te,
                     race: function() {
                         var e = I.apply(null, arguments).map(Ve);
-                        return new _e((function(t, n) {
-                            e.map((function(e) {
+                        return new _e(function(t, n) {
+                            e.map(function(e) {
                                 return _e.resolve(e).then(t, n);
-                            }));
-                        }));
+                            });
+                        });
                     },
                     PSD: {
                         get: function() {
@@ -2326,57 +2326,57 @@
                         }
                     },
                     follow: function(i, n) {
-                        return new _e((function(e, t) {
-                            return Ne((function(n, r) {
+                        return new _e(function(e, t) {
+                            return Ne(function(n, r) {
                                 var e = me;
-                                e.unhandleds = [], e.onunhandled = r, e.finalize = J((function() {
+                                e.unhandleds = [], e.onunhandled = r, e.finalize = J(function() {
                                     var t, e = this;
                                     t = function() {
                                         0 === e.unhandleds.length ? n() : r(e.unhandleds[0]);
-                                    }, we.push((function e() {
+                                    }, we.push(function e() {
                                         t(), we.splice(we.indexOf(e), 1);
-                                    })), ++ge, le((function() {
+                                    }), ++ge, le(function() {
                                         0 == --ge && Ce();
-                                    }), []);
-                                }), e.finalize), i();
-                            }), n, e, t);
-                        }));
+                                    }, []);
+                                }, e.finalize), i();
+                            }, n, e, t);
+                        });
                     }
-                }), se && (se.allSettled && l(_e, "allSettled", (function() {
+                }), se && (se.allSettled && l(_e, "allSettled", function() {
                     var e = I.apply(null, arguments).map(Ve);
-                    return new _e((function(n) {
+                    return new _e(function(n) {
                         0 === e.length && n([]);
                         var r = e.length, i = new Array(r);
-                        e.forEach((function(e, t) {
-                            return _e.resolve(e).then((function(e) {
+                        e.forEach(function(e, t) {
+                            return _e.resolve(e).then(function(e) {
                                 return i[t] = {
                                     status: "fulfilled",
                                     value: e
                                 };
-                            }), (function(e) {
+                            }, function(e) {
                                 return i[t] = {
                                     status: "rejected",
                                     reason: e
                                 };
-                            })).then((function() {
+                            }).then(function() {
                                 return --r || n(i);
-                            }));
-                        }));
-                    }));
-                })), se.any && "undefined" != typeof AggregateError && l(_e, "any", (function() {
+                            });
+                        });
+                    });
+                }), se.any && "undefined" != typeof AggregateError && l(_e, "any", function() {
                     var e = I.apply(null, arguments).map(Ve);
-                    return new _e((function(n, r) {
+                    return new _e(function(n, r) {
                         0 === e.length && r(new AggregateError([]));
                         var i = e.length, o = new Array(i);
-                        e.forEach((function(e, t) {
-                            return _e.resolve(e).then((function(e) {
+                        e.forEach(function(e, t) {
+                            return _e.resolve(e).then(function(e) {
                                 return n(e);
-                            }), (function(e) {
+                            }, function(e) {
                                 o[t] = e, --i || r(new AggregateError(o));
-                            }));
-                        }));
-                    }));
-                })), se.withResolvers && (_e.withResolvers = se.withResolvers));
+                            });
+                        });
+                    });
+                }), se.withResolvers && (_e.withResolvers = se.withResolvers));
                 var De = {
                     awaits: 0,
                     echoes: 0,
@@ -2411,11 +2411,11 @@
                     true);
                 }
                 function Ve(e) {
-                    return De.echoes && e && e.constructor === se ? (Le(), e.then((function(e) {
+                    return De.echoes && e && e.constructor === se ? (Le(), e.then(function(e) {
                         return Ue(), e;
-                    }), (function(e) {
+                    }, function(e) {
                         return Ue(), Xe(e);
-                    }))) : e;
+                    })) : e;
                 }
                 function ze() {
                     var e = Be[Be.length - 1];
@@ -2537,9 +2537,9 @@
                     }
                     var u = je();
                     try {
-                        var s = n && n.db._novip === this.db._novip ? n === me.trans ? n._promise(e, a, t) : Ne((function() {
+                        var s = n && n.db._novip === this.db._novip ? n === me.trans ? n._promise(e, a, t) : Ne(function() {
                             return n._promise(e, a, t);
-                        }), {
+                        }, {
                             trans: n,
                             transless: me.transless || me
                         }) : function t(n, r, i, o) {
@@ -2551,86 +2551,86 @@
                                     return e.name === z.InvalidState && n.isOpen() && 0 < --n._state.PR1398_maxLoop ? (console.warn("Dexie: Need to reopen db"), 
                                     n.close({
                                         disableAutoOpen: !1
-                                    }), n.open().then((function() {
+                                    }), n.open().then(function() {
                                         return t(n, r, i, o);
-                                    }))) : Xe(e);
+                                    })) : Xe(e);
                                 }
-                                return a._promise(r, (function(e, t) {
-                                    return Ne((function() {
+                                return a._promise(r, function(e, t) {
+                                    return Ne(function() {
                                         return me.trans = a, o(e, t, a);
-                                    }));
-                                })).then((function(e) {
+                                    });
+                                }).then(function(e) {
                                     if ("readwrite" === r) try {
                                         a.idbtrans.commit();
                                     } catch (e) {}
-                                    return "readonly" === r ? e : a._completion.then((function() {
+                                    return "readonly" === r ? e : a._completion.then(function() {
                                         return e;
-                                    }));
-                                }));
+                                    });
+                                });
                             }
                             if (n._state.openComplete) return Xe(new Y.DatabaseClosed(n._state.dbOpenError));
                             if (!n._state.isBeingOpened) {
                                 if (!n._state.autoOpen) return Xe(new Y.DatabaseClosed);
                                 n.open().catch(G);
                             }
-                            return n._state.dbReadyPromise.then((function() {
+                            return n._state.dbReadyPromise.then(function() {
                                 return t(n, r, i, o);
-                            }));
+                            });
                         }(this.db, e, [ this.name ], a);
-                        return o && (s._consoleTask = o, s = s.catch((function(e) {
+                        return o && (s._consoleTask = o, s = s.catch(function(e) {
                             return console.trace(e), Xe(e);
-                        }))), s;
+                        })), s;
                     } finally {
                         u && Ae();
                     }
                 }, ht.prototype.get = function(t, e) {
                     var n = this;
-                    return t && t.constructor === Object ? this.where(t).first(e) : null == t ? Xe(new Y.Type("Invalid argument to Table.get()")) : this._trans("readonly", (function(e) {
+                    return t && t.constructor === Object ? this.where(t).first(e) : null == t ? Xe(new Y.Type("Invalid argument to Table.get()")) : this._trans("readonly", function(e) {
                         return n.core.get({
                             trans: e,
                             key: t
-                        }).then((function(e) {
+                        }).then(function(e) {
                             return n.hook.reading.fire(e);
-                        }));
-                    })).then(e);
+                        });
+                    }).then(e);
                 }, ht.prototype.where = function(o) {
                     if ("string" == typeof o) return new this.db.WhereClause(this, o);
                     if (k(o)) return new this.db.WhereClause(this, "[".concat(o.join("+"), "]"));
                     var n = x(o);
                     if (1 === n.length) return this.where(n[0]).equals(o[n[0]]);
-                    var e = this.schema.indexes.concat(this.schema.primKey).filter((function(t) {
-                        if (t.compound && n.every((function(e) {
+                    var e = this.schema.indexes.concat(this.schema.primKey).filter(function(t) {
+                        if (t.compound && n.every(function(e) {
                             return 0 <= t.keyPath.indexOf(e);
-                        }))) {
+                        })) {
                             for (var e = 0; e < n.length; ++e) if (-1 === n.indexOf(t.keyPath[e])) return false;
                             return true;
                         }
                         return false;
-                    })).sort((function(e, t) {
+                    }).sort(function(e, t) {
                         return e.keyPath.length - t.keyPath.length;
-                    }))[0];
+                    })[0];
                     if (e && this.db._maxKey !== He) {
                         var t = e.keyPath.slice(0, n.length);
-                        return this.where(t).equals(t.map((function(e) {
+                        return this.where(t).equals(t.map(function(e) {
                             return o[e];
-                        })));
+                        }));
                     }
                     !e && ie && console.warn("The query ".concat(JSON.stringify(o), " on ").concat(this.name, " would benefit from a ") + "compound index [".concat(n.join("+"), "]"));
                     var a = this.schema.idxByName;
                     function u(e, t) {
                         return 0 === st(e, t);
                     }
-                    var r = n.reduce((function(e, t) {
+                    var r = n.reduce(function(e, t) {
                         var n = e[0], r = e[1], e = a[t], i = o[t];
                         return [ n || e, n || !e ? it(r, e && e.multi ? function(e) {
                             e = O(e, t);
-                            return k(e) && e.some((function(e) {
+                            return k(e) && e.some(function(e) {
                                 return u(i, e);
-                            }));
+                            });
                         } : function(e) {
                             return u(i, O(e, t));
                         }) : r ];
-                    }), [ null, null ]), t = r[0], r = r[1];
+                    }, [ null, null ]), t = r[0], r = r[1];
                     return t ? this.where(t.name).equals(o[t.keyPath]).filter(r) : e ? this.filter(r) : this.where(n).equals("");
                 }, ht.prototype.filter = function(e) {
                     return this.toCollection().and(e);
@@ -2671,9 +2671,9 @@
                     }), i.prototype.table = function() {
                         return n;
                     }, r = i);
-                    for (var o = new Set, a = r.prototype; a; a = c(a)) Object.getOwnPropertyNames(a).forEach((function(e) {
+                    for (var o = new Set, a = r.prototype; a; a = c(a)) Object.getOwnPropertyNames(a).forEach(function(e) {
                         return o.add(e);
-                    }));
+                    });
                     function u(e) {
                         if (!e) return e;
                         var t, n = Object.create(r.prototype);
@@ -2685,84 +2685,84 @@
                     return this.schema.readHook && this.hook.reading.unsubscribe(this.schema.readHook), 
                     this.schema.readHook = u, this.hook("reading", u), r;
                 }, ht.prototype.defineClass = function() {
-                    return this.mapToClass((function(e) {
+                    return this.mapToClass(function(e) {
                         a(this, e);
-                    }));
+                    });
                 }, ht.prototype.add = function(t, n) {
                     var r = this, e = this.schema.primKey, i = e.auto, o = e.keyPath, a = t;
-                    return o && i && (a = at(o)(t)), this._trans("readwrite", (function(e) {
+                    return o && i && (a = at(o)(t)), this._trans("readwrite", function(e) {
                         return r.core.mutate({
                             trans: e,
                             type: "add",
                             keys: null != n ? [ n ] : null,
                             values: [ a ]
                         });
-                    })).then((function(e) {
+                    }).then(function(e) {
                         return e.numFailures ? _e.reject(e.failures[0]) : e.lastResult;
-                    })).then((function(e) {
+                    }).then(function(e) {
                         if (o) try {
                             P(t, o, e);
                         } catch (e) {}
                         return e;
-                    }));
+                    });
                 }, ht.prototype.update = function(e, t) {
                     if ("object" != typeof e || k(e)) return this.where(":id").equals(e).modify(t);
                     e = O(e, this.schema.primKey.keyPath);
                     return void 0 === e ? Xe(new Y.InvalidArgument("Given object does not contain its primary key")) : this.where(":id").equals(e).modify(t);
                 }, ht.prototype.put = function(t, n) {
                     var r = this, e = this.schema.primKey, i = e.auto, o = e.keyPath, a = t;
-                    return o && i && (a = at(o)(t)), this._trans("readwrite", (function(e) {
+                    return o && i && (a = at(o)(t)), this._trans("readwrite", function(e) {
                         return r.core.mutate({
                             trans: e,
                             type: "put",
                             values: [ a ],
                             keys: null != n ? [ n ] : null
                         });
-                    })).then((function(e) {
+                    }).then(function(e) {
                         return e.numFailures ? _e.reject(e.failures[0]) : e.lastResult;
-                    })).then((function(e) {
+                    }).then(function(e) {
                         if (o) try {
                             P(t, o, e);
                         } catch (e) {}
                         return e;
-                    }));
+                    });
                 }, ht.prototype.delete = function(t) {
                     var n = this;
-                    return this._trans("readwrite", (function(e) {
+                    return this._trans("readwrite", function(e) {
                         return n.core.mutate({
                             trans: e,
                             type: "delete",
                             keys: [ t ]
                         });
-                    })).then((function(e) {
+                    }).then(function(e) {
                         return e.numFailures ? _e.reject(e.failures[0]) : void 0;
-                    }));
+                    });
                 }, ht.prototype.clear = function() {
                     var t = this;
-                    return this._trans("readwrite", (function(e) {
+                    return this._trans("readwrite", function(e) {
                         return t.core.mutate({
                             trans: e,
                             type: "deleteRange",
                             range: ot
                         });
-                    })).then((function(e) {
+                    }).then(function(e) {
                         return e.numFailures ? _e.reject(e.failures[0]) : void 0;
-                    }));
+                    });
                 }, ht.prototype.bulkGet = function(t) {
                     var n = this;
-                    return this._trans("readonly", (function(e) {
+                    return this._trans("readonly", function(e) {
                         return n.core.getMany({
                             keys: t,
                             trans: e
-                        }).then((function(e) {
-                            return e.map((function(e) {
+                        }).then(function(e) {
+                            return e.map(function(e) {
                                 return n.hook.reading.fire(e);
-                            }));
-                        }));
-                    }));
+                            });
+                        });
+                    });
                 }, ht.prototype.bulkAdd = function(r, e, t) {
                     var o = this, a = Array.isArray(e) ? e : void 0, u = (t = t || (a ? void 0 : e)) ? t.allKeys : void 0;
-                    return this._trans("readwrite", (function(e) {
+                    return this._trans("readwrite", function(e) {
                         var t = o.schema.primKey, n = t.auto, t = t.keyPath;
                         if (t && a) throw new Y.InvalidArgument("bulkAdd(): keys argument invalid on tables with inbound keys");
                         if (a && a.length !== r.length) throw new Y.InvalidArgument("Arguments objects and keys must have the same length");
@@ -2773,15 +2773,15 @@
                             keys: a,
                             values: t,
                             wantResults: u
-                        }).then((function(e) {
+                        }).then(function(e) {
                             var t = e.numFailures, n = e.results, r = e.lastResult, e = e.failures;
                             if (0 === t) return u ? n : r;
                             throw new V("".concat(o.name, ".bulkAdd(): ").concat(t, " of ").concat(i, " operations failed"), e);
-                        }));
-                    }));
+                        });
+                    });
                 }, ht.prototype.bulkPut = function(r, e, t) {
                     var o = this, a = Array.isArray(e) ? e : void 0, u = (t = t || (a ? void 0 : e)) ? t.allKeys : void 0;
-                    return this._trans("readwrite", (function(e) {
+                    return this._trans("readwrite", function(e) {
                         var t = o.schema.primKey, n = t.auto, t = t.keyPath;
                         if (t && a) throw new Y.InvalidArgument("bulkPut(): keys argument invalid on tables with inbound keys");
                         if (a && a.length !== r.length) throw new Y.InvalidArgument("Arguments objects and keys must have the same length");
@@ -2792,26 +2792,26 @@
                             keys: a,
                             values: t,
                             wantResults: u
-                        }).then((function(e) {
+                        }).then(function(e) {
                             var t = e.numFailures, n = e.results, r = e.lastResult, e = e.failures;
                             if (0 === t) return u ? n : r;
                             throw new V("".concat(o.name, ".bulkPut(): ").concat(t, " of ").concat(i, " operations failed"), e);
-                        }));
-                    }));
+                        });
+                    });
                 }, ht.prototype.bulkUpdate = function(t) {
-                    var h = this, n = this.core, r = t.map((function(e) {
+                    var h = this, n = this.core, r = t.map(function(e) {
                         return e.key;
-                    })), i = t.map((function(e) {
+                    }), i = t.map(function(e) {
                         return e.changes;
-                    })), d = [];
-                    return this._trans("readwrite", (function(e) {
+                    }), d = [];
+                    return this._trans("readwrite", function(e) {
                         return n.getMany({
                             trans: e,
                             keys: r,
                             cache: "clone"
-                        }).then((function(c) {
+                        }).then(function(c) {
                             var l = [], f = [];
-                            t.forEach((function(e, t) {
+                            t.forEach(function(e, t) {
                                 var n = e.key, r = e.changes, i = c[t];
                                 if (i) {
                                     for (var o = 0, a = Object.keys(r); o < a.length; o++) {
@@ -2822,7 +2822,7 @@
                                     }
                                     d.push(t), l.push(n), f.push(i);
                                 }
-                            }));
+                            });
                             var s = l.length;
                             return n.mutate({
                                 trans: e,
@@ -2833,7 +2833,7 @@
                                     keys: r,
                                     changeSpecs: i
                                 }
-                            }).then((function(e) {
+                            }).then(function(e) {
                                 var t = e.numFailures, n = e.failures;
                                 if (0 === t) return s;
                                 for (var r = 0, i = Object.keys(n); r < i.length; r++) {
@@ -2841,22 +2841,22 @@
                                     null != u && (o = n[a], delete n[a], n[u] = o);
                                 }
                                 throw new V("".concat(h.name, ".bulkUpdate(): ").concat(t, " of ").concat(s, " operations failed"), n);
-                            }));
-                        }));
-                    }));
+                            });
+                        });
+                    });
                 }, ht.prototype.bulkDelete = function(t) {
                     var r = this, i = t.length;
-                    return this._trans("readwrite", (function(e) {
+                    return this._trans("readwrite", function(e) {
                         return r.core.mutate({
                             trans: e,
                             type: "delete",
                             keys: t
                         });
-                    })).then((function(e) {
+                    }).then(function(e) {
                         var t = e.numFailures, n = e.lastResult, e = e.failures;
                         if (0 === t) return n;
                         throw new V("".concat(r.name, ".bulkDelete(): ").concat(t, " of ").concat(i, " operations failed"), e);
-                    }));
+                    });
                 }, ht);
                 function ht() {}
                 function dt(i) {
@@ -2882,27 +2882,27 @@
                                     -1 === o.subscribers.indexOf(e) && (o.subscribers.push(e), o.fire = n(o.fire, e));
                                 },
                                 unsubscribe: function(t) {
-                                    o.subscribers = o.subscribers.filter((function(e) {
+                                    o.subscribers = o.subscribers.filter(function(e) {
                                         return e !== t;
-                                    })), o.fire = o.subscribers.reduce(n, r);
+                                    }), o.fire = o.subscribers.reduce(n, r);
                                 }
                             };
                             return a[e] = t[e] = o;
                         }
-                        x(i = e).forEach((function(e) {
+                        x(i = e).forEach(function(e) {
                             var t = i[e];
                             if (k(t)) u(e, i[e][0], i[e][1]); else {
                                 if ("asap" !== t) throw new Y.InvalidArgument("Invalid event config");
-                                var n = u(e, X, (function() {
+                                var n = u(e, X, function() {
                                     for (var e = arguments.length, t = new Array(e); e--; ) t[e] = arguments[e];
-                                    n.subscribers.forEach((function(e) {
-                                        v((function() {
+                                    n.subscribers.forEach(function(e) {
+                                        v(function() {
                                             e.apply(null, t);
-                                        }));
-                                    }));
-                                }));
+                                        });
+                                    });
+                                });
                             }
-                        }));
+                        });
                     }
                 }
                 function pt(e, t) {
@@ -2946,11 +2946,11 @@
                     if (e.or) {
                         var u = {}, r = function(e, t, n) {
                             var r, i;
-                            a && !a(t, n, (function(e) {
+                            a && !a(t, n, function(e) {
                                 return t.stop(e);
-                            }), (function(e) {
+                            }, function(e) {
                                 return t.fail(e);
-                            })) || ("[object ArrayBuffer]" === (i = "" + (r = t.primaryKey)) && (i = "" + new Uint8Array(r)), 
+                            }) || ("[object ArrayBuffer]" === (i = "" + (r = t.primaryKey)) && (i = "" + new Uint8Array(r)), 
                             m(u, i) || (u[i] = true, o(e, t, n)));
                         };
                         return Promise.all([ e.or._iterate(r, t), _t(gt(e, n, t), e.algorithm, r, !e.keysOnly && e.valueMapper) ]);
@@ -2961,22 +2961,22 @@
                     var a = qe(o ? function(e, t, n) {
                         return i(o(e), t, n);
                     } : i);
-                    return e.then((function(n) {
-                        if (n) return n.start((function() {
+                    return e.then(function(n) {
+                        if (n) return n.start(function() {
                             var t = function() {
                                 return n.continue();
                             };
-                            r && !r(n, (function(e) {
+                            r && !r(n, function(e) {
                                 return t = e;
-                            }), (function(e) {
+                            }, function(e) {
                                 n.stop(e), t = G;
-                            }), (function(e) {
+                            }, function(e) {
                                 n.fail(e), t = G;
-                            })) || a(n.value, n, (function(e) {
+                            }) || a(n.value, n, function(e) {
                                 return t = e;
-                            })), t();
-                        }));
-                    }));
+                            }), t();
+                        });
+                    });
                 }
                 var xt = (kt.prototype.execute = function(e) {
                     var t = this["@@propmod"];
@@ -2993,9 +2993,9 @@
                     }
                     if (void 0 !== t.remove) {
                         var r = t.remove;
-                        if (k(r)) return k(e) ? e.filter((function(e) {
+                        if (k(r)) return k(e) ? e.filter(function(e) {
                             return !r.includes(e);
-                        })).sort() : [];
+                        }).sort() : [];
                         if ("number" == typeof r) return Number(e) - r;
                         if ("bigint" == typeof r) try {
                             return BigInt(e) - r;
@@ -3028,12 +3028,12 @@
                     return this._ctx.valueMapper = null, this;
                 }, Pt.prototype.each = function(t) {
                     var n = this._ctx;
-                    return this._read((function(e) {
+                    return this._read(function(e) {
                         return wt(n, t, e, n.table.core);
-                    }));
+                    });
                 }, Pt.prototype.count = function(e) {
                     var i = this;
-                    return this._read((function(e) {
+                    return this._read(function(e) {
                         var t = i._ctx, n = t.table.core;
                         if (yt(t, true)) return n.count({
                             trans: e,
@@ -3041,16 +3041,16 @@
                                 index: bt(t, n.schema),
                                 range: t.range
                             }
-                        }).then((function(e) {
+                        }).then(function(e) {
                             return Math.min(e, t.limit);
-                        }));
+                        });
                         var r = 0;
-                        return wt(t, (function() {
+                        return wt(t, function() {
                             return ++r, false;
-                        }), e, n).then((function() {
+                        }, e, n).then(function() {
                             return r;
-                        }));
-                    })).then(e);
+                        });
+                    }).then(e);
                 }, Pt.prototype.sortBy = function(e, t) {
                     var n = e.split(".").reverse(), r = n[0], i = n.length - 1;
                     function o(e, t) {
@@ -3060,12 +3060,12 @@
                     function u(e, t) {
                         return st(o(e, i), o(t, i)) * a;
                     }
-                    return this.toArray((function(e) {
+                    return this.toArray(function(e) {
                         return e.sort(u);
-                    })).then(t);
+                    }).then(t);
                 }, Pt.prototype.toArray = function(e) {
                     var o = this;
-                    return this._read((function(e) {
+                    return this._read(function(e) {
                         var t = o._ctx;
                         if ("next" === t.dir && yt(t, true) && 0 < t.limit) {
                             var n = t.valueMapper, r = bt(t, t.table.core.schema);
@@ -3077,55 +3077,55 @@
                                     index: r,
                                     range: t.range
                                 }
-                            }).then((function(e) {
+                            }).then(function(e) {
                                 e = e.result;
                                 return n ? e.map(n) : e;
-                            }));
+                            });
                         }
                         var i = [];
-                        return wt(t, (function(e) {
+                        return wt(t, function(e) {
                             return i.push(e);
-                        }), e, t.table.core).then((function() {
+                        }, e, t.table.core).then(function() {
                             return i;
-                        }));
-                    }), e);
+                        });
+                    }, e);
                 }, Pt.prototype.offset = function(t) {
                     var e = this._ctx;
-                    return t <= 0 || (e.offset += t, yt(e) ? mt(e, (function() {
+                    return t <= 0 || (e.offset += t, yt(e) ? mt(e, function() {
                         var n = t;
                         return function(e, t) {
-                            return 0 === n || (1 === n ? --n : t((function() {
+                            return 0 === n || (1 === n ? --n : t(function() {
                                 e.advance(n), n = 0;
-                            })), false);
+                            }), false);
                         };
-                    })) : mt(e, (function() {
+                    }) : mt(e, function() {
                         var e = t;
                         return function() {
                             return --e < 0;
                         };
-                    }))), this;
+                    })), this;
                 }, Pt.prototype.limit = function(e) {
-                    return this._ctx.limit = Math.min(this._ctx.limit, e), mt(this._ctx, (function() {
+                    return this._ctx.limit = Math.min(this._ctx.limit, e), mt(this._ctx, function() {
                         var r = e;
                         return function(e, t, n) {
                             return --r <= 0 && t(n), 0 <= r;
                         };
-                    }), true), this;
+                    }, true), this;
                 }, Pt.prototype.until = function(r, i) {
-                    return vt(this._ctx, (function(e, t, n) {
+                    return vt(this._ctx, function(e, t, n) {
                         return !r(e.value) || (t(n), i);
-                    })), this;
+                    }), this;
                 }, Pt.prototype.first = function(e) {
-                    return this.limit(1).toArray((function(e) {
+                    return this.limit(1).toArray(function(e) {
                         return e[0];
-                    })).then(e);
+                    }).then(e);
                 }, Pt.prototype.last = function(e) {
                     return this.reverse().first(e);
                 }, Pt.prototype.filter = function(t) {
                     var e;
-                    return vt(this._ctx, (function(e) {
+                    return vt(this._ctx, function(e) {
                         return t(e.value);
-                    })), (e = this._ctx).isMatch = it(e.isMatch, t), this;
+                    }), (e = this._ctx).isMatch = it(e.isMatch, t), this;
                 }, Pt.prototype.and = function(e) {
                     return this.filter(e);
                 }, Pt.prototype.or = function(e) {
@@ -3137,28 +3137,28 @@
                     return this.reverse();
                 }, Pt.prototype.eachKey = function(n) {
                     var e = this._ctx;
-                    return e.keysOnly = !e.isMatch, this.each((function(e, t) {
+                    return e.keysOnly = !e.isMatch, this.each(function(e, t) {
                         n(t.key, t);
-                    }));
+                    });
                 }, Pt.prototype.eachUniqueKey = function(e) {
                     return this._ctx.unique = "unique", this.eachKey(e);
                 }, Pt.prototype.eachPrimaryKey = function(n) {
                     var e = this._ctx;
-                    return e.keysOnly = !e.isMatch, this.each((function(e, t) {
+                    return e.keysOnly = !e.isMatch, this.each(function(e, t) {
                         n(t.primaryKey, t);
-                    }));
+                    });
                 }, Pt.prototype.keys = function(e) {
                     var t = this._ctx;
                     t.keysOnly = !t.isMatch;
                     var n = [];
-                    return this.each((function(e, t) {
+                    return this.each(function(e, t) {
                         n.push(t.key);
-                    })).then((function() {
+                    }).then(function() {
                         return n;
-                    })).then(e);
+                    }).then(e);
                 }, Pt.prototype.primaryKeys = function(e) {
                     var n = this._ctx;
-                    if ("next" === n.dir && yt(n, true) && 0 < n.limit) return this._read((function(e) {
+                    if ("next" === n.dir && yt(n, true) && 0 < n.limit) return this._read(function(e) {
                         var t = bt(n, n.table.core.schema);
                         return n.table.core.query({
                             trans: e,
@@ -3169,35 +3169,35 @@
                                 range: n.range
                             }
                         });
-                    })).then((function(e) {
+                    }).then(function(e) {
                         return e.result;
-                    })).then(e);
+                    }).then(e);
                     n.keysOnly = !n.isMatch;
                     var r = [];
-                    return this.each((function(e, t) {
+                    return this.each(function(e, t) {
                         r.push(t.primaryKey);
-                    })).then((function() {
+                    }).then(function() {
                         return r;
-                    })).then(e);
+                    }).then(e);
                 }, Pt.prototype.uniqueKeys = function(e) {
                     return this._ctx.unique = "unique", this.keys(e);
                 }, Pt.prototype.firstKey = function(e) {
-                    return this.limit(1).keys((function(e) {
+                    return this.limit(1).keys(function(e) {
                         return e[0];
-                    })).then(e);
+                    }).then(e);
                 }, Pt.prototype.lastKey = function(e) {
                     return this.reverse().firstKey(e);
                 }, Pt.prototype.distinct = function() {
                     var e = this._ctx, e = e.index && e.table.schema.idxByName[e.index];
                     if (!e || !e.multi) return this;
                     var n = {};
-                    return vt(this._ctx, (function(e) {
+                    return vt(this._ctx, function(e) {
                         var t = e.primaryKey.toString(), e = m(n, t);
                         return n[t] = true, !e;
-                    })), this;
+                    }), this;
                 }, Pt.prototype.modify = function(w) {
                     var n = this, r = this._ctx;
-                    return this._write((function(d) {
+                    return this._write(function(d) {
                         var a, u, p;
                         p = "function" == typeof w ? w : (a = x(w), u = a.length, function(e) {
                             for (var t = false, n = 0; n < u; ++n) {
@@ -3217,14 +3217,14 @@
                             }
                         }
                         var s = [], c = 0, t = [];
-                        return n.clone().primaryKeys().then((function(l) {
+                        return n.clone().primaryKeys().then(function(l) {
                             function f(s) {
                                 var c = Math.min(b, l.length - s);
                                 return y.getMany({
                                     trans: d,
                                     keys: l.slice(s, s + c),
                                     cache: "immutable"
-                                }).then((function(e) {
+                                }).then(function(e) {
                                     for (var n = [], t = [], r = v ? [] : null, i = [], o = 0; o < c; ++o) {
                                         var a = e[o], u = {
                                             value: S(a),
@@ -3237,10 +3237,10 @@
                                         trans: d,
                                         type: "add",
                                         values: n
-                                    }).then((function(e) {
+                                    }).then(function(e) {
                                         for (var t in e.failures) i.splice(parseInt(t), 1);
                                         g(n.length, e);
-                                    }))).then((function() {
+                                    })).then(function() {
                                         return (0 < t.length || h && "object" == typeof w) && y.mutate({
                                             trans: d,
                                             type: "put",
@@ -3249,37 +3249,37 @@
                                             criteria: h,
                                             changeSpec: "function" != typeof w && w,
                                             isAdditionalChunk: 0 < s
-                                        }).then((function(e) {
+                                        }).then(function(e) {
                                             return g(t.length, e);
-                                        }));
-                                    })).then((function() {
+                                        });
+                                    }).then(function() {
                                         return (0 < i.length || h && w === Kt) && y.mutate({
                                             trans: d,
                                             type: "delete",
                                             keys: i,
                                             criteria: h,
                                             isAdditionalChunk: 0 < s
-                                        }).then((function(e) {
+                                        }).then(function(e) {
                                             return g(i.length, e);
-                                        }));
-                                    })).then((function() {
+                                        });
+                                    }).then(function() {
                                         return l.length > s + c && f(s + b);
-                                    }));
-                                }));
+                                    });
+                                });
                             }
                             var h = yt(r) && r.limit === 1 / 0 && ("function" != typeof w || w === Kt) && {
                                 index: r.index,
                                 range: r.range
                             };
-                            return f(0).then((function() {
+                            return f(0).then(function() {
                                 if (0 < s.length) throw new U("Error modifying one or more objects", s, c, t);
                                 return l.length;
-                            }));
-                        }));
-                    }));
+                            });
+                        });
+                    });
                 }, Pt.prototype.delete = function() {
                     var i = this._ctx, n = i.range;
-                    return yt(i) && (i.isPrimKey || 3 === n.type) ? this._write((function(e) {
+                    return yt(i) && (i.isPrimKey || 3 === n.type) ? this._write(function(e) {
                         var t = i.table.core.schema.primaryKey, r = n;
                         return i.table.core.count({
                             trans: e,
@@ -3287,22 +3287,22 @@
                                 index: t,
                                 range: r
                             }
-                        }).then((function(n) {
+                        }).then(function(n) {
                             return i.table.core.mutate({
                                 trans: e,
                                 type: "deleteRange",
                                 range: r
-                            }).then((function(e) {
+                            }).then(function(e) {
                                 var t = e.failures;
                                 e.lastResult, e.results;
                                 e = e.numFailures;
-                                if (e) throw new U("Could not delete some values", Object.keys(t).map((function(e) {
+                                if (e) throw new U("Could not delete some values", Object.keys(t).map(function(e) {
                                     return t[e];
-                                })), n - e);
+                                }), n - e);
                                 return n - e;
-                            }));
-                        }));
-                    })) : this.modify(Kt);
+                            });
+                        });
+                    }) : this.modify(Kt);
                 }, Pt);
                 function Pt() {}
                 var Kt = function(e, t) {
@@ -3319,15 +3319,15 @@
                     return e._ctx.error = new (n || TypeError)(t), e;
                 }
                 function At(e) {
-                    return new e.Collection(e, (function() {
+                    return new e.Collection(e, function() {
                         return qt("");
-                    })).limit(0);
+                    }).limit(0);
                 }
                 function Ct(e, s, n, r) {
                     var i, c, l, f, h, d, p, y = n.length;
-                    if (!n.every((function(e) {
+                    if (!n.every(function(e) {
                         return "string" == typeof e;
-                    }))) return jt(e, Ze);
+                    })) return jt(e, Ze);
                     function t(e) {
                         i = "next" === e ? function(e) {
                             return e.toUpperCase();
@@ -3338,29 +3338,29 @@
                         } : function(e) {
                             return e.toUpperCase();
                         }, l = "next" === e ? Et : St;
-                        var t = n.map((function(e) {
+                        var t = n.map(function(e) {
                             return {
                                 lower: c(e),
                                 upper: i(e)
                             };
-                        })).sort((function(e, t) {
+                        }).sort(function(e, t) {
                             return l(e.lower, t.lower);
-                        }));
-                        f = t.map((function(e) {
+                        });
+                        f = t.map(function(e) {
                             return e.upper;
-                        })), h = t.map((function(e) {
+                        }), h = t.map(function(e) {
                             return e.lower;
-                        })), p = "next" === (d = e) ? "" : r;
+                        }), p = "next" === (d = e) ? "" : r;
                     }
                     t("next");
-                    e = new e.Collection(e, (function() {
+                    e = new e.Collection(e, function() {
                         return Tt(f[0], h[y - 1] + r);
-                    }));
+                    });
                     e._ondirectionchange = function(e) {
                         t(e);
                     };
                     var v = 0;
-                    return e._addAlgorithm((function(e, t, n) {
+                    return e._addAlgorithm(function(e, t, n) {
                         var r = e.key;
                         if ("string" != typeof r) return false;
                         var i = c(r);
@@ -3379,7 +3379,7 @@
                         return t(null !== o ? function() {
                             e.continue(o + p);
                         } : n), false;
-                    })), e;
+                    }), e;
                 }
                 function Tt(e, t, n, r) {
                     return {
@@ -3406,54 +3406,54 @@
                 }), It.prototype.between = function(e, t, n, r) {
                     n = false !== n, r = true === r;
                     try {
-                        return 0 < this._cmp(e, t) || 0 === this._cmp(e, t) && (n || r) && (!n || !r) ? At(this) : new this.Collection(this, (function() {
+                        return 0 < this._cmp(e, t) || 0 === this._cmp(e, t) && (n || r) && (!n || !r) ? At(this) : new this.Collection(this, function() {
                             return Tt(e, t, !n, !r);
-                        }));
+                        });
                     } catch (e) {
                         return jt(this, Je);
                     }
                 }, It.prototype.equals = function(e) {
-                    return null == e ? jt(this, Je) : new this.Collection(this, (function() {
+                    return null == e ? jt(this, Je) : new this.Collection(this, function() {
                         return qt(e);
-                    }));
+                    });
                 }, It.prototype.above = function(e) {
-                    return null == e ? jt(this, Je) : new this.Collection(this, (function() {
+                    return null == e ? jt(this, Je) : new this.Collection(this, function() {
                         return Tt(e, void 0, true);
-                    }));
+                    });
                 }, It.prototype.aboveOrEqual = function(e) {
-                    return null == e ? jt(this, Je) : new this.Collection(this, (function() {
+                    return null == e ? jt(this, Je) : new this.Collection(this, function() {
                         return Tt(e, void 0, false);
-                    }));
+                    });
                 }, It.prototype.below = function(e) {
-                    return null == e ? jt(this, Je) : new this.Collection(this, (function() {
+                    return null == e ? jt(this, Je) : new this.Collection(this, function() {
                         return Tt(void 0, e, false, true);
-                    }));
+                    });
                 }, It.prototype.belowOrEqual = function(e) {
-                    return null == e ? jt(this, Je) : new this.Collection(this, (function() {
+                    return null == e ? jt(this, Je) : new this.Collection(this, function() {
                         return Tt(void 0, e);
-                    }));
+                    });
                 }, It.prototype.startsWith = function(e) {
                     return "string" != typeof e ? jt(this, Ze) : this.between(e, e + He, true, true);
                 }, It.prototype.startsWithIgnoreCase = function(e) {
-                    return "" === e ? this.startsWith(e) : Ct(this, (function(e, t) {
+                    return "" === e ? this.startsWith(e) : Ct(this, function(e, t) {
                         return 0 === e.indexOf(t[0]);
-                    }), [ e ], He);
+                    }, [ e ], He);
                 }, It.prototype.equalsIgnoreCase = function(e) {
-                    return Ct(this, (function(e, t) {
+                    return Ct(this, function(e, t) {
                         return e === t[0];
-                    }), [ e ], "");
+                    }, [ e ], "");
                 }, It.prototype.anyOfIgnoreCase = function() {
                     var e = I.apply(D, arguments);
-                    return 0 === e.length ? At(this) : Ct(this, (function(e, t) {
+                    return 0 === e.length ? At(this) : Ct(this, function(e, t) {
                         return -1 !== t.indexOf(e);
-                    }), e, "");
+                    }, e, "");
                 }, It.prototype.startsWithAnyOfIgnoreCase = function() {
                     var e = I.apply(D, arguments);
-                    return 0 === e.length ? At(this) : Ct(this, (function(t, e) {
-                        return e.some((function(e) {
+                    return 0 === e.length ? At(this) : Ct(this, function(t, e) {
+                        return e.some(function(e) {
                             return 0 === t.indexOf(e);
-                        }));
-                    }), e, He);
+                        });
+                    }, e, He);
                 }, It.prototype.anyOf = function() {
                     var t = this, i = I.apply(D, arguments), o = this._cmp;
                     try {
@@ -3462,19 +3462,19 @@
                         return jt(this, Je);
                     }
                     if (0 === i.length) return At(this);
-                    var e = new this.Collection(this, (function() {
+                    var e = new this.Collection(this, function() {
                         return Tt(i[0], i[i.length - 1]);
-                    }));
+                    });
                     e._ondirectionchange = function(e) {
                         o = "next" === e ? t._ascending : t._descending, i.sort(o);
                     };
                     var a = 0;
-                    return e._addAlgorithm((function(e, t, n) {
+                    return e._addAlgorithm(function(e, t, n) {
                         for (var r = e.key; 0 < o(r, i[a]); ) if (++a === i.length) return t(n), false;
-                        return 0 === o(r, i[a]) || (t((function() {
+                        return 0 === o(r, i[a]) || (t(function() {
                             e.continue(i[a]);
-                        })), false);
-                    })), e;
+                        }), false);
+                    }), e;
                 }, It.prototype.notEqual = function(e) {
                     return this.inAnyRange([ [ -1 / 0, e ], [ e, this.db._maxKey ] ], {
                         includeLowers: false,
@@ -3488,9 +3488,9 @@
                     } catch (e) {
                         return jt(this, Je);
                     }
-                    var t = e.reduce((function(e, t) {
+                    var t = e.reduce(function(e, t) {
                         return e ? e.concat([ [ e[e.length - 1][1], t ] ]) : [ [ -1 / 0, t ] ];
-                    }), null);
+                    }, null);
                     return t.push([ e[e.length - 1], this.db._maxKey ]), this.inAnyRange(t, {
                         includeLowers: false,
                         includeUppers: false
@@ -3498,16 +3498,16 @@
                 }, It.prototype.inAnyRange = function(e, t) {
                     var o = this, a = this._cmp, u = this._ascending, n = this._descending, s = this._min, c = this._max;
                     if (0 === e.length) return At(this);
-                    if (!e.every((function(e) {
+                    if (!e.every(function(e) {
                         return void 0 !== e[0] && void 0 !== e[1] && u(e[0], e[1]) <= 0;
-                    }))) return jt(this, "First argument to inAnyRange() must be an Array of two-value Arrays [lower,upper] where upper must not be lower than lower", Y.InvalidArgument);
+                    })) return jt(this, "First argument to inAnyRange() must be an Array of two-value Arrays [lower,upper] where upper must not be lower than lower", Y.InvalidArgument);
                     var r = !t || false !== t.includeLowers, i = t && true === t.includeUppers;
                     var l, f = u;
                     function h(e, t) {
                         return f(e[0], t[0]);
                     }
                     try {
-                        (l = e.reduce((function(e, t) {
+                        (l = e.reduce(function(e, t) {
                             for (var n = 0, r = e.length; n < r; ++n) {
                                 var i = e[n];
                                 if (a(t[0], i[1]) < 0 && 0 < a(t[1], i[0])) {
@@ -3516,7 +3516,7 @@
                                 }
                             }
                             return n === r && e.push(t), e;
-                        }), [])).sort(h);
+                        }, [])).sort(h);
                     } catch (e) {
                         return jt(this, Je);
                     }
@@ -3529,30 +3529,30 @@
                     } : function(e) {
                         return 0 <= n(e, l[d][0]);
                     };
-                    var v = p, e = new this.Collection(this, (function() {
+                    var v = p, e = new this.Collection(this, function() {
                         return Tt(l[0][0], l[l.length - 1][1], !r, !i);
-                    }));
+                    });
                     return e._ondirectionchange = function(e) {
                         f = "next" === e ? (v = p, u) : (v = y, n), l.sort(h);
-                    }, e._addAlgorithm((function(e, t, n) {
+                    }, e._addAlgorithm(function(e, t, n) {
                         for (var r, i = e.key; v(i); ) if (++d === l.length) return t(n), false;
-                        return !p(r = i) && !y(r) || (0 === o._cmp(i, l[d][1]) || 0 === o._cmp(i, l[d][0]) || t((function() {
+                        return !p(r = i) && !y(r) || (0 === o._cmp(i, l[d][1]) || 0 === o._cmp(i, l[d][0]) || t(function() {
                             f === u ? e.continue(l[d][0]) : e.continue(l[d][1]);
-                        })), false);
-                    })), e;
+                        }), false);
+                    }), e;
                 }, It.prototype.startsWithAnyOf = function() {
                     var e = I.apply(D, arguments);
-                    return e.every((function(e) {
+                    return e.every(function(e) {
                         return "string" == typeof e;
-                    })) ? 0 === e.length ? At(this) : this.inAnyRange(e.map((function(e) {
+                    }) ? 0 === e.length ? At(this) : this.inAnyRange(e.map(function(e) {
                         return [ e, e + He ];
-                    }))) : jt(this, "startsWithAnyOf() only works with strings");
+                    })) : jt(this, "startsWithAnyOf() only works with strings");
                 }, It);
                 function It() {}
                 function Bt(t) {
-                    return qe((function(e) {
+                    return qe(function(e) {
                         return Rt(e), t(e.target.error), false;
-                    }));
+                    });
                 }
                 function Rt(e) {
                     e.stopPropagation && e.stopPropagation(), e.preventDefault && e.preventDefault();
@@ -3587,58 +3587,58 @@
                     if (!this.active) throw new Y.TransactionInactive;
                     return y(null === this._completion._state), (t = this.idbtrans = t || (this.db.core || e).transaction(this.storeNames, this.mode, {
                         durability: this.chromeTransactionDurability
-                    })).onerror = qe((function(e) {
+                    })).onerror = qe(function(e) {
                         Rt(e), n._reject(t.error);
-                    })), t.onabort = qe((function(e) {
+                    }), t.onabort = qe(function(e) {
                         Rt(e), n.active && n._reject(new Y.Abort(t.error)), n.active = false, n.on("abort").fire(e);
-                    })), t.oncomplete = qe((function() {
+                    }), t.oncomplete = qe(function() {
                         n.active = false, n._resolve(), "mutatedParts" in t && Nt.storagemutated.fire(t.mutatedParts);
-                    })), this;
+                    }), this;
                 }, Ut.prototype._promise = function(n, r, i) {
                     var o = this;
                     if ("readwrite" === n && "readwrite" !== this.mode) return Xe(new Y.ReadOnly("Transaction is readonly"));
                     if (!this.active) return Xe(new Y.TransactionInactive);
-                    if (this._locked()) return new _e((function(e, t) {
+                    if (this._locked()) return new _e(function(e, t) {
                         o._blockedFuncs.push([ function() {
                             o._promise(n, r, i).then(e, t);
                         }, me ]);
-                    }));
-                    if (i) return Ne((function() {
-                        var e = new _e((function(e, t) {
+                    });
+                    if (i) return Ne(function() {
+                        var e = new _e(function(e, t) {
                             o._lock();
                             var n = r(e, t, o);
                             n && n.then && n.then(e, t);
-                        }));
-                        return e.finally((function() {
+                        });
+                        return e.finally(function() {
                             return o._unlock();
-                        })), e._lib = true, e;
-                    }));
-                    var e = new _e((function(e, t) {
+                        }), e._lib = true, e;
+                    });
+                    var e = new _e(function(e, t) {
                         var n = r(e, t, o);
                         n && n.then && n.then(e, t);
-                    }));
+                    });
                     return e._lib = true, e;
                 }, Ut.prototype._root = function() {
                     return this.parent ? this.parent._root() : this;
                 }, Ut.prototype.waitFor = function(e) {
                     var t, r = this._root(), i = _e.resolve(e);
-                    r._waitingFor ? r._waitingFor = r._waitingFor.then((function() {
+                    r._waitingFor ? r._waitingFor = r._waitingFor.then(function() {
                         return i;
-                    })) : (r._waitingFor = i, r._waitingQueue = [], t = r.idbtrans.objectStore(r.storeNames[0]), 
+                    }) : (r._waitingFor = i, r._waitingQueue = [], t = r.idbtrans.objectStore(r.storeNames[0]), 
                     function e() {
                         for (++r._spinCount; r._waitingQueue.length; ) r._waitingQueue.shift()();
                         r._waitingFor && (t.get(-1 / 0).onsuccess = e);
                     }());
                     var o = r._waitingFor;
-                    return new _e((function(t, n) {
-                        i.then((function(e) {
+                    return new _e(function(t, n) {
+                        i.then(function(e) {
                             return r._waitingQueue.push(qe(t.bind(null, e)));
-                        }), (function(e) {
+                        }, function(e) {
                             return r._waitingQueue.push(qe(n.bind(null, e)));
-                        })).finally((function() {
+                        }).finally(function() {
                             r._waitingFor === o && (r._waitingFor = null);
-                        }));
-                    }));
+                        });
+                    });
                 }, Ut.prototype.abort = function() {
                     this.active && (this.active = false, this.idbtrans && this.idbtrans.abort(), this._reject(new Y.Abort));
                 }, Ut.prototype.table = function(e) {
@@ -3672,10 +3672,10 @@
                         mappedClass: null,
                         idxByName: (r = function(e) {
                             return [ e.name, e ];
-                        }, n.reduce((function(e, t, n) {
+                        }, n.reduce(function(e, t, n) {
                             n = r(t, n);
                             return n && (e[n[0]] = n[1]), e;
-                        }), {}))
+                        }, {}))
                     };
                     var r;
                 }
@@ -3721,7 +3721,7 @@
                             schema: e,
                             mutate: function(e) {
                                 var y = e.trans, v = e.type, m = e.keys, b = e.values, g = e.range;
-                                return new Promise((function(t, e) {
+                                return new Promise(function(t, e) {
                                     t = qe(t);
                                     var n = y.objectStore(w), r = null == n.keyPath, i = "put" === v || "add" === v;
                                     if (!i && "delete" !== v && "deleteRange" !== v) throw new Error("Invalid operation type: " + v);
@@ -3753,25 +3753,25 @@
                                         o.onerror = u; else for (d = 0; d < a; ++d) s.push(o = n[v](f[d])), o.onerror = u;
                                     }
                                     function p(e) {
-                                        e = e.target.result, s.forEach((function(e, t) {
+                                        e = e.target.result, s.forEach(function(e, t) {
                                             return null != e.error && (c[t] = e.error);
-                                        })), t({
+                                        }), t({
                                             numFailures: l,
                                             failures: c,
-                                            results: "delete" === v ? m : s.map((function(e) {
+                                            results: "delete" === v ? m : s.map(function(e) {
                                                 return e.result;
-                                            })),
+                                            }),
                                             lastResult: e
                                         });
                                     }
                                     o.onerror = function(e) {
                                         u(e), p(e);
                                     }, o.onsuccess = p;
-                                }));
+                                });
                             },
                             getMany: function(e) {
                                 var f = e.trans, h = e.keys;
-                                return new Promise((function(t, e) {
+                                return new Promise(function(t, e) {
                                     t = qe(t);
                                     for (var n, r = f.objectStore(w), i = h.length, o = new Array(i), a = 0, u = 0, s = function(e) {
                                         e = e.target;
@@ -3779,20 +3779,20 @@
                                     }, c = Bt(e), l = 0; l < i; ++l) null != h[l] && ((n = r.get(h[l]))._pos = l, n.onsuccess = s, 
                                     n.onerror = c, ++a);
                                     0 === a && t(o);
-                                }));
+                                });
                             },
                             get: function(e) {
                                 var r = e.trans, i = e.key;
-                                return new Promise((function(t, e) {
+                                return new Promise(function(t, e) {
                                     t = qe(t);
                                     var n = r.objectStore(w).get(i);
                                     n.onsuccess = function(e) {
                                         return t(e.target.result);
                                     }, n.onerror = Bt(e);
-                                }));
+                                });
                             },
                             query: (h = s, function(f) {
-                                return new Promise((function(n, e) {
+                                return new Promise(function(n, e) {
                                     n = qe(n);
                                     var r, i, o, t = f.trans, a = f.values, u = f.limit, s = f.query, c = u === 1 / 0 ? void 0 : u, l = s.index, s = s.range, t = t.objectStore(w), l = l.isPrimaryKey ? t : t.index(l.name), s = _(s);
                                     if (0 === u) return n({
@@ -3811,14 +3811,14 @@
                                             result: o
                                         });
                                     }, i.onerror = Bt(e));
-                                }));
+                                });
                             }),
                             openCursor: function(e) {
                                 var c = e.trans, o = e.values, a = e.query, u = e.reverse, l = e.unique;
-                                return new Promise((function(t, n) {
+                                return new Promise(function(t, n) {
                                     t = qe(t);
                                     var e = a.index, r = a.range, i = c.objectStore(w), i = e.isPrimaryKey ? i : i.index(e.name), e = u ? l ? "prevunique" : "prev" : l ? "nextunique" : "next", s = !o && "openKeyCursor" in i ? i.openKeyCursor(_(r), e) : i.openCursor(_(r), e);
-                                    s.onerror = Bt(n), s.onsuccess = qe((function(e) {
+                                    s.onerror = Bt(n), s.onsuccess = qe(function(e) {
                                         var r, i, o, a, u = s.result;
                                         u ? (u.___id = ++Gt, u.done = false, r = u.continue.bind(u), i = (i = u.continuePrimaryKey) && i.bind(u), 
                                         o = u.advance.bind(u), a = function() {
@@ -3827,11 +3827,11 @@
                                             throw new Error("Cursor not started");
                                         }, u.fail = qe(n), u.next = function() {
                                             var e = this, t = 1;
-                                            return this.start((function() {
+                                            return this.start(function() {
                                                 return t-- ? e.continue() : e.stop();
-                                            })).then((function() {
+                                            }).then(function() {
                                                 return e;
-                                            }));
+                                            });
                                         }, u.start = function(e) {
                                             function t() {
                                                 if (s.result) try {
@@ -3842,35 +3842,35 @@
                                                     throw new Error("Cursor behind last entry");
                                                 }, u.stop();
                                             }
-                                            var n = new Promise((function(t, e) {
+                                            var n = new Promise(function(t, e) {
                                                 t = qe(t), s.onerror = Bt(e), u.fail = e, u.stop = function(e) {
                                                     u.stop = u.continue = u.continuePrimaryKey = u.advance = a, t(e);
                                                 };
-                                            }));
-                                            return s.onsuccess = qe((function(e) {
+                                            });
+                                            return s.onsuccess = qe(function(e) {
                                                 s.onsuccess = t, t();
-                                            })), u.continue = r, u.continuePrimaryKey = i, u.advance = o, t(), n;
+                                            }), u.continue = r, u.continuePrimaryKey = i, u.advance = o, t(), n;
                                         }, t(u)) : t(null);
-                                    }), n);
-                                }));
+                                    }, n);
+                                });
                             },
                             count: function(e) {
                                 var t = e.query, i = e.trans, o = t.index, a = t.range;
-                                return new Promise((function(t, e) {
+                                return new Promise(function(t, e) {
                                     var n = i.objectStore(w), r = o.isPrimaryKey ? n : n.index(o.name), n = _(a), r = n ? r.count(n) : r.count();
-                                    r.onsuccess = qe((function(e) {
+                                    r.onsuccess = qe(function(e) {
                                         return t(e.target.result);
-                                    })), r.onerror = Bt(e);
-                                }));
+                                    }), r.onerror = Bt(e);
+                                });
                             }
                         };
                     }
                     var r, o, a, u = (o = t, a = Qt((r = e).objectStoreNames), {
                         schema: {
                             name: r.name,
-                            tables: a.map((function(e) {
+                            tables: a.map(function(e) {
                                 return o.objectStore(e);
-                            })).map((function(t) {
+                            }).map(function(t) {
                                 var e = t.keyPath, n = t.autoIncrement, r = k(e), i = {}, n = {
                                     name: t.name,
                                     primaryKey: {
@@ -3883,9 +3883,9 @@
                                         unique: true,
                                         extractKey: $t(e)
                                     },
-                                    indexes: Qt(t.indexNames).map((function(e) {
+                                    indexes: Qt(t.indexNames).map(function(e) {
                                         return t.index(e);
-                                    })).map((function(e) {
+                                    }).map(function(e) {
                                         var t = e.name, n = e.unique, r = e.multiEntry, e = e.keyPath, r = {
                                             name: t,
                                             compound: k(e),
@@ -3895,19 +3895,19 @@
                                             extractKey: $t(e)
                                         };
                                         return i[Xt(e)] = r;
-                                    })),
+                                    }),
                                     getIndexByKeyPath: function(e) {
                                         return i[Xt(e)];
                                     }
                                 };
                                 return i[":id"] = n.primaryKey, null != e && (i[Xt(e)] = n.primaryKey), n;
-                            }))
+                            })
                         },
                         hasGetAll: 0 < a.length && "getAll" in o.objectStore(a[0]) && !("undefined" != typeof navigator && /Safari/.test(navigator.userAgent) && !/(Chrome\/|Edge\/)/.test(navigator.userAgent) && [].concat(navigator.userAgent.match(/Safari\/(\d*)/))[1] < 604)
                     }), t = u.schema, s = u.hasGetAll, u = t.tables.map(n), c = {};
-                    return u.forEach((function(e) {
+                    return u.forEach(function(e) {
                         return c[e.name] = e;
-                    })), {
+                    }), {
                         stack: "dbcore",
                         transaction: e.transaction.bind(e),
                         table: function(e) {
@@ -3922,25 +3922,25 @@
                 function Jt(e, t, n, r) {
                     var i = n.IDBKeyRange;
                     return n.indexedDB, {
-                        dbcore: (r = Ht(t, i, r), e.dbcore.reduce((function(e, t) {
+                        dbcore: (r = Ht(t, i, r), e.dbcore.reduce(function(e, t) {
                             t = t.create;
                             return _(_({}, e), t(e));
-                        }), r))
+                        }, r))
                     };
                 }
                 function Zt(n, e) {
                     var t = e.db, e = Jt(n._middlewares, t, n._deps, e);
-                    n.core = e.dbcore, n.tables.forEach((function(e) {
+                    n.core = e.dbcore, n.tables.forEach(function(e) {
                         var t = e.name;
-                        n.core.schema.tables.some((function(e) {
+                        n.core.schema.tables.some(function(e) {
                             return e.name === t;
-                        })) && (e.core = n.core.table(t), n[t] instanceof n.Table && (n[t].core = e.core));
-                    }));
+                        }) && (e.core = n.core.table(t), n[t] instanceof n.Table && (n[t].core = e.core));
+                    });
                 }
                 function en(i, e, t, o) {
-                    t.forEach((function(n) {
+                    t.forEach(function(n) {
                         var r = o[n];
-                        e.forEach((function(e) {
+                        e.forEach(function(e) {
                             var t = function e(t, n) {
                                 return h(t, n) || (t = c(t)) && e(t, n);
                             }(e, n);
@@ -3957,13 +3957,13 @@
                                     });
                                 }
                             }) : e[n] = new i.Table(n, r));
-                        }));
-                    }));
+                        });
+                    });
                 }
                 function tn(n, e) {
-                    e.forEach((function(e) {
+                    e.forEach(function(e) {
                         for (var t in e) e[t] instanceof n.Table && delete e[t];
-                    }));
+                    });
                 }
                 function nn(e, t) {
                     return e._cfg.version - t._cfg.version;
@@ -3975,74 +3975,74 @@
                     var a = n._createTransaction("readwrite", n._storeNames, o);
                     a.create(i), a._completion.catch(e);
                     var u = a._reject.bind(a), s = me.transless || me;
-                    Ne((function() {
-                        return me.trans = a, me.transless = s, 0 !== r ? (Zt(n, i), t = r, ((e = a).storeNames.includes("$meta") ? e.table("$meta").get("version").then((function(e) {
+                    Ne(function() {
+                        return me.trans = a, me.transless = s, 0 !== r ? (Zt(n, i), t = r, ((e = a).storeNames.includes("$meta") ? e.table("$meta").get("version").then(function(e) {
                             return null != e ? e : t;
-                        })) : _e.resolve(t)).then((function(e) {
+                        }) : _e.resolve(t)).then(function(e) {
                             return c = e, l = a, f = i, t = [], e = (s = n)._versions, h = s._dbSchema = ln(0, s.idbdb, f), 
-                            0 !== (e = e.filter((function(e) {
+                            0 !== (e = e.filter(function(e) {
                                 return e._cfg.version >= c;
-                            }))).length ? (e.forEach((function(u) {
-                                t.push((function() {
+                            })).length ? (e.forEach(function(u) {
+                                t.push(function() {
                                     var t = h, e = u._cfg.dbschema;
                                     fn(s, t, f), fn(s, e, f), h = s._dbSchema = e;
                                     var n = an(t, e);
-                                    n.add.forEach((function(e) {
+                                    n.add.forEach(function(e) {
                                         un(f, e[0], e[1].primKey, e[1].indexes);
-                                    })), n.change.forEach((function(e) {
+                                    }), n.change.forEach(function(e) {
                                         if (e.recreate) throw new Y.Upgrade("Not yet support for changing primary key");
                                         var t = f.objectStore(e.name);
-                                        e.add.forEach((function(e) {
+                                        e.add.forEach(function(e) {
                                             return cn(t, e);
-                                        })), e.change.forEach((function(e) {
+                                        }), e.change.forEach(function(e) {
                                             t.deleteIndex(e.name), cn(t, e);
-                                        })), e.del.forEach((function(e) {
+                                        }), e.del.forEach(function(e) {
                                             return t.deleteIndex(e);
-                                        }));
-                                    }));
+                                        });
+                                    });
                                     var r = u._cfg.contentUpgrade;
                                     if (r && u._cfg.version > c) {
                                         Zt(s, f), l._memoizedTables = {};
                                         var i = g(e);
-                                        n.del.forEach((function(e) {
+                                        n.del.forEach(function(e) {
                                             i[e] = t[e];
-                                        })), tn(s, [ s.Transaction.prototype ]), en(s, [ s.Transaction.prototype ], x(i), i), 
+                                        }), tn(s, [ s.Transaction.prototype ]), en(s, [ s.Transaction.prototype ], x(i), i), 
                                         l.schema = i;
                                         var o, a = B(r);
                                         a && Le();
-                                        n = _e.follow((function() {
+                                        n = _e.follow(function() {
                                             var e;
                                             (o = r(l)) && a && (e = Ue.bind(null, null), o.then(e, e));
-                                        }));
-                                        return o && "function" == typeof o.then ? _e.resolve(o) : n.then((function() {
+                                        });
+                                        return o && "function" == typeof o.then ? _e.resolve(o) : n.then(function() {
                                             return o;
-                                        }));
+                                        });
                                     }
-                                })), t.push((function(e) {
+                                }), t.push(function(e) {
                                     var t, n, r = u._cfg.dbschema;
-                                    t = r, n = e, [].slice.call(n.db.objectStoreNames).forEach((function(e) {
+                                    t = r, n = e, [].slice.call(n.db.objectStoreNames).forEach(function(e) {
                                         return null == t[e] && n.db.deleteObjectStore(e);
-                                    })), tn(s, [ s.Transaction.prototype ]), en(s, [ s.Transaction.prototype ], s._storeNames, s._dbSchema), 
+                                    }), tn(s, [ s.Transaction.prototype ]), en(s, [ s.Transaction.prototype ], s._storeNames, s._dbSchema), 
                                     l.schema = s._dbSchema;
-                                })), t.push((function(e) {
+                                }), t.push(function(e) {
                                     s.idbdb.objectStoreNames.contains("$meta") && (Math.ceil(s.idbdb.version / 10) === u._cfg.version ? (s.idbdb.deleteObjectStore("$meta"), 
-                                    delete s._dbSchema.$meta, s._storeNames = s._storeNames.filter((function(e) {
+                                    delete s._dbSchema.$meta, s._storeNames = s._storeNames.filter(function(e) {
                                         return "$meta" !== e;
-                                    }))) : e.objectStore("$meta").put(u._cfg.version, "version"));
-                                }));
-                            })), function e() {
+                                    })) : e.objectStore("$meta").put(u._cfg.version, "version"));
+                                });
+                            }), function e() {
                                 return t.length ? _e.resolve(t.shift()(l.idbtrans)).then(e) : _e.resolve();
-                            }().then((function() {
+                            }().then(function() {
                                 sn(h, f);
-                            }))) : _e.resolve();
+                            })) : _e.resolve();
                             var s, c, l, f, t, h;
-                        })).catch(u)) : (x(o).forEach((function(e) {
+                        }).catch(u)) : (x(o).forEach(function(e) {
                             un(i, e, o[e].primKey, o[e].indexes);
-                        })), Zt(n, i), void _e.follow((function() {
+                        }), Zt(n, i), void _e.follow(function() {
                             return n.on.populate.fire(a);
-                        })).catch(u));
+                        }).catch(u));
                         var e, t;
-                    }));
+                    });
                 }
                 function on(e, r) {
                     sn(e._dbSchema, r), r.db.version % 10 != 0 || r.objectStoreNames.contains("$meta") || r.db.createObjectStore("$meta").add(Math.ceil(r.db.version / 10 - 1), "version");
@@ -4055,10 +4055,10 @@
                                 value: void 0
                             };
                             var n = r.objectStore(t.name);
-                            t.add.forEach((function(e) {
+                            t.add.forEach(function(e) {
                                 ie && console.debug("Dexie upgrade patch: Creating missing index ".concat(t.name, ".").concat(e.src)), 
                                 cn(n, e);
-                            }));
+                            });
                         }(i[n]);
                         if ("object" == typeof o) return o.value;
                     }
@@ -4102,15 +4102,15 @@
                     } : {
                         autoIncrement: n.auto
                     });
-                    return r.forEach((function(e) {
+                    return r.forEach(function(e) {
                         return cn(i, e);
-                    })), i;
+                    }), i;
                 }
                 function sn(t, n) {
-                    x(t).forEach((function(e) {
+                    x(t).forEach(function(e) {
                         n.db.objectStoreNames.contains(e) || (ie && console.debug("Dexie: Creating missing table", e), 
                         un(n, e, t[e].primKey, t[e].indexes));
-                    }));
+                    });
                 }
                 function cn(e, t) {
                     e.createIndex(t.name, t.keyPath, {
@@ -4120,13 +4120,13 @@
                 }
                 function ln(e, t, u) {
                     var s = {};
-                    return b(t.objectStoreNames, 0).forEach((function(e) {
+                    return b(t.objectStoreNames, 0).forEach(function(e) {
                         for (var t = u.objectStore(e), n = Vt(zt(a = t.keyPath), a || "", true, false, !!t.autoIncrement, a && "string" != typeof a, true), r = [], i = 0; i < t.indexNames.length; ++i) {
                             var o = t.index(t.indexNames[i]), a = o.keyPath, o = Vt(o.name, a, !!o.unique, !!o.multiEntry, false, a && "string" != typeof a, false);
                             r.push(o);
                         }
                         s[e] = Wt(e, n, r);
-                    })), s;
+                    }), s;
                 }
                 function fn(e, t, n) {
                     for (var r = n.db.objectStoreNames, i = 0; i < r.length; ++i) {
@@ -4140,29 +4140,29 @@
                     "undefined" != typeof navigator && /Safari/.test(navigator.userAgent) && !/(Chrome\/|Edge\/)/.test(navigator.userAgent) && f.WorkerGlobalScope && f instanceof f.WorkerGlobalScope && [].concat(navigator.userAgent.match(/Safari\/(\d*)/))[1] < 604 && (e._hasGetAll = false);
                 }
                 function hn(e) {
-                    return e.split(",").map((function(e, t) {
+                    return e.split(",").map(function(e, t) {
                         var n = (e = e.trim()).replace(/([&*]|\+\+)/g, ""), r = /^\[/.test(n) ? n.match(/^\[(.*)\]$/)[1].split("+") : n;
                         return Vt(n, r || null, /\&/.test(e), /\*/.test(e), /\+\+/.test(e), k(r), 0 === t);
-                    }));
+                    });
                 }
                 var dn = (pn.prototype._parseStoresSpec = function(r, i) {
-                    x(r).forEach((function(e) {
+                    x(r).forEach(function(e) {
                         if (null !== r[e]) {
                             var t = hn(r[e]), n = t.shift();
                             if (n.unique = true, n.multi) throw new Y.Schema("Primary key cannot be multi-valued");
-                            t.forEach((function(e) {
+                            t.forEach(function(e) {
                                 if (e.auto) throw new Y.Schema("Only primary key can be marked as autoIncrement (++)");
                                 if (!e.keyPath) throw new Y.Schema("Index must have a name and cannot be an empty string");
-                            })), i[e] = Wt(e, n, t);
+                            }), i[e] = Wt(e, n, t);
                         }
-                    }));
+                    });
                 }, pn.prototype.stores = function(e) {
                     var t = this.db;
                     this._cfg.storesSource = this._cfg.storesSource ? a(this._cfg.storesSource, e) : e;
                     var e = t._versions, n = {}, r = {};
-                    return e.forEach((function(e) {
+                    return e.forEach(function(e) {
                         a(n, e._cfg.storesSource), r = e._cfg.dbschema = {}, e._parseStoresSpec(n, r);
-                    })), t._dbSchema = r, tn(t, [ t._allTables, t, t.Transaction.prototype ]), en(t, [ t._allTables, t, t.Transaction.prototype, this._cfg.tables ], x(r), r), 
+                    }), t._dbSchema = r, tn(t, [ t._allTables, t, t.Transaction.prototype ]), en(t, [ t._allTables, t, t.Transaction.prototype, this._cfg.tables ], x(r), r), 
                     t._storeNames = x(r), this;
                 }, pn.prototype.upgrade = function(e) {
                     return this._cfg.contentUpgrade = re(this._cfg.contentUpgrade || G, e), this;
@@ -4182,9 +4182,9 @@
                     return e && "function" == typeof e.databases;
                 }
                 function mn(e) {
-                    return Ne((function() {
+                    return Ne(function() {
                         return me.letThrough = true, e();
-                    }));
+                    });
                 }
                 function bn(e) {
                     return !("from" in e);
@@ -4301,18 +4301,18 @@
                     return (t ? e ? Math.max(t.d, e.d) : t.d : e ? e.d : 0) + 1;
                 }
                 function Kn(t, n) {
-                    return x(n).forEach((function(e) {
+                    return x(n).forEach(function(e) {
                         t[e] ? _n(t[e], n[e]) : t[e] = function e(t) {
                             var n, r, i = {};
                             for (n in t) m(t, n) && (r = t[n], i[n] = !r || "object" != typeof r || K.has(r.constructor) ? r : e(r));
                             return i;
                         }(n[e]);
-                    })), t;
+                    }), t;
                 }
                 function En(t, n) {
-                    return t.all || n.all || Object.keys(t).some((function(e) {
+                    return t.all || n.all || Object.keys(t).some(function(e) {
                         return n[e] && xn(n[e], t[e]);
-                    }));
+                    });
                 }
                 r(gn.prototype, ((F = {
                     add: function(e) {
@@ -4323,9 +4323,9 @@
                     },
                     addKeys: function(e) {
                         var t = this;
-                        return e.forEach((function(e) {
+                        return e.forEach(function(e) {
                             return wn(t, e, e);
-                        })), this;
+                        }), this;
                     },
                     hasKey: function(e) {
                         var t = kn(this).next(e).value;
@@ -4336,9 +4336,9 @@
                 }, F));
                 var Sn = {}, jn = {}, An = false;
                 function Cn(e) {
-                    Kn(jn, e), An || (An = true, setTimeout((function() {
+                    Kn(jn, e), An || (An = true, setTimeout(function() {
                         An = false, Tn(jn, !(jn = {}));
-                    }), 0));
+                    }, 0));
                 }
                 function Tn(e, t) {
                     void 0 === t && (t = false);
@@ -4347,17 +4347,17 @@
                         var a, u = /^idb\:\/\/(.*)\/(.*)\//.exec(o);
                         u && (o = u[1], u = u[2], (a = Sn["idb://".concat(o, "/").concat(u)]) && qn(a, e, n, t));
                     }
-                    n.forEach((function(e) {
+                    n.forEach(function(e) {
                         return e();
-                    }));
+                    });
                 }
                 function qn(e, t, n, r) {
                     for (var i = [], o = 0, a = Object.entries(e.queries.query); o < a.length; o++) {
                         for (var u = a[o], s = u[0], c = [], l = 0, f = u[1]; l < f.length; l++) {
                             var h = f[l];
-                            En(t, h.obsSet) ? h.subscribers.forEach((function(e) {
+                            En(t, h.obsSet) ? h.subscribers.forEach(function(e) {
                                 return n.add(e);
-                            })) : r && c.push(h);
+                            }) : r && c.push(h);
                         }
                         r && i.push([ s, c ]);
                     }
@@ -4368,48 +4368,48 @@
                 }
                 function Dn(f) {
                     var h = f._state, r = f._deps.indexedDB;
-                    if (h.isBeingOpened || f.idbdb) return h.dbReadyPromise.then((function() {
+                    if (h.isBeingOpened || f.idbdb) return h.dbReadyPromise.then(function() {
                         return h.dbOpenError ? Xe(h.dbOpenError) : f;
-                    }));
+                    });
                     h.isBeingOpened = true, h.dbOpenError = null, h.openComplete = false;
                     var t = h.openCanceller, d = Math.round(10 * f.verno), p = false;
                     function e() {
                         if (h.openCanceller !== t) throw new Y.DatabaseClosed("db.open() was cancelled");
                     }
                     function y() {
-                        return new _e((function(s, n) {
+                        return new _e(function(s, n) {
                             if (e(), !r) throw new Y.MissingAPI;
                             var c = f.name, l = h.autoSchema || !d ? r.open(c) : r.open(c, d);
                             if (!l) throw new Y.MissingAPI;
-                            l.onerror = Bt(n), l.onblocked = qe(f._fireOnBlocked), l.onupgradeneeded = qe((function(e) {
+                            l.onerror = Bt(n), l.onblocked = qe(f._fireOnBlocked), l.onupgradeneeded = qe(function(e) {
                                 var t;
                                 v = l.transaction, h.autoSchema && !f._options.allowEmptyDB ? (l.onerror = Rt, v.abort(), 
-                                l.result.close(), (t = r.deleteDatabase(c)).onsuccess = t.onerror = qe((function() {
+                                l.result.close(), (t = r.deleteDatabase(c)).onsuccess = t.onerror = qe(function() {
                                     n(new Y.NoSuchDatabase("Database ".concat(c, " doesnt exist")));
-                                }))) : (v.onerror = Bt(n), e = e.oldVersion > Math.pow(2, 62) ? 0 : e.oldVersion, 
+                                })) : (v.onerror = Bt(n), e = e.oldVersion > Math.pow(2, 62) ? 0 : e.oldVersion, 
                                 m = e < 1, f.idbdb = l.result, p && on(f, v), rn(f, e / 10, v, n));
-                            }), n), l.onsuccess = qe((function() {
+                            }, n), l.onsuccess = qe(function() {
                                 v = null;
                                 var e, t, n, r, i, o = f.idbdb = l.result, a = b(o.objectStoreNames);
                                 if (0 < a.length) try {
                                     var u = o.transaction(1 === (r = a).length ? r[0] : r, "readonly");
                                     if (h.autoSchema) t = o, n = u, (e = f).verno = t.version / 10, n = e._dbSchema = ln(0, t, n), 
                                     e._storeNames = b(t.objectStoreNames, 0), en(e, [ e._allTables ], x(n), n); else if (fn(f, f._dbSchema, u), 
-                                    ((i = an(ln(0, (i = f).idbdb, u), i._dbSchema)).add.length || i.change.some((function(e) {
+                                    ((i = an(ln(0, (i = f).idbdb, u), i._dbSchema)).add.length || i.change.some(function(e) {
                                         return e.add.length || e.change.length;
-                                    }))) && !p) return console.warn("Dexie SchemaDiff: Schema was extended without increasing the number passed to db.version(). Dexie will add missing parts and increment native version number to workaround this."), 
+                                    })) && !p) return console.warn("Dexie SchemaDiff: Schema was extended without increasing the number passed to db.version(). Dexie will add missing parts and increment native version number to workaround this."), 
                                     o.close(), d = o.version + 1, p = !0, s(y());
                                     Zt(f, u);
                                 } catch (e) {}
-                                et.push(f), o.onversionchange = qe((function(e) {
+                                et.push(f), o.onversionchange = qe(function(e) {
                                     h.vcFired = true, f.on("versionchange").fire(e);
-                                })), o.onclose = qe((function(e) {
+                                }), o.onclose = qe(function(e) {
                                     f.on("close").fire(e);
-                                })), m && (i = f._deps, u = c, o = i.indexedDB, i = i.IDBKeyRange, vn(o) || u === tt || yn(o, i).put({
+                                }), m && (i = f._deps, u = c, o = i.indexedDB, i = i.IDBKeyRange, vn(o) || u === tt || yn(o, i).put({
                                     name: u
                                 }).catch(G)), s();
-                            }), n);
-                        })).catch((function(e) {
+                            }, n);
+                        }).catch(function(e) {
                             switch (null == e ? void 0 : e.name) {
                               case "UnknownError":
                                 if (0 < h.PR1398_maxLoop) return h.PR1398_maxLoop--, console.warn("Dexie: Workaround for Chrome UnknownError on open()"), 
@@ -4420,53 +4420,53 @@
                                 if (0 < d) return d = 0, y();
                             }
                             return _e.reject(e);
-                        }));
+                        });
                     }
                     var n, i = h.dbReadyResolve, v = null, m = false;
-                    return _e.race([ t, ("undefined" == typeof navigator ? _e.resolve() : !navigator.userAgentData && /Safari\//.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && indexedDB.databases ? new Promise((function(e) {
+                    return _e.race([ t, ("undefined" == typeof navigator ? _e.resolve() : !navigator.userAgentData && /Safari\//.test(navigator.userAgent) && !/Chrom(e|ium)\//.test(navigator.userAgent) && indexedDB.databases ? new Promise(function(e) {
                         function t() {
                             return indexedDB.databases().finally(e);
                         }
                         n = setInterval(t, 100), t();
-                    })).finally((function() {
+                    }).finally(function() {
                         return clearInterval(n);
-                    })) : Promise.resolve()).then(y) ]).then((function() {
-                        return e(), h.onReadyBeingFired = [], _e.resolve(mn((function() {
+                    }) : Promise.resolve()).then(y) ]).then(function() {
+                        return e(), h.onReadyBeingFired = [], _e.resolve(mn(function() {
                             return f.on.ready.fire(f.vip);
-                        }))).then((function e() {
+                        })).then(function e() {
                             if (0 < h.onReadyBeingFired.length) {
                                 var t = h.onReadyBeingFired.reduce(re, G);
-                                return h.onReadyBeingFired = [], _e.resolve(mn((function() {
+                                return h.onReadyBeingFired = [], _e.resolve(mn(function() {
                                     return t(f.vip);
-                                }))).then(e);
+                                })).then(e);
                             }
-                        }));
-                    })).finally((function() {
+                        });
+                    }).finally(function() {
                         h.openCanceller === t && (h.onReadyBeingFired = null, h.isBeingOpened = false);
-                    })).catch((function(e) {
+                    }).catch(function(e) {
                         h.dbOpenError = e;
                         try {
                             v && v.abort();
                         } catch (e) {}
                         return t === h.openCanceller && f._close(), Xe(e);
-                    })).finally((function() {
+                    }).finally(function() {
                         h.openComplete = true, i();
-                    })).then((function() {
+                    }).then(function() {
                         var n;
-                        return m && (n = {}, f.tables.forEach((function(t) {
-                            t.schema.indexes.forEach((function(e) {
+                        return m && (n = {}, f.tables.forEach(function(t) {
+                            t.schema.indexes.forEach(function(e) {
                                 e.name && (n["idb://".concat(f.name, "/").concat(t.name, "/").concat(e.name)] = new gn(-1 / 0, [ [ [] ] ]));
-                            })), n["idb://".concat(f.name, "/").concat(t.name, "/")] = n["idb://".concat(f.name, "/").concat(t.name, "/:dels")] = new gn(-1 / 0, [ [ [] ] ]);
-                        })), Nt(Ft).fire(n), Tn(n, true)), f;
-                    }));
+                            }), n["idb://".concat(f.name, "/").concat(t.name, "/")] = n["idb://".concat(f.name, "/").concat(t.name, "/:dels")] = new gn(-1 / 0, [ [ [] ] ]);
+                        }), Nt(Ft).fire(n), Tn(n, true)), f;
+                    });
                 }
                 function In(t) {
                     function e(e) {
                         return t.next(e);
                     }
-                    var r = n(e), i = n((function(e) {
+                    var r = n(e), i = n(function(e) {
                         return t.throw(e);
-                    }));
+                    });
                     function n(n) {
                         return function(e) {
                             var t = n(e), e = t.value;
@@ -4498,9 +4498,9 @@
                                         unique: !a && n.unique
                                     });
                                     return i.push(a), a.isPrimaryKey || s.push(a), 1 < o && c(2 === o ? e[0] : e.slice(0, o - 1), t + 1, n), 
-                                    i.sort((function(e, t) {
+                                    i.sort(function(e, t) {
                                         return e.keyTail - t.keyTail;
-                                    })), a;
+                                    }), a;
                                 }
                                 e = c(t.primaryKey.keyPath, 0, t.primaryKey);
                                 u[":id"] = [ e ];
@@ -4539,9 +4539,9 @@
                                     },
                                     openCursor: function(t) {
                                         var e = t.query.index, r = e.keyTail, n = e.isVirtual, i = e.keyLength;
-                                        return n ? a.openCursor(l(t)).then((function(e) {
+                                        return n ? a.openCursor(l(t)).then(function(e) {
                                             return e && o(e);
-                                        })) : a.openCursor(t);
+                                        }) : a.openCursor(t);
                                         function o(n) {
                                             return Object.create(n, {
                                                 continue: {
@@ -4579,12 +4579,12 @@
                     }
                 };
                 function Fn(i, o, a, u) {
-                    return a = a || {}, u = u || "", x(i).forEach((function(e) {
+                    return a = a || {}, u = u || "", x(i).forEach(function(e) {
                         var t, n, r;
                         m(o, e) ? (t = i[e], n = o[e], "object" == typeof t && "object" == typeof n && t && n ? (r = A(t)) !== A(n) ? a[u + e] = o[e] : "Object" === r ? Fn(t, n, a, u + e + ".") : t !== n && (a[u + e] = o[e]) : t !== n && (a[u + e] = o[e])) : a[u + e] = void 0;
-                    })), x(o).forEach((function(e) {
+                    }), x(o).forEach(function(e) {
                         m(i, e) || (a[u + e] = o[e]);
-                    })), a;
+                    }), a;
                 }
                 function Mn(e, t) {
                     return "delete" === t.type ? t.keys : t.keys || t.values.map(e.extractKey);
@@ -4603,25 +4603,25 @@
                                         switch (e.type) {
                                           case "add":
                                             if (d.fire === G) break;
-                                            return t._promise("readwrite", (function() {
+                                            return t._promise("readwrite", function() {
                                                 return a(e);
-                                            }), true);
+                                            }, true);
 
                                           case "put":
                                             if (d.fire === G && p.fire === G) break;
-                                            return t._promise("readwrite", (function() {
+                                            return t._promise("readwrite", function() {
                                                 return a(e);
-                                            }), true);
+                                            }, true);
 
                                           case "delete":
                                             if (h.fire === G) break;
-                                            return t._promise("readwrite", (function() {
+                                            return t._promise("readwrite", function() {
                                                 return a(e);
-                                            }), true);
+                                            }, true);
 
                                           case "deleteRange":
                                             if (h.fire === G) break;
-                                            return t._promise("readwrite", (function() {
+                                            return t._promise("readwrite", function() {
                                                 return function n(r, i, o) {
                                                     return y.query({
                                                         trans: r,
@@ -4631,13 +4631,13 @@
                                                             range: i
                                                         },
                                                         limit: o
-                                                    }).then((function(e) {
+                                                    }).then(function(e) {
                                                         var t = e.result;
                                                         return a({
                                                             type: "delete",
                                                             keys: t,
                                                             trans: r
-                                                        }).then((function(e) {
+                                                        }).then(function(e) {
                                                             return 0 < e.numFailures ? Promise.reject(e.failures[0]) : t.length < o ? {
                                                                 failures: [],
                                                                 numFailures: 0,
@@ -4646,10 +4646,10 @@
                                                                 lower: t[t.length - 1],
                                                                 lowerOpen: true
                                                             }), o);
-                                                        }));
-                                                    }));
+                                                        });
+                                                    });
                                                 }(e.trans, e.range, 1e4);
-                                            }), true);
+                                            }, true);
                                         }
                                         return y.mutate(e);
                                         function a(c) {
@@ -4662,19 +4662,19 @@
                                                 trans: t.trans,
                                                 keys: n,
                                                 cache: "immutable"
-                                            })).then((function(u) {
-                                                var s = f.map((function(e, t) {
+                                            })).then(function(u) {
+                                                var s = f.map(function(e, t) {
                                                     var n, r, i, o = u[t], a = {
                                                         onerror: null,
                                                         onsuccess: null
                                                     };
                                                     return "delete" === c.type ? h.fire.call(a, e, o, l) : "add" === c.type || void 0 === o ? (n = d.fire.call(a, e, c.values[t], l), 
                                                     null == e && null != n && (c.keys[t] = e = n, v.outbound || P(c.values[t], v.keyPath, e))) : (n = Fn(o, c.values[t]), 
-                                                    (r = p.fire.call(a, n, e, o, l)) && (i = c.values[t], Object.keys(r).forEach((function(e) {
+                                                    (r = p.fire.call(a, n, e, o, l)) && (i = c.values[t], Object.keys(r).forEach(function(e) {
                                                         m(i, e) ? i[e] = r[e] : P(i, e, r[e]);
-                                                    })))), a;
-                                                }));
-                                                return y.mutate(c).then((function(e) {
+                                                    }))), a;
+                                                });
+                                                return y.mutate(c).then(function(e) {
                                                     for (var t = e.failures, n = e.results, r = e.numFailures, e = e.lastResult, i = 0; i < f.length; ++i) {
                                                         var o = (n || f)[i], a = s[i];
                                                         null == o ? a.onerror && a.onerror(t[i]) : a.onsuccess && a.onsuccess("put" === c.type && u[i] ? c.values[i] : o);
@@ -4685,12 +4685,12 @@
                                                         numFailures: r,
                                                         lastResult: e
                                                     };
-                                                })).catch((function(t) {
-                                                    return s.forEach((function(e) {
+                                                }).catch(function(t) {
+                                                    return s.forEach(function(e) {
                                                         return e.onerror && e.onerror(t);
-                                                    })), Promise.reject(t);
-                                                }));
-                                            }));
+                                                    }), Promise.reject(t);
+                                                });
+                                            });
                                         }
                                     }
                                 });
@@ -4720,12 +4720,12 @@
                                     getMany: function(t) {
                                         if (!t.cache) return n.getMany(t);
                                         var e = Ln(t.keys, t.trans._cache, "clone" === t.cache);
-                                        return e ? _e.resolve(e) : n.getMany(t).then((function(e) {
+                                        return e ? _e.resolve(e) : n.getMany(t).then(function(e) {
                                             return t.trans._cache = {
                                                 keys: t.keys,
                                                 values: "clone" === t.cache ? S(e) : e
                                             }, e;
-                                        }));
+                                        });
                                     },
                                     mutate: function(e) {
                                         return "add" !== e.type && (e.trans._cache = null), n.mutate(e);
@@ -4762,46 +4762,46 @@
                                 return b.transaction(e, t, n);
                             },
                             table: function(d) {
-                                var p = b.table(d), y = p.schema, v = y.primaryKey, e = y.indexes, c = v.extractKey, l = v.outbound, m = v.autoIncrement && e.filter((function(e) {
+                                var p = b.table(d), y = p.schema, v = y.primaryKey, e = y.indexes, c = v.extractKey, l = v.outbound, m = v.autoIncrement && e.filter(function(e) {
                                     return e.compound && e.keyPath.includes(v.keyPath);
-                                })), t = _(_({}, p), {
+                                }), t = _(_({}, p), {
                                     mutate: function(a) {
                                         function u(e) {
                                             return e = "idb://".concat(g, "/").concat(d, "/").concat(e), n[e] || (n[e] = new gn);
                                         }
-                                        var e, o, s, t = a.trans, n = a.mutatedParts || (a.mutatedParts = {}), r = u(""), i = u(":dels"), c = a.type, l = "deleteRange" === a.type ? [ a.range ] : "delete" === a.type ? [ a.keys ] : a.values.length < 50 ? [ Mn(v, a).filter((function(e) {
+                                        var e, o, s, t = a.trans, n = a.mutatedParts || (a.mutatedParts = {}), r = u(""), i = u(":dels"), c = a.type, l = "deleteRange" === a.type ? [ a.range ] : "delete" === a.type ? [ a.keys ] : a.values.length < 50 ? [ Mn(v, a).filter(function(e) {
                                             return e;
-                                        })), a.values ] : [], f = l[0], h = l[1], l = a.trans._cache;
+                                        }), a.values ] : [], f = l[0], h = l[1], l = a.trans._cache;
                                         return k(f) ? (r.addKeys(f), (l = "delete" === c || f.length === h.length ? Ln(f, l) : null) || i.addKeys(f), 
-                                        (l || h) && (e = u, o = l, s = h, y.indexes.forEach((function(t) {
+                                        (l || h) && (e = u, o = l, s = h, y.indexes.forEach(function(t) {
                                             var n = e(t.name || "");
                                             function r(e) {
                                                 return null != e ? t.extractKey(e) : null;
                                             }
                                             function i(e) {
-                                                return t.multiEntry && k(e) ? e.forEach((function(e) {
+                                                return t.multiEntry && k(e) ? e.forEach(function(e) {
                                                     return n.addKey(e);
-                                                })) : n.addKey(e);
+                                                }) : n.addKey(e);
                                             }
-                                            (o || s).forEach((function(e, t) {
+                                            (o || s).forEach(function(e, t) {
                                                 var n = o && r(o[t]), t = s && r(s[t]);
                                                 0 !== st(n, t) && (null != n && i(n), null != t && i(t));
-                                            }));
-                                        })))) : f ? (h = {
+                                            });
+                                        }))) : f ? (h = {
                                             from: null !== (h = f.lower) && void 0 !== h ? h : b.MIN_KEY,
                                             to: null !== (h = f.upper) && void 0 !== h ? h : b.MAX_KEY
-                                        }, i.add(h), r.add(h)) : (r.add(w), i.add(w), y.indexes.forEach((function(e) {
+                                        }, i.add(h), r.add(h)) : (r.add(w), i.add(w), y.indexes.forEach(function(e) {
                                             return u(e.name).add(w);
-                                        }))), p.mutate(a).then((function(o) {
-                                            return !f || "add" !== a.type && "put" !== a.type || (r.addKeys(o.results), m && m.forEach((function(t) {
-                                                for (var e = a.values.map((function(e) {
+                                        })), p.mutate(a).then(function(o) {
+                                            return !f || "add" !== a.type && "put" !== a.type || (r.addKeys(o.results), m && m.forEach(function(t) {
+                                                for (var e = a.values.map(function(e) {
                                                     return t.extractKey(e);
-                                                })), n = t.keyPath.findIndex((function(e) {
+                                                }), n = t.keyPath.findIndex(function(e) {
                                                     return e === v.keyPath;
-                                                })), r = 0, i = o.results.length; r < i; ++r) e[r][n] = o.results[r];
+                                                }), r = 0, i = o.results.length; r < i; ++r) e[r][n] = o.results[r];
                                                 u(t.name).addKeys(e);
-                                            }))), t.mutatedParts = Kn(t.mutatedParts || {}, n), o;
-                                        }));
+                                            })), t.mutatedParts = Kn(t.mutatedParts || {}, n), o;
+                                        });
                                     }
                                 }), e = function(e) {
                                     var t = e.query, e = t.index, t = t.range;
@@ -4817,7 +4817,7 @@
                                     query: e,
                                     openCursor: e
                                 };
-                                return x(f).forEach((function(s) {
+                                return x(f).forEach(function(s) {
                                     t[s] = function(i) {
                                         var e = me.subscr, t = !!e, n = Vn(me, p) && zn(s, i) ? i.obsSet = {} : e;
                                         if (t) {
@@ -4831,12 +4831,12 @@
                                                     var u = "query" === s && l && i.values && p.query(_(_({}, i), {
                                                         values: false
                                                     }));
-                                                    return p[s].apply(this, arguments).then((function(t) {
+                                                    return p[s].apply(this, arguments).then(function(t) {
                                                         if ("query" === s) {
-                                                            if (l && i.values) return u.then((function(e) {
+                                                            if (l && i.values) return u.then(function(e) {
                                                                 e = e.result;
                                                                 return o.addKeys(e), t;
-                                                            }));
+                                                            });
                                                             var e = i.values ? t.result.map(c) : t.result;
                                                             (i.values ? o : a).addKeys(e);
                                                         } else if ("openCursor" === s) {
@@ -4861,14 +4861,14 @@
                                                             });
                                                         }
                                                         return t;
-                                                    }));
+                                                    });
                                                 }
                                                 a.add(w);
                                             }
                                         }
                                         return p[s].apply(this, arguments);
                                     };
-                                })), t;
+                                }), t;
                             }
                         });
                     }
@@ -4879,11 +4879,11 @@
                     var r = t.keys ? t.keys.length : "values" in t && t.values ? t.values.length : 1;
                     if (n.numFailures === r) return null;
                     t = _({}, t);
-                    return k(t.keys) && (t.keys = t.keys.filter((function(e, t) {
+                    return k(t.keys) && (t.keys = t.keys.filter(function(e, t) {
                         return !(t in n.failures);
-                    }))), "values" in t && k(t.values) && (t.values = t.values.filter((function(e, t) {
+                    })), "values" in t && k(t.values) && (t.values = t.values.filter(function(e, t) {
                         return !(t in n.failures);
-                    }))), t;
+                    })), t;
                 }
                 function $n(e, t) {
                     return n = e, (void 0 === (r = t).lower || (r.lowerOpen ? 0 < st(n, r.lower) : 0 <= st(n, r.lower))) && (e = e, 
@@ -4892,57 +4892,57 @@
                 }
                 function Qn(e, d, t, n, r, i) {
                     if (!t || 0 === t.length) return e;
-                    var o = d.query.index, p = o.multiEntry, y = d.query.range, v = n.schema.primaryKey.extractKey, m = o.extractKey, a = (o.lowLevelIndex || o).extractKey, t = t.reduce((function(e, t) {
+                    var o = d.query.index, p = o.multiEntry, y = d.query.range, v = n.schema.primaryKey.extractKey, m = o.extractKey, a = (o.lowLevelIndex || o).extractKey, t = t.reduce(function(e, t) {
                         var n = e, r = [];
                         if ("add" === t.type || "put" === t.type) for (var i = new gn, o = t.values.length - 1; 0 <= o; --o) {
                             var a, u = t.values[o], s = v(u);
-                            i.hasKey(s) || (a = m(u), (p && k(a) ? a.some((function(e) {
+                            i.hasKey(s) || (a = m(u), (p && k(a) ? a.some(function(e) {
                                 return $n(e, y);
-                            })) : $n(a, y)) && (i.addKey(s), r.push(u)));
+                            }) : $n(a, y)) && (i.addKey(s), r.push(u)));
                         }
                         switch (t.type) {
                           case "add":
-                            var c = (new gn).addKeys(d.values ? e.map((function(e) {
+                            var c = (new gn).addKeys(d.values ? e.map(function(e) {
                                 return v(e);
-                            })) : e), n = e.concat(d.values ? r.filter((function(e) {
+                            }) : e), n = e.concat(d.values ? r.filter(function(e) {
                                 e = v(e);
                                 return !c.hasKey(e) && (c.addKey(e), true);
-                            })) : r.map((function(e) {
+                            }) : r.map(function(e) {
                                 return v(e);
-                            })).filter((function(e) {
+                            }).filter(function(e) {
                                 return !c.hasKey(e) && (c.addKey(e), true);
-                            })));
+                            }));
                             break;
 
                           case "put":
-                            var l = (new gn).addKeys(t.values.map((function(e) {
+                            var l = (new gn).addKeys(t.values.map(function(e) {
                                 return v(e);
-                            })));
-                            n = e.filter((function(e) {
+                            }));
+                            n = e.filter(function(e) {
                                 return !l.hasKey(d.values ? v(e) : e);
-                            })).concat(d.values ? r : r.map((function(e) {
+                            }).concat(d.values ? r : r.map(function(e) {
                                 return v(e);
-                            })));
+                            }));
                             break;
 
                           case "delete":
                             var f = (new gn).addKeys(t.keys);
-                            n = e.filter((function(e) {
+                            n = e.filter(function(e) {
                                 return !f.hasKey(d.values ? v(e) : e);
-                            }));
+                            });
                             break;
 
                           case "deleteRange":
                             var h = t.range;
-                            n = e.filter((function(e) {
+                            n = e.filter(function(e) {
                                 return !$n(v(e), h);
-                            }));
+                            });
                         }
                         return n;
-                    }), e);
-                    return t === e ? e : (t.sort((function(e, t) {
+                    }, e);
+                    return t === e ? e : (t.sort(function(e, t) {
                         return st(a(e), a(t)) || st(v(e), v(t));
-                    })), d.limit && d.limit < 1 / 0 && (t.length > d.limit ? t.length = d.limit : e.length === d.limit && t.length < d.limit && (r.dirty = true)), 
+                    }), d.limit && d.limit < 1 / 0 && (t.length > d.limit ? t.length = d.limit : e.length === d.limit && t.length < d.limit && (r.dirty = true)), 
                     i ? Object.freeze(t) : t);
                 }
                 function Gn(e, t) {
@@ -4970,12 +4970,12 @@
                     }(e.upper, t.upper, e.upperOpen, t.upperOpen);
                 }
                 function Hn(n, r, i, e) {
-                    n.subscribers.add(i), e.addEventListener("abort", (function() {
+                    n.subscribers.add(i), e.addEventListener("abort", function() {
                         var e, t;
-                        n.subscribers.delete(i), 0 === n.subscribers.size && (e = n, t = r, setTimeout((function() {
+                        n.subscribers.delete(i), 0 === n.subscribers.size && (e = n, t = r, setTimeout(function() {
                             0 === e.subscribers.size && q(t, e);
-                        }), 3e3));
-                    }));
+                        }, 3e3));
+                    });
                 }
                 var Jn = {
                     stack: "dbcore",
@@ -4992,30 +4992,30 @@
                                             for (var t = new Set, e = 0, n = g; e < n.length; e++) {
                                                 var r = n[e], i = Sn["idb://".concat(O, "/").concat(r)];
                                                 if (i) {
-                                                    var o = k.table(r), a = i.optimisticOps.filter((function(e) {
+                                                    var o = k.table(r), a = i.optimisticOps.filter(function(e) {
                                                         return e.trans === x;
-                                                    }));
+                                                    });
                                                     if (x._explicit && b && x.mutatedParts) for (var u = 0, s = Object.values(i.queries.query); u < s.length; u++) for (var c = 0, l = (d = s[u]).slice(); c < l.length; c++) En((p = l[c]).obsSet, x.mutatedParts) && (q(d, p), 
-                                                    p.subscribers.forEach((function(e) {
+                                                    p.subscribers.forEach(function(e) {
                                                         return t.add(e);
-                                                    }))); else if (0 < a.length) {
-                                                        i.optimisticOps = i.optimisticOps.filter((function(e) {
+                                                    })); else if (0 < a.length) {
+                                                        i.optimisticOps = i.optimisticOps.filter(function(e) {
                                                             return e.trans !== x;
-                                                        }));
+                                                        });
                                                         for (var f = 0, h = Object.values(i.queries.query); f < h.length; f++) for (var d, p, y, v = 0, m = (d = h[f]).slice(); v < m.length; v++) null != (p = m[v]).res && x.mutatedParts && (b && !p.dirty ? (y = Object.isFrozen(p.res), 
-                                                        y = Qn(p.res, p.req, a, o, p, y), p.dirty ? (q(d, p), p.subscribers.forEach((function(e) {
+                                                        y = Qn(p.res, p.req, a, o, p, y), p.dirty ? (q(d, p), p.subscribers.forEach(function(e) {
                                                             return t.add(e);
-                                                        }))) : y !== p.res && (p.res = y, p.promise = _e.resolve({
+                                                        })) : y !== p.res && (p.res = y, p.promise = _e.resolve({
                                                             result: y
-                                                        }))) : (p.dirty && q(d, p), p.subscribers.forEach((function(e) {
+                                                        }))) : (p.dirty && q(d, p), p.subscribers.forEach(function(e) {
                                                             return t.add(e);
-                                                        }))));
+                                                        })));
                                                     }
                                                 }
                                             }
-                                            t.forEach((function(e) {
+                                            t.forEach(function(e) {
                                                 return e();
-                                            }));
+                                            });
                                         }
                                     };
                                 }, x.addEventListener("abort", e(false), {
@@ -5035,26 +5035,26 @@
                                         var n = Sn["idb://".concat(O, "/").concat(c)];
                                         if (!n) return l.mutate(t);
                                         e = l.mutate(t);
-                                        return "add" !== t.type && "put" !== t.type || !(50 <= t.values.length || Mn(i, t).some((function(e) {
+                                        return "add" !== t.type && "put" !== t.type || !(50 <= t.values.length || Mn(i, t).some(function(e) {
                                             return null == e;
-                                        }))) ? (n.optimisticOps.push(t), t.mutatedParts && Cn(t.mutatedParts), e.then((function(e) {
+                                        })) ? (n.optimisticOps.push(t), t.mutatedParts && Cn(t.mutatedParts), e.then(function(e) {
                                             0 < e.numFailures && (q(n.optimisticOps, t), (e = Yn(0, t, e)) && n.optimisticOps.push(e), 
                                             t.mutatedParts && Cn(t.mutatedParts));
-                                        })), e.catch((function() {
+                                        }), e.catch(function() {
                                             q(n.optimisticOps, t), t.mutatedParts && Cn(t.mutatedParts);
-                                        }))) : e.then((function(r) {
+                                        })) : e.then(function(r) {
                                             var e = Yn(0, _(_({}, t), {
-                                                values: t.values.map((function(e, t) {
+                                                values: t.values.map(function(e, t) {
                                                     var n;
                                                     if (r.failures[t]) return e;
                                                     e = null !== (n = i.keyPath) && void 0 !== n && n.includes(".") ? S(e) : _({}, e);
                                                     return P(e, i.keyPath, r.results[t]), e;
-                                                }))
+                                                })
                                             }), r);
-                                            n.optimisticOps.push(e), queueMicrotask((function() {
+                                            n.optimisticOps.push(e), queueMicrotask(function() {
                                                 return t.mutatedParts && Cn(t.mutatedParts);
-                                            }));
-                                        })), e;
+                                            });
+                                        }), e;
                                     },
                                     query: function(t) {
                                         if (!Vn(me, l) || !zn("query", t)) return l.query(t);
@@ -5066,30 +5066,30 @@
                                             if (!o) return [ null, false, i, null ];
                                             switch (n) {
                                               case "query":
-                                                var a = o.find((function(e) {
+                                                var a = o.find(function(e) {
                                                     return e.req.limit === r.limit && e.req.values === r.values && Gn(e.req.query.range, r.query.range);
-                                                }));
-                                                return a ? [ a, true, i, o ] : [ o.find((function(e) {
+                                                });
+                                                return a ? [ a, true, i, o ] : [ o.find(function(e) {
                                                     return ("limit" in e.req ? e.req.limit : 1 / 0) >= r.limit && (!r.values || e.req.values) && Xn(e.req.query.range, r.query.range);
-                                                })), false, i, o ];
+                                                }), false, i, o ];
 
                                               case "count":
-                                                a = o.find((function(e) {
+                                                a = o.find(function(e) {
                                                     return Gn(e.req.query.range, r.query.range);
-                                                }));
+                                                });
                                                 return [ a, !!a, i, o ];
                                             }
                                         }(O, c, "query", t), a = o[0], e = o[1], u = o[2], s = o[3];
-                                        return a && e ? a.obsSet = t.obsSet : (e = l.query(t).then((function(e) {
+                                        return a && e ? a.obsSet = t.obsSet : (e = l.query(t).then(function(e) {
                                             var t = e.result;
                                             if (a && (a.res = t), i) {
                                                 for (var n = 0, r = t.length; n < r; ++n) Object.freeze(t[n]);
                                                 Object.freeze(t);
                                             } else e.result = S(t);
                                             return e;
-                                        })).catch((function(e) {
+                                        }).catch(function(e) {
                                             return s && a && q(s, a), Promise.reject(e);
-                                        })), a = {
+                                        }), a = {
                                             obsSet: t.obsSet,
                                             promise: e,
                                             subscribers: new Set,
@@ -5104,11 +5104,11 @@
                                             objs: new Map,
                                             optimisticOps: [],
                                             unsignaledParts: {}
-                                        })).queries.query[t.query.index.name || ""] = s)), Hn(a, s, n, r), a.promise.then((function(e) {
+                                        })).queries.query[t.query.index.name || ""] = s)), Hn(a, s, n, r), a.promise.then(function(e) {
                                             return {
                                                 result: Qn(e.result, t, null == u ? void 0 : u.optimisticOps, l, a, i)
                                             };
-                                        }));
+                                        });
                                     }
                                 });
                             }
@@ -5126,21 +5126,21 @@
                     if (isNaN(t) || t < .1) throw new Y.Type("Given version is not a positive number");
                     if (t = Math.round(10 * t) / 10, this.idbdb || this._state.isBeingOpened) throw new Y.Schema("Cannot add version when database is open");
                     this.verno = Math.max(this.verno, t);
-                    var e = this._versions, n = e.filter((function(e) {
+                    var e = this._versions, n = e.filter(function(e) {
                         return e._cfg.version === t;
-                    }))[0];
+                    })[0];
                     return n || (n = new this.Version(t), e.push(n), e.sort(nn), n.stores({}), this._state.autoSchema = false, 
                     n);
                 }, tr.prototype._whenReady = function(e) {
                     var n = this;
-                    return this.idbdb && (this._state.openComplete || me.letThrough || this._vip) ? e() : new _e((function(e, t) {
+                    return this.idbdb && (this._state.openComplete || me.letThrough || this._vip) ? e() : new _e(function(e, t) {
                         if (n._state.openComplete) return t(new Y.DatabaseClosed(n._state.dbOpenError));
                         if (!n._state.isBeingOpened) {
                             if (!n._state.autoOpen) return void t(new Y.DatabaseClosed);
                             n.open().catch(G);
                         }
                         n._state.dbReadyPromise.then(e, t);
-                    })).then(e);
+                    }).then(e);
                 }, tr.prototype.use = function(e) {
                     var t = e.stack, n = e.create, r = e.level, i = e.name;
                     i && this.unuse({
@@ -5153,19 +5153,19 @@
                         create: n,
                         level: null == r ? 10 : r,
                         name: i
-                    }), e.sort((function(e, t) {
+                    }), e.sort(function(e, t) {
                         return e.level - t.level;
-                    })), this;
+                    }), this;
                 }, tr.prototype.unuse = function(e) {
                     var t = e.stack, n = e.name, r = e.create;
-                    return t && this._middlewares[t] && (this._middlewares[t] = this._middlewares[t].filter((function(e) {
+                    return t && this._middlewares[t] && (this._middlewares[t] = this._middlewares[t].filter(function(e) {
                         return r ? e.create !== r : !!n && e.name !== n;
-                    }))), this;
+                    })), this;
                 }, tr.prototype.open = function() {
                     var e = this;
-                    return $e(ve, (function() {
+                    return $e(ve, function() {
                         return Dn(e);
-                    }));
+                    });
                 }, tr.prototype._close = function() {
                     var n = this._state, e = et.indexOf(this);
                     if (0 <= e && et.splice(e, 1), this.idbdb) {
@@ -5174,11 +5174,11 @@
                         } catch (e) {}
                         this.idbdb = null;
                     }
-                    n.isBeingOpened || (n.dbReadyPromise = new _e((function(e) {
+                    n.isBeingOpened || (n.dbReadyPromise = new _e(function(e) {
                         n.dbReadyResolve = e;
-                    })), n.openCanceller = new _e((function(e, t) {
+                    }), n.openCanceller = new _e(function(e, t) {
                         n.cancelOpen = t;
-                    })));
+                    }));
                 }, tr.prototype.close = function(e) {
                     var t = (void 0 === e ? {
                         disableAutoOpen: true
@@ -5192,19 +5192,19 @@
                         disableAutoOpen: true
                     });
                     var o = 0 < arguments.length && "object" != typeof arguments[0], a = this._state;
-                    return new _e((function(r, t) {
+                    return new _e(function(r, t) {
                         function e() {
                             i.close(n);
                             var e = i._deps.indexedDB.deleteDatabase(i.name);
-                            e.onsuccess = qe((function() {
+                            e.onsuccess = qe(function() {
                                 var e, t, n;
                                 e = i._deps, t = i.name, n = e.indexedDB, e = e.IDBKeyRange, vn(n) || t === tt || yn(n, e).delete(t).catch(G), 
                                 r();
-                            })), e.onerror = Bt(t), e.onblocked = i._fireOnBlocked;
+                            }), e.onerror = Bt(t), e.onblocked = i._fireOnBlocked;
                         }
                         if (o) throw new Y.InvalidArgument("Invalid closeOptions argument to db.delete()");
                         a.isBeingOpened ? a.dbReadyPromise.then(e) : e();
-                    }));
+                    });
                 }, tr.prototype.backendDB = function() {
                     return this.idbdb;
                 }, tr.prototype.isOpen = function() {
@@ -5219,9 +5219,9 @@
                 }, Object.defineProperty(tr.prototype, "tables", {
                     get: function() {
                         var t = this;
-                        return x(this._allTables).map((function(e) {
+                        return x(this._allTables).map(function(e) {
                             return t._allTables[e];
-                        }));
+                        });
                     },
                     enumerable: false,
                     configurable: true
@@ -5239,11 +5239,11 @@
                     var o, a, u = -1 !== e.indexOf("?");
                     e = e.replace("!", "").replace("?", "");
                     try {
-                        if (a = t.map((function(e) {
+                        if (a = t.map(function(e) {
                             e = e instanceof r.Table ? e.name : e;
                             if ("string" != typeof e) throw new TypeError("Invalid table argument to Dexie.transaction(). Only Table or String are allowed");
                             return e;
-                        })), "r" == e || e === nt) o = nt; else {
+                        }), "r" == e || e === nt) o = nt; else {
                             if ("rw" != e && e != rt) throw new Y.InvalidArgument("Invalid transaction mode: " + e);
                             o = rt;
                         }
@@ -5252,20 +5252,20 @@
                                 if (!u) throw new Y.SubTransaction("Cannot enter a sub-transaction with READWRITE mode when parent transaction is READONLY");
                                 i = null;
                             }
-                            i && a.forEach((function(e) {
+                            i && a.forEach(function(e) {
                                 if (i && -1 === i.storeNames.indexOf(e)) {
                                     if (!u) throw new Y.SubTransaction("Table " + e + " not included in parent transaction.");
                                     i = null;
                                 }
-                            })), u && i && !i.active && (i = null);
+                            }), u && i && !i.active && (i = null);
                         }
                     } catch (n) {
-                        return i ? i._promise(null, (function(e, t) {
+                        return i ? i._promise(null, function(e, t) {
                             t(n);
-                        })) : Xe(n);
+                        }) : Xe(n);
                     }
                     var s = function i(o, a, u, s, c) {
-                        return _e.resolve().then((function() {
+                        return _e.resolve().then(function() {
                             var e = me.transless || me, t = o._createTransaction(a, u, o._dbSchema, s);
                             if (t.explicit = true, e = {
                                 trans: t,
@@ -5276,30 +5276,30 @@
                                 return e.name === z.InvalidState && o.isOpen() && 0 < --o._state.PR1398_maxLoop ? (console.warn("Dexie: Need to reopen db"), 
                                 o.close({
                                     disableAutoOpen: false
-                                }), o.open().then((function() {
+                                }), o.open().then(function() {
                                     return i(o, a, u, null, c);
-                                }))) : Xe(e);
+                                })) : Xe(e);
                             }
                             var n, r = B(c);
-                            return r && Le(), e = _e.follow((function() {
+                            return r && Le(), e = _e.follow(function() {
                                 var e;
                                 (n = c.call(t, t)) && (r ? (e = Ue.bind(null, null), n.then(e, e)) : "function" == typeof n.next && "function" == typeof n.throw && (n = In(n)));
-                            }), e), (n && "function" == typeof n.then ? _e.resolve(n).then((function(e) {
+                            }, e), (n && "function" == typeof n.then ? _e.resolve(n).then(function(e) {
                                 return t.active ? e : Xe(new Y.PrematureCommit("Transaction committed too early. See http://bit.ly/2kdckMn"));
-                            })) : e.then((function() {
+                            }) : e.then(function() {
                                 return n;
-                            }))).then((function(e) {
-                                return s && t._resolve(), t._completion.then((function() {
+                            })).then(function(e) {
+                                return s && t._resolve(), t._completion.then(function() {
                                     return e;
-                                }));
-                            })).catch((function(e) {
+                                });
+                            }).catch(function(e) {
                                 return t._reject(e), Xe(e);
-                            }));
-                        }));
+                            });
+                        });
                     }.bind(null, this, o, a, i, n);
-                    return i ? i._promise(o, s, "lock") : me.trans ? $e(me.transless, (function() {
+                    return i ? i._promise(o, s, "lock") : me.trans ? $e(me.transless, function() {
                         return r._whenReady(s);
-                    })) : this._whenReady(s);
+                    }) : this._whenReady(s);
                 }, tr.prototype.table = function(e) {
                     if (!m(this._allTables, e)) throw new Y.InvalidTable("Table ".concat(e, " does not exist"));
                     return this._allTables[e];
@@ -5334,23 +5334,23 @@
                         PR1398_maxLoop: 3,
                         autoOpen: t.autoOpen
                     };
-                    c.dbReadyPromise = new _e((function(e) {
+                    c.dbReadyPromise = new _e(function(e) {
                         c.dbReadyResolve = e;
-                    })), c.openCanceller = new _e((function(e, t) {
+                    }), c.openCanceller = new _e(function(e, t) {
                         c.cancelOpen = t;
-                    })), this._state = c, this.name = e, this.on = dt(this, "populate", "blocked", "versionchange", "close", {
+                    }), this._state = c, this.name = e, this.on = dt(this, "populate", "blocked", "versionchange", "close", {
                         ready: [ re, G ]
-                    }), this.on.ready.subscribe = p(this.on.ready.subscribe, (function(i) {
+                    }), this.on.ready.subscribe = p(this.on.ready.subscribe, function(i) {
                         return function(n, r) {
-                            tr.vip((function() {
+                            tr.vip(function() {
                                 var t, e = o._state;
                                 e.openComplete ? (e.dbOpenError || _e.resolve().then(n), r && i(n)) : e.onReadyBeingFired ? (e.onReadyBeingFired.push(n), 
-                                r && i(n)) : (i(n), t = o, r || i((function e() {
+                                r && i(n)) : (i(n), t = o, r || i(function e() {
                                     t.on.ready.unsubscribe(n), t.on.ready.unsubscribe(e);
-                                })));
-                            }));
+                                }));
+                            });
                         };
-                    })), this.Collection = (a = this, pt(Ot.prototype, (function(e, t) {
+                    }), this.Collection = (a = this, pt(Ot.prototype, function(e, t) {
                         this.db = a;
                         var n = ot, r = null;
                         if (t) try {
@@ -5378,29 +5378,29 @@
                             or: i.or,
                             valueMapper: e !== X ? e : null
                         };
-                    }))), this.Table = (r = this, pt(ft.prototype, (function(e, t, n) {
+                    })), this.Table = (r = this, pt(ft.prototype, function(e, t, n) {
                         this.db = r, this._tx = n, this.name = e, this.schema = t, this.hook = r._allTables[e] ? r._allTables[e].hook : dt(null, {
                             creating: [ Z, G ],
                             reading: [ H, X ],
                             updating: [ te, G ],
                             deleting: [ ee, G ]
                         });
-                    }))), this.Transaction = (u = this, pt(Lt.prototype, (function(e, t, n, r, i) {
+                    })), this.Transaction = (u = this, pt(Lt.prototype, function(e, t, n, r, i) {
                         var o = this;
                         this.db = u, this.mode = e, this.storeNames = t, this.schema = n, this.chromeTransactionDurability = r, 
                         this.idbtrans = null, this.on = dt(this, "complete", "error", "abort"), this.parent = i || null, 
                         this.active = true, this._reculock = 0, this._blockedFuncs = [], this._resolve = null, 
                         this._reject = null, this._waitingFor = null, this._waitingQueue = null, this._spinCount = 0, 
-                        this._completion = new _e((function(e, t) {
+                        this._completion = new _e(function(e, t) {
                             o._resolve = e, o._reject = t;
-                        })), this._completion.then((function() {
+                        }), this._completion.then(function() {
                             o.active = false, o.on.complete.fire();
-                        }), (function(e) {
+                        }, function(e) {
                             var t = o.active;
                             return o.active = false, o.on.error.fire(e), o.parent ? o.parent._reject(e) : t && o.idbtrans && o.idbtrans.abort(), 
                             Xe(e);
-                        }));
-                    }))), this.Version = (i = this, pt(dn.prototype, (function(e) {
+                        });
+                    })), this.Version = (i = this, pt(dn.prototype, function(e) {
                         this.db = i, this._cfg = {
                             version: e,
                             storesSource: null,
@@ -5408,7 +5408,7 @@
                             tables: {},
                             contentUpgrade: null
                         };
-                    }))), this.WhereClause = (s = this, pt(Dt.prototype, (function(e, t, n) {
+                    })), this.WhereClause = (s = this, pt(Dt.prototype, function(e, t, n) {
                         if (this.db = s, this._ctx = {
                             table: e,
                             index: ":id" === t ? null : t,
@@ -5420,21 +5420,21 @@
                         }, this._min = function(e, t) {
                             return st(e, t) < 0 ? e : t;
                         }, this._IDBKeyRange = s._deps.IDBKeyRange, !this._IDBKeyRange) throw new Y.MissingAPI;
-                    }))), this.on("versionchange", (function(e) {
+                    })), this.on("versionchange", function(e) {
                         0 < e.newVersion ? console.warn("Another connection wants to upgrade database '".concat(o.name, "'. Closing db now to resume the upgrade.")) : console.warn("Another connection wants to delete database '".concat(o.name, "'. Closing db now to resume the delete request.")), 
                         o.close({
                             disableAutoOpen: false
                         });
-                    })), this.on("blocked", (function(e) {
+                    }), this.on("blocked", function(e) {
                         !e.newVersion || e.newVersion < e.oldVersion ? console.warn("Dexie.delete('".concat(o.name, "') was blocked")) : console.warn("Upgrade '".concat(o.name, "' blocked by other connection holding version ").concat(e.oldVersion / 10));
-                    })), this._maxKey = Yt(t.IDBKeyRange), this._createTransaction = function(e, t, n, r) {
+                    }), this._maxKey = Yt(t.IDBKeyRange), this._createTransaction = function(e, t, n, r) {
                         return new o.Transaction(e, t, n, o._options.chromeTransactionDurability, r);
                     }, this._fireOnBlocked = function(t) {
-                        o.on("blocked").fire(t), et.filter((function(e) {
+                        o.on("blocked").fire(t), et.filter(function(e) {
                             return e.name === o.name && e !== o && !e._state.vcFired;
-                        })).map((function(e) {
+                        }).map(function(e) {
                             return e.on("versionchange").fire(t);
-                        }));
+                        });
                     }, this.use(Un), this.use(Jn), this.use(Wn), this.use(Rn), this.use(Nn);
                     var l = new Proxy(this, {
                         get: function(e, t, n) {
@@ -5443,16 +5443,16 @@
                                 return Zn(o.table(e), l);
                             };
                             var r = Reflect.get(e, t, n);
-                            return r instanceof ft ? Zn(r, l) : "tables" === t ? r.map((function(e) {
+                            return r instanceof ft ? Zn(r, l) : "tables" === t ? r.map(function(e) {
                                 return Zn(e, l);
-                            })) : "_createTransaction" === t ? function() {
+                            }) : "_createTransaction" === t ? function() {
                                 return Zn(r.apply(this, arguments), l);
                             } : r;
                         }
                     });
-                    this.vip = l, n.forEach((function(e) {
+                    this.vip = l, n.forEach(function(e) {
                         return e(o);
-                    }));
+                    });
                 }
                 var nr, F = "undefined" != typeof Symbol && "observable" in Symbol ? Symbol.observable : "@@observable", rr = (ir.prototype.subscribe = function(e, t, n) {
                     return this._subscribe(e && "function" != typeof e ? e : {
@@ -5478,7 +5478,7 @@
                     };
                 }
                 function or(h) {
-                    var d, p = false, e = new rr((function(r) {
+                    var d, p = false, e = new rr(function(r) {
                         var i = B(h);
                         var o, a = false, u = {}, s = {}, e = {
                             get closed() {
@@ -5512,21 +5512,21 @@
                                 requery: l,
                                 querier: h,
                                 trans: null
-                            }), Promise.resolve(e).then((function(e) {
+                            }), Promise.resolve(e).then(function(e) {
                                 p = true, d = e, a || n.signal.aborted || (u = {}, function(e) {
                                     for (var t in e) if (m(e, t)) return;
                                     return 1;
-                                }(s = t) || c || (Nt(Ft, f), c = true), Ge((function() {
+                                }(s = t) || c || (Nt(Ft, f), c = true), Ge(function() {
                                     return !a && r.next && r.next(e);
-                                })));
-                            }), (function(e) {
-                                p = false, [ "DatabaseClosedError", "AbortError" ].includes(null == e ? void 0 : e.name) || a || Ge((function() {
-                                    a || r.error && r.error(e);
                                 }));
-                            })));
+                            }, function(e) {
+                                p = false, [ "DatabaseClosedError", "AbortError" ].includes(null == e ? void 0 : e.name) || a || Ge(function() {
+                                    a || r.error && r.error(e);
+                                });
+                            }));
                         };
                         return setTimeout(l, 0), e;
-                    }));
+                    });
                     return e.hasValue = function() {
                         return p;
                     }, e.getValue = function() {
@@ -5551,21 +5551,21 @@
                     exists: function(e) {
                         return new ar(e, {
                             addons: []
-                        }).open().then((function(e) {
+                        }).open().then(function(e) {
                             return e.close(), true;
-                        })).catch("NoSuchDatabaseError", (function() {
+                        }).catch("NoSuchDatabaseError", function() {
                             return false;
-                        }));
+                        });
                     },
                     getDatabaseNames: function(e) {
                         try {
-                            return t = ar.dependencies, n = t.indexedDB, t = t.IDBKeyRange, (vn(n) ? Promise.resolve(n.databases()).then((function(e) {
-                                return e.map((function(e) {
+                            return t = ar.dependencies, n = t.indexedDB, t = t.IDBKeyRange, (vn(n) ? Promise.resolve(n.databases()).then(function(e) {
+                                return e.map(function(e) {
                                     return e.name;
-                                })).filter((function(e) {
+                                }).filter(function(e) {
                                     return e !== tt;
-                                }));
-                            })) : yn(n, t).toCollection().primaryKeys()).then(e);
+                                });
+                            }) : yn(n, t).toCollection().primaryKeys()).then(e);
                         } catch (e) {
                             return Xe(new Y.MissingAPI);
                         }
@@ -5627,9 +5627,9 @@
                     getByKeyPath: O,
                     setByKeyPath: P,
                     delByKeyPath: function(t, e) {
-                        "string" == typeof e ? P(t, e, void 0) : "length" in e && [].map.call(e, (function(e) {
+                        "string" == typeof e ? P(t, e, void 0) : "length" in e && [].map.call(e, function(e) {
                             P(t, e, void 0);
-                        }));
+                        });
                     },
                     shallowClone: g,
                     deepClone: S,
@@ -5643,39 +5643,39 @@
                     dependencies: nr,
                     cache: Sn,
                     semVer: "4.0.11",
-                    version: "4.0.11".split(".").map((function(e) {
+                    version: "4.0.11".split(".").map(function(e) {
                         return parseInt(e);
-                    })).reduce((function(e, t, n) {
+                    }).reduce(function(e, t, n) {
                         return e + t / Math.pow(10, 2 * n);
-                    }))
-                })), ar.maxKey = Yt(ar.dependencies.IDBKeyRange), "undefined" != typeof dispatchEvent && "undefined" != typeof addEventListener && (Nt(Ft, (function(e) {
+                    })
+                })), ar.maxKey = Yt(ar.dependencies.IDBKeyRange), "undefined" != typeof dispatchEvent && "undefined" != typeof addEventListener && (Nt(Ft, function(e) {
                     cr || (e = new CustomEvent(Mt, {
                         detail: e
                     }), cr = true, dispatchEvent(e), cr = false);
-                })), addEventListener(Mt, (function(e) {
+                }), addEventListener(Mt, function(e) {
                     e = e.detail;
                     cr || ur(e);
-                })));
+                }));
                 var sr, cr = false, lr = function() {};
                 return "undefined" != typeof BroadcastChannel && ((lr = function() {
                     (sr = new BroadcastChannel(Mt)).onmessage = function(e) {
                         return e.data && ur(e.data);
                     };
-                })(), "function" == typeof sr.unref && sr.unref(), Nt(Ft, (function(e) {
+                })(), "function" == typeof sr.unref && sr.unref(), Nt(Ft, function(e) {
                     cr || sr.postMessage(e);
-                }))), "undefined" != typeof addEventListener && (addEventListener("pagehide", (function(e) {
+                })), "undefined" != typeof addEventListener && (addEventListener("pagehide", function(e) {
                     if (!er.disableBfCache && e.persisted) {
                         ie && console.debug("Dexie: handling persisted pagehide"), null != sr && sr.close();
                         for (var t = 0, n = et; t < n.length; t++) n[t].close({
                             disableAutoOpen: false
                         });
                     }
-                })), addEventListener("pageshow", (function(e) {
+                }), addEventListener("pageshow", function(e) {
                     !er.disableBfCache && e.persisted && (ie && console.debug("Dexie: handling persisted pageshow"), 
                     lr(), ur({
                         all: new gn(-1 / 0, [ [] ])
                     }));
-                }))), _e.rejectionMapper = function(e, t) {
+                })), _e.rejectionMapper = function(e, t) {
                     return !e || e instanceof N || e instanceof TypeError || e instanceof SyntaxError || !e.name || !$[e.name] ? e : (t = new $[e.name](t || e.message, e), 
                     "stack" in e && l(t, "stack", {
                         get: function() {
@@ -5711,7 +5711,7 @@
                 }), {
                     default: er
                 }), er;
-            }));
+            });
         })(dexie_min$1);
         return dexie_min$1.exports;
     }
@@ -5724,6 +5724,7 @@
     }
     const {liveQuery: liveQuery, mergeRanges: mergeRanges, rangesOverlap: rangesOverlap, RangeSet: RangeSet, cmp: cmp, Entity: Entity, PropModification: PropModification, replacePrefix: replacePrefix, add: add, remove: remove} = Dexie;
     let INDEXES = [];
+    const INDEX_VERSION = 2;
     const db = new Dexie("docsify");
     db.version(1).stores({
         search: "slug, title, body, path, indexKey",
@@ -5731,7 +5732,7 @@
     });
     async function saveData(maxAge, expireKey, indexKey) {
         const records = [];
-        Object.values(INDEXES).forEach((entry => {
+        Object.values(INDEXES).forEach(entry => {
             if (!entry || typeof entry !== "object") {
                 return;
             }
@@ -5739,30 +5740,31 @@
                 records.push(entry);
                 return;
             }
-            Object.values(entry).forEach((item => {
+            Object.values(entry).forEach(item => {
                 if (item && typeof item === "object" && "slug" in item) {
                     records.push(item);
                 }
-            }));
-        }));
+            });
+        });
         INDEXES = records;
         const searchTable = db.table("search");
         const expiresTable = db.table("expires");
-        await db.transaction("rw", searchTable, expiresTable, (async () => {
+        await db.transaction("rw", searchTable, expiresTable, async () => {
             await searchTable.where({
                 indexKey: indexKey
             }).delete();
             await searchTable.bulkPut(records);
             await expiresTable.put({
                 key: expireKey,
-                value: Date.now() + maxAge
+                value: Date.now() + maxAge,
+                version: INDEX_VERSION
             });
-        }));
+        });
     }
     async function getData(key, isExpireKey = false) {
         if (isExpireKey) {
             const item = await db.expires.get(key);
-            return item ? item.value : 0;
+            return item?.version === INDEX_VERSION ? item.value : 0;
         }
         const item = await db.search.where({
             indexKey: key
@@ -5781,20 +5783,20 @@
     }
     function getAllPaths(router) {
         const paths = [];
-        Docsify.dom.findAll(".sidebar-nav a:not(.section-link):not([data-nosearch])").forEach((node => {
+        Docsify.dom.findAll(".sidebar-nav a:not(.section-link):not([data-nosearch])").forEach(node => {
             const href = node.href;
             const originHref = node.getAttribute("href");
             const path = router.parse(href).path;
             if (path && paths.indexOf(path) === -1 && !Docsify.util.isAbsolutePath(originHref)) {
                 paths.push(path);
             }
-        }));
+        });
         return paths;
     }
     function getTableData(token) {
         if (!token.text && token.type === "table") {
             token.rows.unshift(token.header);
-            token.text = token.rows.map((columns => columns.map((r => r.text)).join(" | "))).join(" |\n ");
+            token.text = token.rows.map(columns => columns.map(r => r.text).join(" | ")).join(" |\n ");
         }
         return token.text;
     }
@@ -5841,20 +5843,20 @@
                 omitFragmentLine: config.omitFragmentLine
             });
         };
-        tokens.forEach((token => {
+        tokens.forEach(token => {
             if (token.type === "paragraph") {
                 (token.tokens || []).forEach(maybePushEmbed);
             } else if (token.type === "table") {
-                (token.header || []).forEach((cell => {
+                (token.header || []).forEach(cell => {
                     (cell.tokens || []).forEach(maybePushEmbed);
-                }));
-                (token.rows || []).forEach((row => {
-                    row.forEach((cell => {
+                });
+                (token.rows || []).forEach(row => {
+                    row.forEach(cell => {
                         (cell.tokens || []).forEach(maybePushEmbed);
-                    }));
-                }));
+                    });
+                });
             }
-        }));
+        });
         return requests;
     }
     async function getEmbeddedContent(raw = "", path, vm) {
@@ -5862,29 +5864,43 @@
         if (!requests.length) {
             return "";
         }
-        const results = await Promise.all(requests.map((request => new Promise((resolve => {
-            Docsify.get(request.url, false, vm.config.requestHeaders).then((text => {
+        const results = await Promise.all(requests.map(request => new Promise(resolve => {
+            Docsify.get(request.url, false, vm.config.requestHeaders).then(text => {
                 let content = text || "";
                 if (request.fragment) {
                     content = extractFragmentContent(content, request.fragment, request.omitFragmentLine);
                 }
                 resolve(request.type === "markdown" ? content : markdownToTxt(content));
-            }), (() => resolve("")));
-        })))));
+            }, () => resolve(""));
+        })));
         return results.filter(Boolean).join("\n");
     }
     function genIndex(path, content = "", router, depth, indexKey) {
         const tokens = window.marked.lexer(content);
+        const parser = new window.marked.Parser(window.marked.defaults);
         const slugify = window.Docsify.slugify;
+        const headingIds = new Map;
+        slugify.clear();
+        try {
+            window.marked.walkTokens(tokens, token => {
+                if (token.type === "heading") {
+                    const parsedText = parser.parseInline(token.tokens ?? []);
+                    const {config: config} = getAndRemoveConfig(parsedText);
+                    headingIds.set(token, slugify(config.id || token.text));
+                }
+            });
+        } finally {
+            slugify.clear();
+        }
         const index = {};
         let slug;
         let title = "";
         let pageTitle = "";
-        tokens.forEach(((token, tokenIndex) => {
+        tokens.forEach((token, tokenIndex) => {
             if (token.type === "heading" && token.depth <= depth) {
-                const {str: str, config: config} = getAndRemoveConfig(token.text);
+                const {str: str} = getAndRemoveConfig(token.text);
                 slug = router.toURL(path, {
-                    id: slugify(config.id || token.text)
+                    id: headingIds.get(token)
                 });
                 if (str) {
                     title = getAndRemoveDocsifyIgnoreConfig(str).content;
@@ -5933,11 +5949,10 @@
                 index[slug].path = path;
                 index[slug].indexKey = indexKey;
             }
-        }));
-        slugify.clear();
-        Object.values(index).forEach((item => {
+        });
+        Object.values(index).forEach(item => {
             item.pageTitle = pageTitle;
-        }));
+        });
         return index;
     }
     function ignoreDiacriticalMarks(keyword) {
@@ -5965,7 +5980,7 @@
         if (keywords.length !== 1) {
             keywords = [ query, ...keywords ];
         }
-        const regExps = keywords.map((keyword => new RegExp(escapeHtml(ignoreDiacriticalMarks(keyword)).replace(/[|\\{}()[\]^$+*?.]/g, "\\$&"), "gi")));
+        const regExps = keywords.map(keyword => new RegExp(escapeHtml(ignoreDiacriticalMarks(keyword)).replace(/[|\\{}()[\]^$+*?.]/g, "\\$&"), "gi"));
         for (const post of INDEXES) {
             let matchesScore = 0;
             let resultStr = "";
@@ -5974,7 +5989,7 @@
             const postUrl = post.slug || "";
             if (postTitle) {
                 const {title: handlePostTitle, content: handlePostContent} = preparePost(post, postTitle, postContent);
-                keywords.forEach(((keyword, i) => {
+                keywords.forEach((keyword, i) => {
                     const regEx = regExps[i];
                     const indexTitle = postTitle ? handlePostTitle.search(regEx) : -1;
                     let indexContent = postContent ? handlePostContent.search(regEx) : -1;
@@ -5988,10 +6003,10 @@
                         if (handlePostContent && end > handlePostContent.length) {
                             end = handlePostContent.length;
                         }
-                        const matchContent = handlePostContent && handlePostContent.substring(start, end).replace(regEx, (word => `<mark>${word}</mark>`));
+                        const matchContent = handlePostContent && handlePostContent.substring(start, end).replace(regEx, word => `<mark>${word}</mark>`);
                         resultStr += matchContent;
                     }
-                }));
+                });
                 if (matchesScore > 0) {
                     const postPageTitle = post.pageTitle && post.pageTitle.trim();
                     const matchingPost = {
@@ -6005,7 +6020,7 @@
                 }
             }
         }
-        return matchingResults.sort(((r1, r2) => r2.score - r1.score));
+        return matchingResults.sort((r1, r2) => r2.score - r1.score);
     }
     async function init$1(config, vm) {
         const isAuto = config.paths === "auto";
@@ -6014,7 +6029,7 @@
         if (paths.length && isAuto && config.pathNamespaces) {
             const path = paths[0];
             if (Array.isArray(config.pathNamespaces)) {
-                namespaceSuffix = config.pathNamespaces.filter((prefix => path.slice(0, prefix.length) === prefix))[0] || namespaceSuffix;
+                namespaceSuffix = config.pathNamespaces.filter(prefix => path.slice(0, prefix.length) === prefix)[0] || namespaceSuffix;
             } else if (config.pathNamespaces instanceof RegExp) {
                 const matches = path.match(config.pathNamespaces);
                 if (matches) {
@@ -6045,19 +6060,19 @@
                 await saveData(config.maxAge, expireKey, indexKey);
             }
         };
-        paths.forEach((path => {
-            const pathExists = Array.isArray(INDEXES) ? INDEXES.some((obj => obj.path === path)) : false;
+        paths.forEach(path => {
+            const pathExists = Array.isArray(INDEXES) ? INDEXES.some(obj => obj.path === path) : false;
             if (pathExists) {
                 void markComplete();
                 return;
             }
-            Docsify.get(vm.router.getFile(path), false, vm.config.requestHeaders).then((async result => {
+            Docsify.get(vm.router.getFile(path), false, vm.config.requestHeaders).then(async result => {
                 const embeddedContent = await getEmbeddedContent(result, path, vm);
                 const contentToIndex = embeddedContent ? `${result}\n${embeddedContent}` : result;
                 INDEXES[path] = genIndex(path, contentToIndex, vm.router, config.depth, indexKey);
                 return markComplete();
-            }), (() => markComplete()));
-        }));
+            }, () => markComplete());
+        });
     }
     var cssText = "/* prettier-ignore */\n:root {\n  --plugin-search-input-bg           : var(--form-element-bg);\n  --plugin-search-input-border-color : var(--sidebar-border-color);\n  --plugin-search-input-border-radius: var(--form-element-border-radius);\n  --plugin-search-input-color        : var(--form-element-color);\n  --plugin-search-kbd-bg             : var(--color-bg);\n  --plugin-search-kbd-border         : 1px solid var(--color-mono-3);\n  --plugin-search-kbd-border-radius  : 4px;\n  --plugin-search-kbd-color          : var(--color-mono-5);\n  --plugin-search-margin             : 10px;\n  --plugin-search-reset-bg           : var(--theme-color);\n  --plugin-search-reset-border       : transparent;\n  --plugin-search-reset-border-radius: var(--border-radius);\n  --plugin-search-reset-color        : #fff;\n}\n\n.search {\n  margin: var(--plugin-search-margin);\n}\n\n/* Input */\n/* ================================== */\n.search .input-wrap {\n  position: relative;\n}\n\n.search input {\n  width: 100%;\n  padding-inline-end: 36px;\n  border: 1px solid var(--plugin-search-input-border-color);\n  border-radius: var(--plugin-search-input-border-radius);\n  background: var(--plugin-search-input-bg);\n  color: var(--plugin-search-input-color);\n}\n\n.search input::-webkit-search-decoration,\n.search input::-webkit-search-cancel-button {\n  appearance: none;\n}\n\n.search .clear-button,\n.search .kbd-group {\n  visibility: hidden;\n  display: flex;\n  gap: 0.15em;\n  position: absolute;\n  right: 7px;\n  top: 50%;\n  opacity: 0;\n  translate: 0 -50%;\n  transition-property: opacity, visibility;\n  transition-duration: var(--duration-medium);\n}\n\n/* Note: invalid = empty, valid = not empty */\n.search input:valid ~ .clear-button,\n.search input:invalid:where(:focus, :hover) ~ .kbd-group,\n.search .kbd-group:hover {\n  visibility: visible;\n  opacity: 1;\n}\n\n.search .clear-button {\n  --_button-size: 20px;\n  --_content-size: 12px;\n\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  height: var(--_button-size);\n  width: var(--_button-size);\n  border: var(--plugin-search-reset-border);\n  border-radius: var(--plugin-search-reset-border-radius);\n  background: var(--plugin-search-reset-bg);\n  cursor: pointer;\n}\n\n.search .clear-button::before,\n.search .clear-button::after {\n  content: '';\n  position: absolute;\n  height: 2px;\n  width: var(--_content-size);\n  color: var(--plugin-search-reset-color);\n  background: var(--plugin-search-reset-color);\n}\n\n.search .clear-button::before {\n  rotate: 45deg;\n}\n\n.search .clear-button::after {\n  rotate: -45deg;\n}\n\n.search kbd {\n  border: var(--plugin-search-kbd-border);\n  border-radius: var(--plugin-search-kbd-border-radius);\n  background: var(--plugin-search-kbd-bg);\n  color: var(--plugin-search-kbd-color);\n  font-size: var(--font-size-s);\n}\n\n/* Results */\n/* ================================== */\n.search a:hover {\n  color: var(--theme-color);\n}\n\n.search .results-panel:empty {\n  display: none;\n}\n\n/* Hide other sidebar items when results are shown */\n.search:has(.results-panel:not(:empty)) ~ * {\n  display: none;\n}\n\n/* Dim other sidebar items when no results are found */\n.search:where(:has(input:valid:focus), :has(.results-panel::empty)) ~ * {\n  opacity: 0.2;\n}\n\n.search .matching-post {\n  overflow: hidden;\n  padding: 1em 0 1.2em 0;\n  border-bottom: 1px solid var(--color-mono-2);\n}\n\n.search .matching-post:hover a {\n  text-decoration-color: transparent;\n}\n\n.search .matching-post:hover .title {\n  text-decoration: inherit;\n  text-decoration-color: var(--link-underline-color-hover);\n}\n\n.search .matching-post .title {\n  margin: 0 0 0.5em 0;\n  line-height: 1.4;\n}\n\n.search .matching-post .content {\n  margin: 0;\n  color: var(--color-mono-6);\n  font-size: var(--font-size-s);\n}\n\n.search .matching-post .search-breadcrumb {\n  margin: 0.35em 0 0 0;\n  color: var(--color-mono-7);\n  font-size: var(--font-size-s);\n  text-align: right;\n}\n\n.search .results-status {\n  margin-bottom: 0;\n  color: var(--color-mono-6);\n  font-size: var(--font-size-s);\n}\n\n.search .results-status:empty {\n  display: none;\n}\n";
     let NO_DATA_TEXT = "";
@@ -6074,7 +6089,7 @@
     }
     function findSidebarLink(url) {
         const base = safeDecode((url || "").split("?")[0]);
-        return Docsify.dom.findAll(".sidebar-nav a").find((a => safeDecode((a.getAttribute("href") || "").split("?")[0]) === base));
+        return Docsify.dom.findAll(".sidebar-nav a").find(a => safeDecode((a.getAttribute("href") || "").split("?")[0]) === base);
     }
     function groupLabel(li) {
         for (const node of li.childNodes) {
@@ -6116,10 +6131,10 @@
         if (RESULT_SOURCE === "breadcrumb") {
             const parts = getBreadcrumb(post.url);
             if (parts && parts.length) {
-                const crumbs = parts.map(((part, i) => {
+                const crumbs = parts.map((part, i) => {
                     const label = escapeHtml(stripEmoji(part));
                     return i === parts.length - 1 ? `<strong>${label}</strong>` : label;
-                })).join(" › ");
+                }).join(" › ");
                 return `<p class="search-breadcrumb clamp-1">${crumbs}</p>`;
             }
             return post.page ? `<p class="search-breadcrumb clamp-1"><strong>${stripEmoji(post.page)}</strong></p>` : "";
@@ -6151,11 +6166,11 @@
         }
         const matches = search(value);
         let html = "";
-        matches.forEach(((post, i) => {
+        matches.forEach((post, i) => {
             const content = post.content ? `...${post.content}...` : "";
             const title = (post.title || "").replace(/<[^>]+>/g, "");
             html += `\n      <div class="matching-post" aria-label="search result ${i + 1}">\n        <a href="${post.url}" title="${title}">\n          <p class="title clamp-1">${post.title}</p>\n          <p class="content clamp-2">${content}</p>\n          ${resultSourceHtml(post)}\n        </a>\n      </div>\n    `;
-        }));
+        });
         $panel.innerHTML = html || "";
         $status.textContent = matches.length ? `Found ${matches.length} results` : NO_DATA_TEXT;
     }
@@ -6164,15 +6179,15 @@
         const $input = Docsify.dom.find($search, "input");
         const $clear = Docsify.dom.find($search, ".clear-button");
         let timeId;
-        Docsify.dom.on($search, "click", (e => [ "A", "H2", "P", "EM" ].indexOf(e.target.tagName) === -1 && e.stopPropagation()));
-        Docsify.dom.on($input, "input", (e => {
+        Docsify.dom.on($search, "click", e => [ "A", "H2", "P", "EM" ].indexOf(e.target.tagName) === -1 && e.stopPropagation());
+        Docsify.dom.on($input, "input", e => {
             clearTimeout(timeId);
-            timeId = setTimeout((_ => doSearch(e.target.value.trim())), 100);
-        }));
-        Docsify.dom.on($clear, "click", (e => {
+            timeId = setTimeout(_ => doSearch(e.target.value.trim()), 100);
+        });
+        Docsify.dom.on($clear, "click", e => {
             $input.value = "";
             doSearch();
-        }));
+        });
     }
     function updatePlaceholder(text, path) {
         const $input = Docsify.dom.getNode('.search input[type="search"]');
@@ -6182,7 +6197,7 @@
         if (typeof text === "string") {
             $input.placeholder = text;
         } else {
-            const match = Object.keys(text).filter((key => path.indexOf(key) > -1))[0];
+            const match = Object.keys(text).filter(key => path.indexOf(key) > -1)[0];
             $input.placeholder = text[match];
         }
     }
@@ -6190,7 +6205,7 @@
         if (typeof text === "string") {
             NO_DATA_TEXT = text;
         } else {
-            const match = Object.keys(text).filter((key => path.indexOf(key) > -1))[0];
+            const match = Object.keys(text).filter(key => path.indexOf(key) > -1)[0];
             NO_DATA_TEXT = text[match];
         }
     }
@@ -6204,7 +6219,7 @@
         Docsify.dom.style(cssText);
         tpl(vm, escapeHtml(keywords));
         bindEvents();
-        keywords && setTimeout((_ => doSearch(keywords)), 500);
+        keywords && setTimeout(_ => doSearch(keywords), 500);
     }
     function update(opts, vm) {
         RESULT_SOURCE = opts.resultSource || RESULT_SOURCE;
@@ -6241,7 +6256,7 @@
             CONFIG.resultSource = opts.resultSource || CONFIG.resultSource;
         }
         const isAuto = CONFIG.paths === "auto";
-        hook.init((() => {
+        hook.init(() => {
             const {keyBindings: keyBindings} = vm.config;
             if (keyBindings.constructor === Object) {
                 keyBindings.focusSearch = {
@@ -6252,19 +6267,19 @@
                         const searchElm = sidebarElm?.querySelector('input[type="search"]');
                         const isSidebarHidden = (sidebarElm?.getBoundingClientRect().x ?? 0) < 0;
                         isSidebarHidden && sidebarToggleElm?.click();
-                        setTimeout((() => searchElm?.focus()), isSidebarHidden ? 250 : 0);
+                        setTimeout(() => searchElm?.focus(), isSidebarHidden ? 250 : 0);
                     }
                 };
             }
-        }));
-        hook.mounted((_ => {
+        });
+        hook.mounted(_ => {
             init(CONFIG, vm);
             !isAuto && init$1(CONFIG, vm);
-        }));
-        hook.doneEach((_ => {
+        });
+        hook.doneEach(_ => {
             update(CONFIG, vm);
             isAuto && init$1(CONFIG, vm);
-        }));
+        });
     };
     window.$docsify = window.$docsify || {};
     window.$docsify.plugins = [ install, ...window.$docsify.plugins || [] ];

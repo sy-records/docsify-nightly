@@ -17,11 +17,11 @@
         window._paq = window._paq || [];
         window._paq.push([ "trackPageView" ]);
         window._paq.push([ "enableLinkTracking" ]);
-        setTimeout((() => {
+        setTimeout(() => {
             appendScript(options);
             window._paq.push([ "setTrackerUrl", options.host + "/matomo.php" ]);
             window._paq.push([ "setSiteId", String(options.id) ]);
-        }), 0);
+        }, 0);
     }
     function collect() {
         if (!window._paq) {

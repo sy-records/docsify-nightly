@@ -17,14 +17,14 @@
         if (!disqus) {
             throw Error("$docsify.disqus is required");
         }
-        hook.init((_ => {
+        hook.init(_ => {
             const script = dom.create("script");
             script.async = true;
             script.src = `https://${disqus}.disqus.com/embed.js`;
             script.setAttribute("data-timestamp", String(Number(new Date)));
             dom.appendTo(dom.body, script);
-        }));
-        hook.mounted((_ => {
+        });
+        hook.mounted(_ => {
             const div = dom.create("div");
             div.id = "disqus_thread";
             const main = dom.getNode("#main");
@@ -35,8 +35,8 @@
                 this.page.identifier = vm.route.path;
                 this.page.title = document.title;
             };
-        }));
-        hook.doneEach((_ => {
+        });
+        hook.doneEach(_ => {
             if (typeof window.DISQUS !== "undefined") {
                 window.DISQUS.reset({
                     reload: true,
@@ -47,7 +47,7 @@
                     }
                 });
             }
-        }));
+        });
     }
     window.$docsify = window.$docsify || {};
     window.$docsify.plugins = [ install, ...window.$docsify.plugins || [] ];

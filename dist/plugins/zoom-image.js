@@ -130,13 +130,13 @@
                 newOptions.template = template;
             }
             zoomOptions = _extends({}, zoomOptions, newOptions);
-            images.forEach((function(image) {
+            images.forEach(function(image) {
                 image.dispatchEvent(createCustomEvent("medium-zoom:update", {
                     detail: {
                         zoom: zoom
                     }
                 }));
-            }));
+            });
             return zoom;
         };
         var clone = function clone() {
@@ -147,21 +147,21 @@
             for (var _len = arguments.length, selectors = Array(_len), _key = 0; _key < _len; _key++) {
                 selectors[_key] = arguments[_key];
             }
-            var newImages = selectors.reduce((function(imagesAccumulator, currentSelector) {
+            var newImages = selectors.reduce(function(imagesAccumulator, currentSelector) {
                 return [].concat(imagesAccumulator, getImagesFromSelector(currentSelector));
-            }), []);
-            newImages.filter((function(newImage) {
+            }, []);
+            newImages.filter(function(newImage) {
                 return images.indexOf(newImage) === -1;
-            })).forEach((function(newImage) {
+            }).forEach(function(newImage) {
                 images.push(newImage);
                 newImage.classList.add("medium-zoom-image");
-            }));
-            eventListeners.forEach((function(_ref) {
+            });
+            eventListeners.forEach(function(_ref) {
                 var type = _ref.type, listener = _ref.listener, options = _ref.options;
-                newImages.forEach((function(image) {
+                newImages.forEach(function(image) {
                     image.addEventListener(type, listener, options);
-                }));
-            }));
+                });
+            });
             return zoom;
         };
         var detach = function detach() {
@@ -171,27 +171,27 @@
             if (active.zoomed) {
                 close();
             }
-            var imagesToDetach = selectors.length > 0 ? selectors.reduce((function(imagesAccumulator, currentSelector) {
+            var imagesToDetach = selectors.length > 0 ? selectors.reduce(function(imagesAccumulator, currentSelector) {
                 return [].concat(imagesAccumulator, getImagesFromSelector(currentSelector));
-            }), []) : images;
-            imagesToDetach.forEach((function(image) {
+            }, []) : images;
+            imagesToDetach.forEach(function(image) {
                 image.classList.remove("medium-zoom-image");
                 image.dispatchEvent(createCustomEvent("medium-zoom:detach", {
                     detail: {
                         zoom: zoom
                     }
                 }));
-            }));
-            images = images.filter((function(image) {
+            });
+            images = images.filter(function(image) {
                 return imagesToDetach.indexOf(image) === -1;
-            }));
+            });
             return zoom;
         };
         var on = function on(type, listener) {
             var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-            images.forEach((function(image) {
+            images.forEach(function(image) {
                 image.addEventListener("medium-zoom:" + type, listener, options);
-            }));
+            });
             eventListeners.push({
                 type: "medium-zoom:" + type,
                 listener: listener,
@@ -201,12 +201,12 @@
         };
         var off = function off(type, listener) {
             var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-            images.forEach((function(image) {
+            images.forEach(function(image) {
                 image.removeEventListener("medium-zoom:" + type, listener, options);
-            }));
-            eventListeners = eventListeners.filter((function(eventListener) {
+            });
+            eventListeners = eventListeners.filter(function(eventListener) {
                 return !(eventListener.type === "medium-zoom:" + type && eventListener.listener.toString() === listener.toString());
-            }));
+            });
             return zoom;
         };
         var open = function open() {
@@ -255,7 +255,7 @@
                     active.zoomedHd.style.transform = transform;
                 }
             };
-            return new Promise((function(resolve) {
+            return new Promise(function(resolve) {
                 if (target && images.indexOf(target) === -1) {
                     resolve(zoom);
                     return;
@@ -302,9 +302,9 @@
                     active.zoomed.src = active.original.currentSrc;
                 }
                 document.body.appendChild(active.zoomed);
-                window.requestAnimationFrame((function() {
+                window.requestAnimationFrame(function() {
                     document.body.classList.add("medium-zoom--opened");
-                }));
+                });
                 active.original.classList.add("medium-zoom-image--hidden");
                 active.zoomed.classList.add("medium-zoom-image--opened");
                 active.zoomed.addEventListener("click", close);
@@ -321,7 +321,7 @@
                         active.zoomedHd = null;
                         _animate();
                     };
-                    var getZoomTargetSize = setInterval((function() {
+                    var getZoomTargetSize = setInterval(function() {
                         if (active.zoomedHd.complete) {
                             clearInterval(getZoomTargetSize);
                             active.zoomedHd.classList.add("medium-zoom-image--opened");
@@ -329,25 +329,25 @@
                             document.body.appendChild(active.zoomedHd);
                             _animate();
                         }
-                    }), 10);
+                    }, 10);
                 } else if (active.original.hasAttribute("srcset")) {
                     active.zoomedHd = active.zoomed.cloneNode();
                     active.zoomedHd.removeAttribute("sizes");
                     active.zoomedHd.removeAttribute("loading");
-                    var loadEventListener = active.zoomedHd.addEventListener("load", (function() {
+                    var loadEventListener = active.zoomedHd.addEventListener("load", function() {
                         active.zoomedHd.removeEventListener("load", loadEventListener);
                         active.zoomedHd.classList.add("medium-zoom-image--opened");
                         active.zoomedHd.addEventListener("click", close);
                         document.body.appendChild(active.zoomedHd);
                         _animate();
-                    }));
+                    });
                 } else {
                     _animate();
                 }
-            }));
+            });
         };
         var close = function close() {
-            return new Promise((function(resolve) {
+            return new Promise(function(resolve) {
                 if (isAnimating || !active.original) {
                     resolve(zoom);
                     return;
@@ -392,7 +392,7 @@
                     }
                 }));
                 active.zoomed.addEventListener("transitionend", _handleCloseEnd);
-            }));
+            });
         };
         var toggle = function toggle() {
             var _ref3 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {}, target = _ref3.target;
@@ -484,17 +484,17 @@
     styleInject(css);
     function install(hook) {
         let zoom;
-        hook.doneEach((_ => {
+        hook.doneEach(_ => {
             let elms = Array.from(document.querySelectorAll(".markdown-section img:not(.emoji):not([data-no-zoom])"));
             Docsify.dom.style(`.medium-zoom-image--opened,.medium-zoom-overlay{z-index:999}`);
-            elms = elms.filter((elm => !elm.matches("a img")));
+            elms = elms.filter(elm => !elm.matches("a img"));
             if (zoom) {
                 zoom.detach();
             }
             zoom = mediumZoom(elms, {
                 background: "var(--color-bg)"
             });
-        }));
+        });
     }
     window.$docsify = window.$docsify || {};
     window.$docsify.plugins = [ install, ...window.$docsify.plugins || [] ];
