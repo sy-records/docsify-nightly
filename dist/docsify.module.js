@@ -5947,13 +5947,10 @@ class Compiler {
         }
         this._marked = compile;
         this.compile = text => {
-            let isCached = true;
-            const result = cached$1(_ => {
-                isCached = false;
-                let html = "";
-                if (!text) {
-                    return text;
-                }
+            let html = "";
+            if (!text) {
+                html = text;
+            } else {
                 if (isPrimitive(text)) {
                     html = compile(text);
                 } else {
@@ -5961,15 +5958,9 @@ class Compiler {
                 }
                 html = config.noEmoji ? html : emojify(html, config.nativeEmoji);
                 slugify.clear();
-                return html;
-            })(text);
-            const curFileName = this.router.parse().file;
-            if (isCached) {
-                this.toc = this.cacheTOC[curFileName];
-            } else {
-                this.cacheTOC[curFileName] = [ ...this.toc ];
             }
-            return result;
+            this.cacheTOC[this.router.parse().file] = [ ...this.toc ];
+            return html;
         };
     }
     compileEmbed(href, title) {

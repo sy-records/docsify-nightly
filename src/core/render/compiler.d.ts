@@ -11,7 +11,7 @@ export class Compiler {
     contentBase: any;
     renderer: import("marked").Renderer<string, string>;
     _marked: any;
-    compile: (text: any) => any;
+    compile: (text: any) => string;
     /**
      * Pulls content from file and renders inline on the page as a embedded item.
      *
