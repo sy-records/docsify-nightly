@@ -95,7 +95,7 @@ export function Events<T extends Constructor>(Base: T): {
         /**
          * Marks the active app nav item
          */
-        "__#private@#markAppNavActiveElm"(): void;
+        _markAppNavActiveElm(): void;
         /**
          * Marks the active sidebar item
          *

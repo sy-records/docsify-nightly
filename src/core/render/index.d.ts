@@ -30,6 +30,12 @@ export function Render<T extends Constructor>(Base: T): {
         "__#private@#renderSkipLink"(vm: any): void;
         _renderSidebar(text: any): null | undefined;
         /**
+         * Mark groups whenever their list renders. Only sidebar groups can collapse.
+         * @param {Element} navEl
+         * @param {Map<string | null, boolean | undefined>} [sidebarGroupStates]
+         */
+        "__#private@#markSidebarGroups"(navEl: Element, sidebarGroupStates?: Map<string | null, boolean | undefined>): void;
+        /**
          * @param {HTMLElement | null} activeEl
          */
         _bindEventOnRendered(activeEl: HTMLElement | null): void;

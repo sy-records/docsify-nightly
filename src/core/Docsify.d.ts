@@ -43,7 +43,7 @@ declare const Docsify_base: {
         onNavigate(source: undefined | "history" | "navigate", focusTarget?: import("./router/util.js").SidebarNavigationTarget): void;
         "__#private@#focusContent"(options?: any): HTMLElement | null;
         "__#private@#focusSidebarNavigation"(target?: import("./router/util.js").SidebarNavigationTarget): boolean;
-        "__#private@#markAppNavActiveElm"(): void;
+        _markAppNavActiveElm(): void;
         "__#private@#markSidebarActiveElm"(href?: string): HTMLLIElement | null | undefined;
         "__#private@#markSidebarCurrentPage"(href?: string): HTMLLIElement | null | undefined;
         "__#private@#toggleSidebar"(force?: boolean): void;
@@ -63,6 +63,7 @@ declare const Docsify_base: {
         "__#private@#renderNameLink"(vm: any): void;
         "__#private@#renderSkipLink"(vm: any): void;
         _renderSidebar(text: any): null | undefined;
+        "__#private@#markSidebarGroups"(navEl: Element, sidebarGroupStates?: Map<string | null, boolean | undefined>): void;
         _bindEventOnRendered(activeEl: HTMLElement | null): void;
         _renderNav(text: any): void;
         "__#private@#appendNavbarPath"(selector: any): void;

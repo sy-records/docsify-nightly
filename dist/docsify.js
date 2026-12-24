@@ -6689,7 +6689,7 @@
                 }
             }
             _renderSidebar(text) {
-                const {collapseSidebarGroups: collapseSidebarGroups, collapsibleSidebarGroups: collapsibleSidebarGroups, maxLevel: maxLevel, subMaxLevel: subMaxLevel, loadSidebar: loadSidebar, hideSidebar: hideSidebar} = this.config;
+                const {maxLevel: maxLevel, subMaxLevel: subMaxLevel, loadSidebar: loadSidebar, hideSidebar: hideSidebar} = this.config;
                 const sidebarEl = getNode("aside.sidebar");
                 const sidebarNavEl = getNode(".sidebar-nav");
                 const sidebarToggleEl = getNode("button.sidebar-toggle");
@@ -6718,10 +6718,14 @@
                 }
                 this._bindEventOnRendered(activeEl);
                 const pageLinks = findAll(sidebarNavEl, 'li > a:not(.section-link, [target="_blank"])');
-                const pageLinkGroups = findAll(sidebarEl, "li").filter(elm => elm.querySelector(":scope > ul") && !elm.querySelector(":scope > a"));
                 pageLinks.forEach(elm => {
                     elm.classList.add("page-link");
                 });
+                this.#markSidebarGroups(sidebarNavEl, sidebarGroupStates);
+            }
+            #markSidebarGroups(navEl, sidebarGroupStates) {
+                const {collapseSidebarGroups: collapseSidebarGroups, collapsibleSidebarGroups: collapsibleSidebarGroups} = this.config;
+                const pageLinkGroups = findAll(navEl, "li").filter(elm => elm.querySelector(":scope > ul") && !elm.querySelector(":scope > a"));
                 pageLinkGroups.forEach(elm => {
                     elm.classList.add("group");
                     let groupTitle = [ ...elm.children ].find(child => child.tagName === "P" && !child.querySelector("a"));
@@ -6744,8 +6748,8 @@
                     }
                     styledGroupTitle?.classList.add("group-title");
                     const rootList = elm.parentElement;
-                    if (collapsibleSidebarGroups && groupTitle && rootList?.parentElement === sidebarNavEl) {
-                        const groupId = `${[ ...sidebarNavEl.children ].indexOf(rootList)}:${[ ...rootList.children ].indexOf(elm)}`;
+                    if (sidebarGroupStates && collapsibleSidebarGroups && groupTitle && rootList?.parentElement === navEl) {
+                        const groupId = `${[ ...navEl.children ].indexOf(rootList)}:${[ ...rootList.children ].indexOf(elm)}`;
                         const isCollapsed = sidebarGroupStates.get(groupId) ?? collapseSidebarGroups;
                         elm.classList.toggle("collapse", isCollapsed);
                         groupTitle.classList.add("group-toggle");
@@ -6783,6 +6787,11 @@
                     }
                     this.#addTextAsTitleAttribute(`${selector} a`);
                 });
+                const mergedNav = find(".app-nav-merged");
+                if (mergedNav) {
+                    this.#markSidebarGroups(mergedNav);
+                }
+                this._markAppNavActiveElm();
             }
             #appendNavbarPath(selector) {
                 const nav = find(selector);
@@ -6911,11 +6920,11 @@
                 const el = find(id);
                 if (el) {
                     let html = "";
-                    if (config.repo) {
-                        html += corner(config.repo, config.cornerExternalLinkTarget);
-                    }
                     if (config.coverpage) {
                         html += cover();
+                    }
+                    if (config.repo) {
+                        html += corner(config.repo, config.cornerExternalLinkTarget);
                     }
                     if (config.logo) {
                         const isBase64 = /^data:image/.test(config.logo);
@@ -6932,10 +6941,15 @@
                 }
                 if (config.loadNavbar) {
                     const navEl = find("nav") || create("nav");
+                    const coverEl = find("section.cover");
                     const isMergedSidebar = config.mergeNavbar;
                     navEl.classList.add("app-nav");
                     navEl.setAttribute("aria-label", "secondary");
-                    body.prepend(navEl);
+                    if (coverEl && !config.onlyCover) {
+                        coverEl.after(navEl);
+                    } else {
+                        body.prepend(navEl);
+                    }
                     if (isMergedSidebar) {
                         const mergedNavEl = create("div");
                         const sidebarEl = find(".sidebar");
@@ -7138,14 +7152,23 @@
                     body.classList.add("sticky");
                     return;
                 }
-                const observer = new IntersectionObserver(entries => {
-                    const isIntersecting = entries[0].isIntersecting;
-                    const op = isIntersecting ? "remove" : "add";
-                    body.classList[op]("sticky");
-                }, {
-                    threshold: .01
+                const updateSticky = () => {
+                    body.classList.toggle("sticky", coverElm.getBoundingClientRect().bottom < 1);
+                };
+                on("scroll", updateSticky);
+                const observer = new IntersectionObserver(updateSticky, {
+                    rootMargin: "-1px 0px 0px 0px"
                 });
                 observer.observe(coverElm);
+                const mainElm = document.querySelector("main");
+                if (mainElm && window.ResizeObserver && (this.config.loadNavbar || this.config.repo)) {
+                    const resizeObserver = new ResizeObserver(() => {
+                        body.style.setProperty("--_main-top", `${mainElm.offsetTop}px`);
+                    });
+                    resizeObserver.observe(coverElm, {
+                        box: "border-box"
+                    });
+                }
             }
             #initHeadings() {
                 const headingElms = findAll("#main :where(h1, h2, h3, h4, h5, h6)");
@@ -7304,7 +7327,7 @@
                 const plainName = typeof pageTitleFormatter === "function" && typeof name === "string" ? pageTitleFormatter(name) : name ? name.replace(/<[^>]+>/g, "").trim() : name;
                 const currentTitle = plainName ? currentSection ? `${currentSection} - ${plainName}` : plainName : currentSection;
                 $$1.title = currentTitle || this.#title;
-                this.#markAppNavActiveElm();
+                this._markAppNavActiveElm();
                 this.#markSidebarCurrentPage();
                 this.#initHeadings();
             }
@@ -7376,7 +7399,7 @@
                 });
                 return true;
             }
-            #markAppNavActiveElm() {
+            _markAppNavActiveElm() {
                 const href = resolveHref(this.router.toURL(this.route.path));
                 [ ".app-nav", ".app-nav-merged" ].forEach(selector => {
                     const navElm = find(selector);
@@ -7385,21 +7408,21 @@
                     }
                     const newActive = findAll(navElm, "a").sort((a, b) => b.href.length - a.href.length).find(a => href.includes(a.href))?.closest("li");
                     const oldActive = find(navElm, "li.active");
-                    if (newActive && newActive !== oldActive) {
+                    if (newActive !== oldActive) {
                         oldActive?.classList.remove("active");
-                        newActive.classList.add("active");
+                        newActive?.classList.add("active");
                     }
                 });
             }
             #markSidebarActiveElm(href) {
                 href ??= this.router.toURL(this.router.getCurrentPath());
-                const sidebar = find(".sidebar");
+                const sidebar = find(".sidebar-nav");
                 if (!sidebar) {
                     return;
                 }
                 const matchingHref = stripUrlExceptId(href);
                 const oldActive = find(sidebar, "li.active");
-                const newActive = findLinkByHref(sidebar, matchingHref, ".sidebar-nav a")?.closest("li");
+                const newActive = findLinkByHref(sidebar, matchingHref)?.closest("li");
                 if (newActive && newActive !== oldActive) {
                     oldActive?.classList.remove("active");
                     newActive.classList.add("active");

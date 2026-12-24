@@ -659,6 +659,11 @@ body:not:has(.sidebar) :is(main > .content) {
       position: static;
     }
 
+/* In a flex body, top: auto can leave both elements at the top of the cover. */
+body.sticky .cover.show ~ :is(.app-nav, .github-corner) {
+  top: var(--_main-top, auto);
+}
+
 .github-corner {
   position: absolute;
   top: 0;
@@ -667,6 +672,16 @@ body:not:has(.sidebar) :is(main > .content) {
   border-bottom: 0;
   text-decoration: none;
 }
+
+body.sticky:has(.sidebar-right.show) .github-corner {
+    right: var(--sidebar-width);
+  }
+
+/* Keep the corner clickable above the full-height sidebar toggle. */
+
+body.sticky:has(.sidebar-right) .github-corner {
+    z-index: calc(var(--z-sidebar-toggle) + 1);
+  }
 
 .github-corner:hover .octo-arm {
       animation: github-corner 560ms ease-in-out;
@@ -833,7 +848,7 @@ body:not:has(.sidebar) :is(main > .content) {
   padding-inline: var(--content-margin-inline);
   transition: left var(--duration-medium) ease;
 }
-.app-nav:has( ~ .github-corner) {
+body:has( > .github-corner) .app-nav {
     padding-inline-end: calc(var(--navbar-height) + 1em);
   }
 body:where(:has(.sidebar.show)) .app-nav {
@@ -1025,11 +1040,12 @@ li:last-child :is(:is(.app-nav li) ul) {
   position: absolute;
   z-index: var(--z-sidebar);
   top: 0;
-  bottom: 0;
   left: 0;
   translate: calc(0px - var(--sidebar-width));
   width: var(--sidebar-width);
-  overscroll-behavior: contain;
+  /* Reserve scrollbar space while the sidebar still scrolls with the page. */
+  min-height: 100%;
+  overflow-y: scroll;
   border-right: 1px solid var(--sidebar-border-color);
   background: var(--sidebar-bg);
   color: var(--sidebar-color);
@@ -1095,7 +1111,8 @@ body:has(.sidebar.show) .sidebar {
 
 body.sticky .sidebar {
     position: fixed;
-    overflow-y: scroll;
+    bottom: 0;
+    overscroll-behavior: contain;
   }
 
 .sidebar.sidebar-right {
@@ -1226,6 +1243,9 @@ body:where(:has(.sidebar.sidebar-right.show)) .sidebar-toggle.sidebar-right {
 /* Markdown */
 /* ========================================================================== */
 .markdown-section {
+  --_navbar-offset: calc(
+    var(--navbar-height) + var(--content-margin-inline) / 2
+  );
   position: relative;
   width: var(--content-max-width);
   max-width: calc(100% - (var(--content-margin-inline) * 2));
@@ -1233,8 +1253,17 @@ body:where(:has(.sidebar.sidebar-right.show)) .sidebar-toggle.sidebar-right {
   padding-bottom: 2rem;
 }
 body:has(.app-nav) .markdown-section {
-    margin-top: calc(var(--navbar-height) + (var(--content-margin-inline) / 2));
+    margin-top: var(--_navbar-offset);
   }
+/* Align the cover's bottom with the viewport top while respecting scroll padding. */
+:where(.cover.show) + :is(.app-nav,.github-corner) ~ main .markdown-section {
+    --_content-offset: max(var(--_navbar-offset), var(--scroll-padding-top));
+    margin-top: var(--_content-offset);
+    scroll-margin-top: calc(var(--_content-offset) - var(--scroll-padding-top));
+  }
+:is(:where(.cover.show) + :is(.app-nav,.github-corner) ~ main .markdown-section)  > :is(h1,h2,h3,h4,h5,h6):first-child {
+      scroll-margin-top: inherit;
+    }
 .markdown-section  > :first-child {
     margin-top: 0;
   }
@@ -1692,7 +1721,12 @@ pre[data-lang] {
 @media screen and (max-width: 640px) {
   .app-nav-merged {
     display: block;
+
+    /* Share the first sidebar group's top border, ignoring plugin scripts. */
   }
+    .app-nav-merged:has( + .sidebar-nav > ul:nth-child(1 of :not(script,style,[hidden])) > li.group:first-child) > ul:last-child > li.group:last-child {
+      border-bottom: 0;
+    }
     body:has(.sidebar.show) .app-nav,body:has(.sidebar.show) .github-corner {
       pointer-events: none;
     }
@@ -1719,7 +1753,7 @@ pre[data-lang] {
     body:has(.sidebar.show) main > .content {
       left: 0;
     }
-    body:has(.sidebar.sidebar-right.show) .app-nav {
+    body:has(.sidebar.sidebar-right.show) .app-nav,body:has(.sidebar.sidebar-right.show) .github-corner {
       right: 0;
     }
 
@@ -1730,8 +1764,9 @@ pre[data-lang] {
       display: none;
     }
 
-    body:has(.app-nav-merged) .markdown-section {
+    body:has(.app-nav-merged):not(:has(.cover.show ~ .github-corner)) .markdown-section {
       margin-top: var(--content-margin-inline);
+      scroll-margin-top: 0;
     }
 }
 /* Sidebar chevrons */
