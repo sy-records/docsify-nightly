@@ -329,7 +329,7 @@
         return res;
     }
     const optionalByteOrderMark = "\\ufeff?";
-    const pattern = "^(" + optionalByteOrderMark + "(= yaml =|---)" + "$([\\s\\S]*?)" + "(?:\\2|\\.\\.\\.)" + "$" + "" + "(?:\\n)?)";
+    const pattern = "^(" + optionalByteOrderMark + "(= yaml =|---)" + "$([\\s\\S]*?)" + "^(?:\\2|\\.\\.\\.)" + "$" + "" + "(?:\\n)?)";
     const regex = new RegExp(pattern, "m");
     function extractor(string) {
         string = string || "";
@@ -345,7 +345,7 @@
     }
     function parse(string) {
         const match = regex.exec(string);
-        if (!match) {
+        if (!match || match.index !== 0) {
             return {
                 attributes: {},
                 body: string
