@@ -3098,19 +3098,25 @@
     }
     function genTree(toc, maxLevel) {
         const headlines = [];
-        const last = {};
+        const stack = [];
         toc.forEach(headline => {
             const level = headline.depth || 1;
-            const len = level - 1;
             if (level > maxLevel) {
                 return;
             }
-            if (last[len]) {
-                last[len].children = [ ...last[len].children || [], headline ];
+            while (stack.length && stack[stack.length - 1].level >= level) {
+                stack.pop();
+            }
+            const parent = stack[stack.length - 1]?.headline;
+            if (parent) {
+                parent.children = [ ...parent.children || [], headline ];
             } else {
                 headlines.push(headline);
             }
-            last[level] = headline;
+            stack.push({
+                level: level,
+                headline: headline
+            });
         });
         return headlines;
     }
