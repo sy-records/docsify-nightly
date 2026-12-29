@@ -30,6 +30,17 @@
             config: config
         };
     }
+    function getAndRemoveHeadingId(str = "") {
+        let id;
+        str = str.replace(/(?:^|\s):id=([\w%-]+)/, (m, value) => {
+            id = value;
+            return "";
+        }).trim();
+        return {
+            str: str,
+            id: id
+        };
+    }
     function removeAtag(str = "") {
         return str.replace(/(<\/?a.*?>)/gi, "");
     }
@@ -5885,8 +5896,8 @@
             window.marked.walkTokens(tokens, token => {
                 if (token.type === "heading") {
                     const parsedText = parser.parseInline(token.tokens ?? []);
-                    const {config: config} = getAndRemoveConfig(parsedText);
-                    headingIds.set(token, slugify(config.id || token.text));
+                    const {id: id} = getAndRemoveHeadingId(parsedText);
+                    headingIds.set(token, slugify(id || token.text));
                 }
             });
         } finally {
@@ -5898,7 +5909,7 @@
         let pageTitle = "";
         tokens.forEach((token, tokenIndex) => {
             if (token.type === "heading" && token.depth <= depth) {
-                const {str: str} = getAndRemoveConfig(token.text);
+                const {str: str} = getAndRemoveHeadingId(token.text);
                 slug = router.toURL(path, {
                     id: headingIds.get(token)
                 });

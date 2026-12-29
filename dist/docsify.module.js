@@ -5223,6 +5223,18 @@ function getAndRemoveConfig(str = "") {
     };
 }
 
+function getAndRemoveHeadingId(str = "") {
+    let id;
+    str = str.replace(/(?:^|\s):id=([\w%-]+)/, (m, value) => {
+        id = value;
+        return "";
+    }).trim();
+    return {
+        str: str,
+        id: id
+    };
+}
+
 function removeAtag(str = "") {
     return str.replace(/(<\/?a.*?>)/gi, "");
 }
@@ -5300,7 +5312,7 @@ const imageCompiler = ({renderer: renderer, contentBase: contentBase, router: ro
 
 const headingCompiler = ({renderer: renderer, router: router, compiler: compiler}) => renderer.heading = function({tokens: tokens, depth: depth, text: text}) {
     const parsedText = this.parser.parseInline(tokens);
-    let {str: str, config: config} = getAndRemoveConfig(parsedText);
+    let {str: str, id: id} = getAndRemoveHeadingId(parsedText);
     const nextToc = {
         depth: depth,
         title: str
@@ -5310,7 +5322,7 @@ const headingCompiler = ({renderer: renderer, router: router, compiler: compiler
     nextToc.title = removeAtag(str);
     nextToc.ignoreAllSubs = ignoreAllSubs;
     nextToc.ignoreSubHeading = ignoreSubHeading;
-    const slug = slugify(config.id || text);
+    const slug = slugify(id || text);
     const url = router.toURL(router.getCurrentPath(), {
         id: slug
     });
@@ -6528,10 +6540,11 @@ function walkFetchEmbed({embedTokens: embedTokens, compile: compile, fetch: fetc
                     let path = currentToken.embed.url.split("/");
                     path.pop();
                     path = path.join("/");
+                    const origin = isAbsolutePath(path) ? "" : `${window.location.protocol}//${window.location.host}`;
                     text = text.replace(/\[([^[\]]+)\]\(([^)]+)\)/g, x => {
                         const linkBeginIndex = x.indexOf("(");
                         if (x.slice(linkBeginIndex, linkBeginIndex + 2) === "(.") {
-                            return x.substring(0, linkBeginIndex) + `(${window.location.protocol}//${window.location.host}${path}/` + x.substring(linkBeginIndex + 1, x.length - 1) + ")";
+                            return x.substring(0, linkBeginIndex) + `(${origin}${path}/` + x.substring(linkBeginIndex + 1, x.length - 1) + ")";
                         }
                         return x;
                     });
