@@ -21,7 +21,7 @@
             while (el.hasChildNodes()) {
                 el.removeChild(el.firstChild);
             }
-            window.gitalk.render("gitalk-container");
+            gitalk.render("gitalk-container");
         });
     }
     window.$docsify = window.$docsify || {};

@@ -5087,7 +5087,16 @@
         let result = m;
         if (emojiMatch) {
             if (useNativeEmoji && /unicode/.test(emojiMatch)) {
-                const emojiUnicode = emojiMatch.replace("unicode/", "").replace(/\.png.*/, "").split("-").map(u => `&#x${u};`).join("&zwj;").concat("&#xFE0E;");
+                const codePoints = emojiMatch.replace("unicode/", "").replace(/\.png.*/, "");
+                let separator = "&zwj;";
+                let suffix = "&#xFE0E;";
+                if (/^1f1[ef]|-e007f$/.test(codePoints)) {
+                    separator = suffix = "";
+                } else if (/-20e3$/.test(codePoints)) {
+                    separator = "&#xFE0F;";
+                    suffix = "";
+                }
+                const emojiUnicode = codePoints.split("-").map(u => `&#x${u};`).join(separator).concat(suffix);
                 result = `<span class="emoji">${emojiUnicode}</span>`;
             } else {
                 result = `<img src="${emojiData.baseURL}${emojiMatch}.png" alt="${$1}" class="emoji" loading="lazy">`;
