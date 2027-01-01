@@ -1,7 +1,7 @@
 /*!
  * Docsify v5.1.0
  * https://docsify.js.org
- * (c) 2017-2026
+ * (c) 2017-2027
  * MIT license
  */
 var commonjsGlobal = typeof globalThis !== "undefined" ? globalThis : typeof window !== "undefined" ? window : typeof global !== "undefined" ? global : typeof self !== "undefined" ? self : {};
